@@ -305,6 +305,16 @@ h2.sec{font-size:12px;letter-spacing:.12em;margin:26px 0 12px}
 .sheetg{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:12px 4px 4px}
 h2.sec{font-size:13px;color:var(--text);letter-spacing:.06em}
 /* easy board */
+.bseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;background:var(--chip);border-radius:14px;padding:4px}
+.bseg button{font:inherit;font-size:14px;font-weight:800;border:0;background:transparent;color:var(--text);border-radius:11px;padding:9px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.bseg button small{font-size:11px;font-weight:600;color:var(--muted)}
+.bseg button.on{background:var(--panel);box-shadow:var(--shadow);color:var(--accent)}
+.lnrow{display:flex;flex-direction:column;gap:5px;padding:8px 0;border-top:1px solid var(--line)}
+.lnrow .lt{font-size:12.5px;font-weight:800;text-transform:capitalize}
+.lnrow .lb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lnrow .lb .addb{display:flex;justify-content:space-between;gap:6px;align-items:center;text-align:left;font-size:13px;padding:8px 10px;min-height:40px;border-radius:10px;border-color:var(--line);color:var(--text);background:var(--panel2);white-space:nowrap;overflow:hidden}
+.lnrow .lb .addb b{color:var(--accent);flex:none}
+.lnrow .lb .addb.on{background:var(--accent);border-color:var(--accent);color:#fff} .lnrow .lb .addb.on b{color:#fff}
 .bchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px 2px} .bchips::-webkit-scrollbar{display:none}
 .bchip{flex:none;font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 15px;cursor:pointer;white-space:nowrap}
 .bchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -1556,9 +1566,9 @@ const amN=v=>{ if(v==null||v==='') return null; if(/even/i.test(v)) return 100; 
 const DK_STAT={'points':'PTS','rebounds':'REB','assists':'AST','threes':'3PM','pts+reb+ast':'PRA','passing yards':'Pass Yds','rushing yards':'Rush Yds','receiving yards':'Rec Yds','receptions':'Rec'};
 function dkStat(t){ let x=t.replace(/^Total /,'').replace(/ \(incl\. overtime\)/i,'').replace(/ Milestones$/,'').toLowerCase().replace('3-point field goals','threes').replace('points, rebounds, and assists','pts+reb+ast').replace('points + assists + rebounds','pts+reb+ast');
   if(/ and | \+ | plus /.test(x)) x=x.replace(/ and | \+ | plus /g,'+').replace('points','pts').replace('rebounds','reb').replace('assists','ast'); return x; }
-async function loadDKX(sk, ev, live){
+async function loadDKX(sk, ev, live, maxAge){
   const S=DKX[ev.id] ||= {t:0,busy:false,legs:[]};
-  if(S.busy || Date.now()-S.t<(live?20e3:5*60e3)) return S; S.busy=true;
+  if(S.busy || (S.live===!!live && Date.now()-S.t<(maxAge||(live?20e3:5*60e3)))) return S; S.busy=true;
   try{
     const sport=BY_KEY[sk], [sp,lg]=sport.path.split('/'), c=ev.competitions[0], st=(c.status||ev.status).type;
     const H=c.competitors.find(x=>x.homeAway==='home'), A=c.competitors.find(x=>x.homeAway==='away');
@@ -1566,7 +1576,7 @@ async function loadDKX(sk, ev, live){
     const base={ev:ev.id, sk, game, start:ev.date, real:true, live:!!live}, tn={[H.team.id]:H.team, [A.team.id]:A.team}, legs=[];
     const od=await getJSON(`${CORE}/${sp}/leagues/${lg}/events/${ev.id}/competitions/${ev.id}/odds`,15000);
     const it=(od.items||[]).find(x=>String(x.provider?.id)===(live?'200':'100'));
-    if(it && live){
+    if(it){
       const h=it.homeTeamOdds?.current||{}, a=it.awayTeamOdds?.current||{}, cu=it.current||{};
       const mh=amN(h.moneyLine?.american), ma=amN(a.moneyLine?.american), md=amN(cu.draw?.american);
       if(mh!=null&&ma!=null){ const t=impl(mh)+impl(ma)+(md!=null?impl(md):0);
@@ -1626,7 +1636,7 @@ async function loadDKX(sk, ev, live){
       }
     }
     { const now=Date.now(); for(const l of legs) l.checked=now; }
-    S.legs=legs; S.t=Date.now();
+    S.legs=legs; S.t=Date.now(); S.live=!!live;
   }catch(e){ S.t=live?0:Date.now()-4*60e3; }
   S.busy=false; return S;
 }
@@ -1711,6 +1721,7 @@ function bdAll(){
   let c=[...(BD.cands||[])];
   if(BD.day!=='live'){ for(const id of BD.evIds||[]) c.push(...(DKX[id]?.legs||[])); c.push(...bdPropCands().filter(x=>!(DKX[x.ev]?.legs||[]).some(l=>l.cat==='prop'))); }
   const want=s=>BD.sports.includes('all')||BD.sports.includes(s);
+  { const seen=new Set(); c=c.filter(l=>{ if(seen.has(l.id)) return false; seen.add(l.id); return true; }); }
   c=c.filter(l=>want(l.sk));
   if(NE.on){ const k=c.length; c=c.filter(l=>!neWhy(l.ev, l.kind==='prop'?'prop':'game', l.live)); BD.neHid=k-c.length; } else BD.neHid=0;
   return c;
@@ -3426,14 +3437,55 @@ function top5HTML(sk, href){
 }
 
 /* ---- Real DraftKings player props (via ESPN) for every player the book lists, not just team leaders ---- */
-async function loadPPDK(){
-  gradePaper();
-  if(!DKX_SPORTS.includes(PP.sport)) return; const sk=PP.sport, games=PP.games.filter(ev=>(ev.competitions[0].status||ev.status).type.state==='pre');
-  PP.dkLeft=games.length; renderPP();
-  await pool(games,3,async ev=>{ try{ await loadDKX(sk,ev,false); }catch(e){} if(PP.sport===sk){ PP.dkLeft--; renderPP(); } });
-  if(PP.sport===sk){ PP.dkLeft=0; renderPP(); }
+const ppState=ev=>(ev.competitions[0].status||ev.status).type.state;
+// Pregame prices come from DraftKings' pregame feed and games in progress from its live feed, both carried by ESPN.
+async function loadPPDK(quiet){
+  if(!quiet) gradePaper();
+  if(!DKX_SPORTS.includes(PP.sport)||PP.dkBusy) return; const sk=PP.sport, games=PP.games.filter(ev=>ppState(ev)!=='post');
+  PP.dkBusy=true; if(!quiet){ PP.dkLeft=games.length; renderPP(); }
+  await pool(games,3,async ev=>{ const live=ppState(ev)==='in';
+    try{ await loadDKX(sk,ev,live, live?25e3:(PP.game===ev.id?90e3:4*60e3)); }catch(e){}
+    if(PP.sport===sk&&!quiet){ PP.dkLeft--; renderPP(); } });
+  PP.dkBusy=false; if(PP.sport===sk){ PP.dkLeft=0; PP.dkAt=Date.now(); ppSoftRender(); }
 }
-const ppDKAll=()=>PP.games.filter(ev=>PP.game==='all'||ev.id===PP.game).flatMap(ev=>(DKX[ev.id]?.legs||[]).filter(l=>l.kind==='prop'));
+// redraw without interrupting typing or an open details panel
+function ppSoftRender(){ if(document.activeElement?.id==='ppq' || !document.getElementById('px').hidden) return; renderPP(); }
+// keep the board current all day while it is open: game states each tick, live prices ~30s, pregame prices every few minutes
+setInterval(async()=>{
+  if(document.hidden || $('#pp').hidden || PP.view!=='dk' || PP.loading || PP.dkBusy || !DKX_SPORTS.includes(PP.sport)) return;
+  const sk=PP.sport;
+  try{ const fresh=(await fetchSport(ppSport(), ymd(dayOffset))).map(x=>x.ev); if(PP.sport!==sk) return;
+    PP.games=PP.games.map(g=>fresh.find(f=>f.id===g.id)||g).filter(g=>ppState(g)!=='post'); }catch(e){}
+  loadPPDK(true);
+}, 30e3);
+const ppDKAll=()=>PP.games.filter(ev=>PP.game==='all'||ev.id===PP.game).flatMap(ev=>DKX[ev.id]?.legs||[]);
+PP.dkGroup='player';
+const lineMarket=l=>l.id.slice(0,l.id.lastIndexOf('|'));
+function lineTitle(l){
+  if(l.kind==='ml') return 'Moneyline'; if(l.kind==='spread') return 'Spread'; if(l.kind==='total') return 'Total';
+  if(l.kind==='teamtot') return l.label.replace(/ (over|under) [\d.]+$/,'');
+  const m=l.label.match(/(1st|2nd|3rd|4th) (half|quarter|period)/); const per=m?m[0]:''; return per+(/moneyline$/.test(l.label)?' moneyline':/ (over|under) [\d.]+$/.test(l.label)?' total':' spread');
+}
+function lineBtn(l){
+  const ou=l.label.match(/ (over|under) ([\d.]+)$/); if(ou) return (ou[1]==='over'?'Over ':'Under ')+ou[2];
+  return l.label.replace(/ (1st|2nd|3rd|4th) (half|quarter|period)/,'').replace(/ moneyline$/,'');
+}
+// Team props and game props: every market DraftKings posts for the game, two buttons per market
+function ppDKLinesHTML(group){
+  const games=PP.games.filter(ev=>PP.game==='all'||ev.id===PP.game), onSlip=l=>OB.slip.some(x=>x.label===l.label); let h='', any=false;
+  const ORDER={ml:0,spread:1,total:2,period:3,teamtot:4};
+  for(const ev of games){ const legs=(DKX[ev.id]?.legs||[]).filter(l=>group==='team'?l.kind==='teamtot':['ml','spread','total','period'].includes(l.kind)); if(!legs.length) continue; any=true;
+    const mk=new Map(); for(const l of legs){ const k=lineMarket(l); (mk.get(k)||mk.set(k,[]).get(k)).push(l); }
+    const rows=[...mk.values()].sort((a,b)=>(ORDER[a[0].kind]-ORDER[b[0].kind])||lineTitle(a[0]).localeCompare(lineTitle(b[0])));
+    const c=ev.competitions[0], st=(c.status||ev.status).type, live=st.state==='in', A=c.competitors.find(x=>x.homeAway==='away'), H=c.competitors.find(x=>x.homeAway==='home');
+    const nw=neWhy(ev.id,'game',live);
+    const short=t=>[A,H].reduce((x,c)=>x.split(c.team.displayName).join(c.team.shortDisplayName||c.team.name||c.team.abbreviation), t);   // "Memphis Grizzlies" -> "Grizzlies" so the price always fits
+    h+=`<div class="pc" style="margin-top:10px"><div class="blg" style="margin:0 0 6px">${live?'<span style="color:var(--live)">●</span> ':''}${esc(A.team.abbreviation)} ${live?esc(A.score)+' - '+esc(H.score)+' ':'@ '}${esc(H.team.abbreviation)} <small>${live?esc(st.shortDetail)+' · live prices':new Date(ev.date).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})}</small></div>
+      ${nw?`<div class="nebar">🌽 ${esc(nw)}</div>`:''}
+      ${rows.map(r=>`<div class="lnrow"><span class="lt">${esc(short(lineTitle(r[0])))}</span><span class="lb">${r.map(l=>`<button class="addb ${onSlip(l)?'on':''}" data-dkadd="${esc(l.id)}"><span style="overflow:hidden;text-overflow:ellipsis">${esc(short(lineBtn(l)))}</span> <b>${fmtA(l.price)}</b></button>`).join('')}</span></div>`).join('')}</div>`; }
+  if(!any) h+=PP.dkLeft>0?skel(2):`<div class="empty">DraftKings hasn't posted ${group==='team'?'team props':'game props'} for ${PP.game==='all'?'these games':'this game'} yet.</div>`;
+  return h;
+}
 const DK_ORDER=['points','pts+reb+ast','rebounds','assists','threes','pts+reb','pts+ast','ast+reb','passing yards','rushing yards','receiving yards','receptions','shots on goal'];
 // hit rate vs the real line, for the game you tapped (one game = few enough players to load their logs)
 async function ppDKForm(){
@@ -3447,7 +3499,12 @@ async function ppDKForm(){
 }
 function ppDKHTML(){
   const all=ppDKAll(), cnt=c=>all.filter(l=>l.cat===c).length;
-  let h='__PPQ__';
+  const nG=k=>all.filter(l=>k==='team'?l.kind==='teamtot':k==='game'?['ml','spread','total','period'].includes(l.kind):l.kind==='prop').length;
+  const liveN=PP.games.filter(ev=>ppState(ev)==='in').length;
+  const seg=`<div class="bseg">${[['player','Players'],['team','Team props'],['game','Game props']].map(([k,l])=>`<button class="${PP.dkGroup===k?'on':''}" data-dkgroup="${k}">${l}<small>${nG(k)}</small></button>`).join('')}</div>
+    <div class="note" style="margin:6px 0 0">DraftKings prices via ESPN${liveN?` · <b style="color:var(--live)">${liveN} live</b>`:''}${PP.dkAt?` · updated ${new Date(PP.dkAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})}`:''} · refreshes on its own while this page is open.</div>`;
+  if(PP.dkGroup!=='player') return seg+(PP.rolled?'<div class="note" style="margin:8px 0 0"><b>Today’s games have started, so tomorrow’s are included.</b></div>':'')+ppDKLinesHTML(PP.dkGroup);
+  let h=seg+'__PPQ__';
   const inCat=all.filter(l=>l.cat===PP.dkCat), stats=[...new Set(inCat.map(l=>l.stat||l.label.split(' ').slice(-2).join(' ')))].sort((a,b)=>((DK_ORDER.indexOf(a)+1)||99)-((DK_ORDER.indexOf(b)+1)||99));
   const statOf=l=>l.stat||l.label.split(' ').slice(-2).join(' ');
   if(PP.dkStat!=='all' && !stats.includes(PP.dkStat)) PP.dkStat='all';
@@ -3469,7 +3526,7 @@ function ppDKHTML(){
     const cards=[...m.values()].filter(c=>c.over&&c.under).sort((a,b)=>((DK_ORDER.indexOf(a.over.stat)+1)||99)-((DK_ORDER.indexOf(b.over.stat)+1)||99)||b.over.line-a.over.line);
     h+=`<div class="pkgrid">${cards.slice(0,150).map(c=>{ const o=c.over, u=c.under, name=o.label.split(' over ')[0], sel=onSlip(o)||onSlip(u);
       return `<div class="pk pk2 ${sel?'sel':''}" data-px="${esc(o.id)}"><img src="${img(o.player)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="nm">${esc(name)}</div><div class="mt">${esc(o.game)} · ${tm(o)}</div>
+        <div class="nm">${esc(name)}</div><div class="mt">${o.live?'<span style="color:var(--live);font-weight:700">● live</span> '+esc(o.game):esc(o.game)+' · '+tm(o)}</div>
         <div class="ln">${o.line}</div><div class="st">${esc(NICE[o.stat]||o.stat)}</div>
         <div class="hr">${o.hit?`Over ${esc(o.hit)}`:`Price leans ${o.p>=0.5?'over':'under'} ${pct(Math.max(o.p,1-o.p))}`} · <span style="color:var(--accent);font-weight:700">why ›</span></div>
         <div class="ml"><button class="less ${onSlip(u)?'on':''}" data-dkadd="${esc(u.id)}">Less<small>${fmtA(u.price)}</small></button><button class="more ${onSlip(o)?'on':''}" data-dkadd="${esc(o.id)}">More<small>${fmtA(o.price)}</small></button></div></div>`; }).join('')}</div>
@@ -3483,6 +3540,7 @@ function ppDKHTML(){
 }
 document.addEventListener('input',e=>{ if(e.target.id!=='ppq') return; PP.q=e.target.value; renderPP(); const el=document.getElementById('ppq'); if(el){ el.focus(); try{ el.setSelectionRange(el.value.length, el.value.length); }catch(er){} } });
 document.addEventListener('click',e=>{
+  const gp=e.target.closest('[data-dkgroup]'); if(gp){ PP.dkGroup=gp.dataset.dkgroup; renderPP(); return; }
   const c=e.target.closest('[data-dkcat]'); if(c){ PP.dkCat=c.dataset.dkcat; PP.dkStat='all'; renderPP(); return; }
   const t=e.target.closest('[data-dkstat]'); if(t){ PP.dkStat=t.dataset.dkstat; renderPP(); return; }
   const a=e.target.closest('[data-dkadd]'); if(!a) return; e.stopPropagation(); e.stopImmediatePropagation();
@@ -3491,7 +3549,8 @@ document.addEventListener('click',e=>{
   if(i>=0){ OB.slip.splice(i,1); store.set('wc_slip',OB.slip); renderSlip(); updateSlipFab(); }
   else { // one side per player prop: swap if the other side is already on the slip
     const other=ppDKAll().find(x=>x!==l&&x.cat==='prop'&&l.cat==='prop'&&x.ev===l.ev&&x.player===l.player&&x.stat===l.stat), j=other?OB.slip.findIndex(x=>x.label===other.label):-1; if(j>=0) OB.slip.splice(j,1);
-    addLegsToSlip([{label:l.label, game:l.game, price:l.price, start:l.start, sk:l.sk, ev:l.ev, fair:l.p, kind:'prop'}]); }
+    if(l.kind!=='prop'){ const sib=ppDKAll().filter(x=>x!==l&&lineMarket(x)===lineMarket(l)).map(x=>x.label); OB.slip=OB.slip.filter(x=>!sib.includes(x.label)); }   // one side per market
+    addLegsToSlip([{label:l.label+(l.live?' (live)':''), game:l.game.split(' · ')[0], price:l.price, start:l.start, sk:l.sk, ev:l.ev, fair:l.p, kind:l.kind==='prop'?'prop':'game'}]); }
   renderPP();
 });
 function ppRows(){
