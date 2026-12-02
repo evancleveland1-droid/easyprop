@@ -298,6 +298,12 @@ h2.sec{font-size:12px;letter-spacing:.12em;margin:26px 0 12px}
 .brf{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11.5px;color:var(--muted);margin-top:7px;align-items:center}
 .brf b{color:var(--text)} .brf a{margin-left:auto;font-weight:800;color:var(--accent);text-decoration:none;white-space:nowrap}
 .neoff .brg{opacity:.45}
+/* easy rebuild: one pill style everywhere */
+.tabs[hidden]{display:none}
+.tab{font-size:14px;padding:9px 15px;font-weight:700}
+.bvfil button{font-size:14px;padding:9px 15px;border-width:1.5px}
+.sheetg{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:12px 4px 4px}
+h2.sec{font-size:13px;color:var(--text);letter-spacing:.06em}
 /* easy board */
 .bchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px 2px} .bchips::-webkit-scrollbar{display:none}
 .bchip{flex:none;font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 15px;cursor:pointer;white-space:nowrap}
@@ -387,7 +393,7 @@ h2.sec{color:var(--muted)}
 .bnav button span{font-size:11.5px;font-weight:700}
 .bnav button.on{color:var(--accent);background:var(--chip)}
 .bnav button.on b{filter:none;opacity:1}
-.gv{bottom:calc(64px + env(safe-area-inset-bottom))}
+.gv{bottom:calc(61px + env(safe-area-inset-bottom))}
 main.wrap{padding-bottom:150px}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(20,18,31,.35);display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
@@ -475,14 +481,17 @@ header .tabs{padding-bottom:10px}
 <div class="sheet" id="moresheet" hidden>
   <div class="sheetin">
     <div class="sheeth">More</div>
-    <button id="bdopen">🛠 <span>Build my bet (Claude &amp; formula)</span></button>
-    <button id="futopen">🏆 <span>Futures (Super Bowl, titles, MVPs)</span></button>
-    <button id="slipopen2" onclick="location.hash='#betslip'">🧾 <span>My bet slip</span><span class="n" id="slipcount" hidden></span></button>
+    <div class="sheetg">Build &amp; track</div>
+    <button id="bdopen">🛠 <span>Build my bet</span></button>
+    <button id="slipopen2" onclick="location.hash='#betslip'">🧾 <span>My slip</span><span class="n" id="slipcount" hidden></span></button>
+    <button id="betsopen">📒 <span>Bets I placed</span></button>
+    <div class="sheetg">Explore</div>
+    <button id="futopen">🏆 <span>Futures (titles, MVPs)</span></button>
     <button id="oddsopen">💲 <span>Best odds across books</span></button>
-    <button id="betsopen">📒 <span>My bets</span></button>
     <button id="combosopen">🎲 <span>Suggested combos</span></button>
-    <button id="bestopen">💡 <span>Best bets (edge finder)</span></button>
+    <button id="bestopen">💡 <span>Edge finder</span></button>
     <button id="schedopen">📅 <span>Schedule &amp; holidays</span></button>
+    <div class="sheetg">Settings</div>
     <button id="neopen" onclick="location.hash='#nebraska'">🌽 <span>Nebraska casino mode</span><span class="n" id="neonbadge" hidden>ON</span></button>
     <button id="theme">◐ <span>Dark / light mode</span></button>
     <button id="moreclose" class="sheetx">Close</button>
@@ -1082,8 +1091,7 @@ function bvBar(games){
   if(BV.filt==='top25'&&!college) BV.filt='all';
   const nf=games.filter(g=>isFav(g.sport.key,g.home)||isFav(g.sport.key,g.away)).length; if(BV.filt==='fav'&&!BV.fav.length) BV.filt='all';
   const f=(k,l)=>`<button class="${BV.filt===k?'on':''}" data-bvf="${k}">${l}</button>`;
-  return `<div class="bvcats"><button class="on">Game lines</button><button data-bvgo="#props">Player props</button><button data-bvgo="#futures">Futures</button><button data-bvgo="#build">Build a bet</button><button data-bvgo="#today">Picks</button><button data-bvgo="#odds">Best odds</button></div>
-    <div class="bvfil">${f('all','All games')}${BV.fav.length?f('fav',`★ My teams · ${nf}`):''}${live?f('live',`🔴 Live · ${live}`):''}${college?f('top25','Top 25'):''}${f('mk','📈 Has market prices')}${f('close','Close games')}<span class="sp"></span><button data-bvview="${BV.view==='board'?'cards':'board'}">${BV.view==='board'?'▦ Cards':'☰ Board'}</button></div>`;
+  return `<div class="bvfil">${f('all','All games')}${BV.fav.length?f('fav',`★ My teams · ${nf}`):''}${live?f('live',`🔴 Live · ${live}`):''}${college?f('top25','Top 25'):''}${f('mk','📈 Has market prices')}${f('close','Close games')}<span class="sp"></span><button data-bvview="${BV.view==='board'?'cards':'board'}">${BV.view==='board'?'▦ Cards':'☰ Board'}</button></div>`;
 }
 function bvFilter(games){
   if(BV.filt==='live') return games.filter(g=>g.state==='in');
@@ -1384,6 +1392,7 @@ function renderPicks(){
   // compact by default: one tappable line per scoreboard so the games stay on top
   if(!PK.showAll){
     const C=HP.bets?handStat('claude'):null, F=HP.bets?handStat('formula'):null;
+    el.innerHTML=''; $('#record').hidden=true; return;
     el.innerHTML=`<div class="recstrip">
       <button data-showrec="1"><span>💵 App's paper bets</span><b>${w}-${l} · <span class="${profit>0?'hi':profit<0?'lo':''}">${profit<0?'−':'+'}$${Math.abs(profit).toFixed(0)}</span></b></button>
       ${C?`<button data-showrec="1"><span>🤖 Claude vs 🧮 formula</span><b>${C.w}-${C.l} vs ${F.w}-${F.l}</b></button>`:''}
@@ -1852,7 +1861,9 @@ function renderRS(){
   $('#rsper').innerHTML=[['today','Today & last night'],['7','Last 7 days'],['all','All time']].map(([k,l])=>`<button class="tab ${RS.per===k?'on':''}" data-rsp="${k}">${l}</button>`).join('');
   const all=rsBets(), who=[['claude','🤖','Claude'],['formula','🧮','Formula'],['you','👤','You']];
   const money=v=>`${v<0?'−':'+'}$${Math.abs(v).toFixed(2)}`;
-  let h=`<div class="rsgrid">${who.map(([k,ic,nm])=>{ const s=rsStats(all.filter(b=>b.who===k));
+  const _pp=paperStats(PAPER.list.filter(p=>p.tag!=='top')), _t5=paperStats(PAPER.list.filter(p=>p.tag==='top'));
+  let h=`<div class="pc" style="margin-top:12px"><b>🎯 Board picks (paper)</b><div class="note" style="margin:4px 0 0">🔥 Top 5 of the day: <b>${_t5.won}-${_t5.lost}</b> on ${_t5.n} graded${_t5.n<100?' (unproven until about 100)':''} · 📝 Picks you saved: <b>${_pp.won}-${_pp.lost}</b> on ${_pp.n} graded. <a href="#props" style="color:var(--accent);font-weight:700">Open the board ›</a></div></div>
+    <div class="rsgrid">${who.map(([k,ic,nm])=>{ const s=rsStats(all.filter(b=>b.who===k));
     return `<button class="rscard ${RS.who===k?'on':''}" data-rsw="${k}"><span class="rsn">${ic} ${nm}</span>
       <b class="rsp ${s.profit>0?'hi':s.profit<0?'lo':''}">${money(s.profit)}</b>
       <span class="rsr">${s.w}-${s.l}${s.wr!=null?` · ${Math.round(s.wr*100)}% won`:''}</span>
@@ -1883,7 +1894,7 @@ $('#rsbody').addEventListener('click',e=>{ const c=e.target.closest('[data-rsw]'
   const o=e.target.closest('[data-rso]'); if(o){ const id=o.dataset.rso; RS.open.has(id)?RS.open.delete(id):RS.open.add(id); renderRS(); } });
 
 /* ================= ⭐ Today's picks: one menu of Claude + formula bets, ready to copy ================= */
-const TP={type:store.get('wc_tptype','all'), who:store.get('wc_tpwho','all'), sort:store.get('wc_tpsort','low'), open:new Set(), off:0};
+const TP={simple:store.get('wc_tpsimple',true), type:store.get('wc_tptype','all'), who:store.get('wc_tpwho','all'), sort:store.get('wc_tpsort','low'), open:new Set(), off:0};
 const tpDay=()=>ymd(TP.off);
 const dayChipLabel=o=>o===0?'Today':o===1?'Tomorrow':(()=>{ const d=new Date(); d.setDate(d.getDate()+o); return d.toLocaleDateString(undefined,{weekday:'short',month:'numeric',day:'numeric'}); })();
 /* Extra formula options built in the app from today's lines: lots of singles and parlay ladders. */
@@ -2131,9 +2142,24 @@ function renderTP(){
   if(TP.type==='futures'||TP.type==='all') h+=`<div class="note">Full futures boards (every team's price for the Super Bowl, NBA title, college championships and more) are in <a href="#futures" style="color:var(--accent)">Futures</a>.</div>`;
   h+=`<footer>Prices are DraftKings via ESPN at the time of the pick; your book's may differ slightly. Nothing is guaranteed: bet only what you're fine losing. Not betting advice.</footer>`;
   TP.list=all;
+  $('#tptabs').hidden=$('#tpwho').hidden=!!TP.simple;
+  if(TP.simple){
+    $('#tpday').innerHTML=[0,1,2].map(o=>`<button class="tab ${TP.off===o?'on':''}" data-tpd="${o}">${dayChipLabel(o)}</button>`).join('');
+    const mine=all.filter(b=>b.picker==='claude'&&tpKind(b)!=='futures'), sing=mine.filter(b=>tpKind(b)==='singles'), rest=mine.filter(b=>tpKind(b)!=='singles');
+    const C=HP.bets?handStat('claude'):null, F=HP.bets?handStat('formula'):null;
+    h=(TP.off===0?tiersHTML():'')
+      +(C?`<div class="pc"><b>📊 Honest scoreboard</b><div class="note" style="margin:4px 0 0">Claude's picks so far: <b>${C.w}-${C.l}</b>. The formula's: <b>${F.w}-${F.l}</b>. ${C.w<=C.l*1.1?'That is about break-even, not a proven edge.':''} <a href="#results" style="color:var(--accent);font-weight:700">See every graded pick ›</a></div></div>`:'')
+      +(sing.length?`<h2 class="sec">🤖 Claude's singles · ${sing.length}</h2>${sing.map(tpCard).join('')}`:'')
+      +(rest.length?(()=>{ const pay=b=>b.legs.reduce((t,l)=>t*decOdds(l.price),1), top=[...rest].sort((a,b)=>pay(a)-pay(b)).slice(0,5); return `<h2 class="sec">🤖 Claude's parlays · ${top.length}${rest.length>top.length?` of ${rest.length}, safest first`:''}</h2>${top.map(tpCard).join('')}`; })():'')
+      +(!mine.length?`<div class="empty">${HP.busy?'Loading picks…':TP.off===0?'Claude’s picks for today aren’t posted yet. They go up around 8:30 each morning.':'No picks posted for this day yet.'}</div>`:'')
+      +`<button class="tbtn morebtn" data-tpfull="1">Show every idea (${all.length}): formula picks, combos and futures</button>
+        <a href="#build" class="oddsbtn" style="display:inline-flex;margin-top:10px;text-decoration:none">🛠 Build my own bet</a>
+        <footer>Prices are DraftKings via ESPN at the time of the pick; your book's may differ. Paper picks for research: nothing is guaranteed. Not betting advice.</footer>`;
+  } else h=`<button class="tbtn" data-tpfull="0" style="margin-top:10px">‹ Simple view</button>`+h;
   const y=$('#tp').scrollTop; $('#tpbody').innerHTML=h; $('#tp').scrollTop=y;
 }
 $('#tpopen').onclick=()=>{ location.hash='#today'; };
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-tpfull]'); if(!b) return; TP.simple=b.dataset.tpfull!=='1'; store.set('wc_tpsimple',TP.simple); if(TP.simple&&TP.off>2) TP.off=0; renderTP(); $('#tp').scrollTop=0; });
 $('#tpback').onclick=()=>{ if(location.hash) history.back(); else closeTP(); };
 $('#tptabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tpt]'); if(!b) return; TP.type=b.dataset.tpt; store.set('wc_tptype',TP.type); renderTP(); });
 $('#tpday').addEventListener('click',e=>{ const b=e.target.closest('[data-tpd]'); if(!b) return; TP.off=+b.dataset.tpd; TP.open=new Set(); renderTP(); loadTPGames(); loadTPLines(); ['nba','nfl','ncaaf','ncaam'].forEach(sk=>loadTPProps(sk,tpDay())); });
@@ -2249,7 +2275,7 @@ function status(){
   const live=lastGames.filter(g=>g.state==='in').length;
   $('#status').innerHTML=`<span class="pill">${live?`<b style="color:var(--live)">${live} live</b>`:'No games live'}</span>
     <span>${lastGames.length} games · updated ${lastUpdate?lastUpdate.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'}):'—'}</span>
-    <span>auto-refresh every ${live?15:60}s</span>${errors.length?`<span class="err">${esc(errors.join(', '))}</span>`:''}`;
+    ${errors.length?`<span class="err">${esc(errors.join(', '))}</span>`:''}`;
 }
 function schedule(){ clearTimeout(timer); const live=lastGames.some(g=>g.state==='in'); timer=setTimeout(refresh, live?15000:60000); }
 
@@ -3316,7 +3342,7 @@ function paperHTML(){
   const x=paperStats(PAPER.list), icon={won:'✅',lost:'❌',push:'➖',void:'⚪',pending:'⏳'};
   const head=`<button class="tbtn" data-paperopen="1" style="margin-top:10px">📝 My paper picks · ${x.won}-${x.lost}${x.push?`-${x.push} push`:''}${x.pending?` · ${x.pending} waiting`:''} ${PAPER.open?'▴':'▾'}</button>`;
   if(!PAPER.open) return head;
-  const rows=[...PAPER.list].sort((a,b)=>b.saved-a.saved).slice(0,60).map(p=>`<div class="leg" style="padding:7px 0"><span>${icon[p.status]||'⏳'} <b>${esc(p.name)} ${p.side} ${p.line} ${esc(p.stat)}</b> <small style="color:var(--muted)">${esc(p.game)} · ${fmtA(p.price)} at ${esc(p.book)} · saved ${new Date(p.saved).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${p.result!=null?` · finished with ${p.result}`:''}${p.manual&&p.status==='pending'?' · this stat can’t be graded automatically':''}</small></span>
+  const rows=[...PAPER.list].sort((a,b)=>b.saved-a.saved).slice(0,60).map(p=>`<div class="leg" style="padding:7px 0"><span>${icon[p.status]||'⏳'} ${p.tag==='top'?'🔥 ':''}<b>${esc(p.name)} ${p.side} ${p.line} ${esc(p.stat)}</b> <small style="color:var(--muted)">${esc(p.game)} · ${fmtA(p.price)} at ${esc(p.book)} · saved ${new Date(p.saved).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${p.result!=null?` · finished with ${p.result}`:''}${p.manual&&p.status==='pending'?' · this stat can’t be graded automatically':''}</small></span>
       <span style="white-space:nowrap">${p.status==='pending'&&p.manual?['won','lost','push','void'].map(r=>`<button class="addb" data-paperset="${esc(p.id)}" data-res="${r}">${r}</button>`).join(' '):`<button class="addb" data-paperdel="${esc(p.id)}" aria-label="Remove">✕</button>`}</span></div>`).join('');
   return head+`<div class="pc" style="margin-top:8px"><b>Paper record</b>
     <div class="note" style="margin:4px 0 6px"><b>${x.won} won · ${x.lost} lost · ${x.push} push · ${x.void} void · ${x.pending} waiting.</b> ${x.n?`Paper return: <b class="${x.profit>0?'hi':x.profit<0?'lo':''}">${x.profit>=0?'+':''}${x.profit.toFixed(2)} units</b> on ${x.n} settled picks (${(x.roi*100).toFixed(0)}%), staking 1 unit each.`:'No settled picks yet.'} ${x.n<30?`<b>Only ${x.n} settled pick${x.n===1?'':'s'}: far too few to mean anything yet.</b>`:''}</div>
@@ -3333,6 +3359,43 @@ document.addEventListener('click',e=>{
   const ps=e.target.closest('[data-paperset]'); if(ps){ const p=PAPER.list.find(x=>x.id===ps.dataset.paperset); if(p){ p.status=ps.dataset.res; p.graded=Date.now(); p.byHand=true; savePaper(); renderPP(); } return; }
   const pd=e.target.closest('[data-paperdel]'); if(pd){ PAPER.list=PAPER.list.filter(x=>x.id!==pd.dataset.paperdel); savePaper(); renderPP(); }
 });
+
+/* ---- Today's top 5: chosen by a fixed, readable rule, saved as paper picks and graded like any other ----
+   Rule: real DraftKings over/unders priced between -150 and +120 where the price already leans that way (52%+),
+   and the player went that way in at least 6 of his last 8-10 games at this exact line. Best five, one per player, two per game. */
+const TOP5={busy:false, tried:{}, st:store.get('wc_top5',{})};
+async function makeTop5(){
+  const sk=PP.sport, day=ymd(0), key=day+'|'+sk, sport=BY_KEY[sk];
+  if(TOP5.busy||TOP5.st[key]||TOP5.tried[key]||PP.dkLeft>0||dayOffset!==0||!/basketball|football/.test(sport.path)) return;
+  const legs=PP.games.flatMap(ev=>DKX[ev.id]?.legs||[]).filter(l=>l.cat==='prop'&&DK_STAT[l.stat]&&l.price>=-150&&l.price<=120&&l.p>=0.52&&new Date(l.start)>new Date()&&!neWhy(l.ev,'prop'));
+  if(legs.length<10) return; TOP5.busy=true; TOP5.tried[key]=true; renderPP();
+  const cand=[...legs].sort((a,b)=>b.p-a.p).slice(0,18), ids=[...new Set(cand.map(l=>l.player))], logs={}, fns=Object.fromEntries([...BB_PROPS,...FB_PROPS]), bb=isBB(sport);
+  await pool(ids,5,async id=>{ try{ logs[id]=await gamelog(sport,id); }catch(e){} });
+  const scored=[];
+  for(const l of cand){ const lg=logs[l.player]; if(!lg) continue; const vals=lg.filter(r=>r.id!==l.ev&&(bb?(r.s.minutes||0)>0:true)).map(r=>fns[DK_STAT[l.stat]](r.s)).filter(v=>v!=null).slice(0,10); if(vals.length<8) continue;
+    const hits=vals.filter(v=>l.side==='under'?v<l.line:v>l.line).length, hr=hits/vals.length; if(hr<0.6) continue; scored.push({l,hits,n:vals.length,score:l.p+0.25*(hr-0.5)}); }
+  scored.sort((a,b)=>b.score-a.score);
+  const pick=[], per={}, seen=new Set(); for(const x of scored){ if(seen.has(x.l.player)||(per[x.l.ev]||0)>=2) continue; seen.add(x.l.player); per[x.l.ev]=(per[x.l.ev]||0)+1; pick.push(x); if(pick.length===5) break; }
+  if(pick.length>=3){ const out=[];
+    for(const x of pick){ const l=x.l, id=[l.ev,l.player,l.stat,l.line,l.side].join('|');
+      if(!PAPER.list.some(p=>p.id===id)) PAPER.list.push({id, ev:String(l.ev), sk, player:l.player, name:l.pname, stat:l.stat, line:l.line, side:l.side, price:l.price, book:'DraftKings', src:'ESPN', game:l.game, start:l.start, saved:Date.now(), quoted:null, checked:l.checked, status:'pending', tag:'top',
+        why:`${l.side==='over'?'Over':'Under'} in ${x.hits} of his last ${x.n} · price leans ${pct(l.p)}`});
+      out.push(id); }
+    TOP5.st[key]=out; store.set('wc_top5',TOP5.st); savePaper(); }
+  TOP5.busy=false; if(PP.sport===sk) renderPP();
+}
+function top5HTML(){
+  if(dayOffset!==0) return '';
+  const key=ymd(0)+'|'+PP.sport, ids=TOP5.st[key]||[], picks=PAPER.list.filter(p=>ids.includes(p.id)), x=paperStats(PAPER.list.filter(p=>p.tag==='top'));
+  const rec=`${x.won}-${x.lost}${x.push?`-${x.push}`:''} on ${x.n} graded`;
+  if(!picks.length) return TOP5.busy?`<div class="tn8h">🔥 Today's top 5</div><div class="note" style="margin:0">Checking each player's last 10 games…</div>`:'';
+  const NICE={'points':'Points','rebounds':'Rebounds','assists':'Assists','threes':'3-pointers','pts+reb+ast':'Pts+Reb+Ast','passing yards':'Pass yards','rushing yards':'Rush yards','receiving yards':'Rec yards','receptions':'Receptions'};
+  const icon={won:'✅ ',lost:'❌ ',push:'➖ ',void:'⚪ ',pending:''};
+  const card=p=>{ const leg=(DKX[p.ev]?.legs||[]).find(l=>l.cat==='prop'&&l.player===p.player&&l.stat===p.stat&&l.side===p.side);
+    return `<a href="#props" ${leg?`data-px="${esc(leg.id)}"`:''} class="${p.status==='won'?'won':p.status==='lost'?'lost':''}"><b>${icon[p.status]||''}${esc(p.name)}</b><span style="color:var(--text);font-weight:700">${p.side==='over'?'More':'Less'} ${p.line} ${esc(NICE[p.stat]||p.stat)} · ${fmtA(p.price)}</span><span>${esc(p.why||'')}</span></a>`; };
+  return `<div class="tn8h">🔥 Today's top 5 <span style="text-transform:none;letter-spacing:0;font-weight:600">· record ${rec}</span></div><div class="tn8">${picks.map(card).join('')}</div>
+    <div class="note" style="margin:6px 0 0">Picked by one fixed rule and graded automatically as paper picks. ${x.n<100?`<b>Unproven:</b> ${x.n} graded so far, and it needs about 100 before the record means anything.`:''}</div>`;
+}
 
 /* ---- Real DraftKings player props (via ESPN) for every player the book lists, not just team leaders ---- */
 async function loadPPDK(){
@@ -3453,7 +3516,7 @@ function renderPP(){
   if(PP.loading && view!=='dk') h+=`<div class="note">Loading player game logs (${PP.players.filter(p=>p.log!==undefined).length}/${PP.players.length})…</div>${skel(2)}`;
   if(Object.keys(PP.book).length) h+=`<div class="note">Want a combo? Lines loaded here are now in the <a href="#odds" style="color:var(--accent)">combo shuffler</a> under Best odds &amp; parlay (pick the same sport there).</div>`;
   h+=`<footer>Hit rates describe past games against today's line; they don't predict the next one, and books set lines knowing these numbers. Player stats: ESPN. Lines: The Odds API. Not betting advice.</footer>`;
-  if(view==='dk'){ h=ppDKHTML()+paperHTML()+`<div class="note" style="margin-top:14px">Other ways to look at this: ${togg}</div><footer>Lines and prices: DraftKings via ESPN, refreshed every 5 minutes. Your book's price can differ. Hit rates describe past games; they don't predict the next one. For entertainment and analysis only, not betting advice.</footer>`; ppDKForm(); }
+  if(view==='dk'){ makeTop5(); h=top5HTML()+ppDKHTML()+paperHTML()+`<div class="note" style="margin-top:14px">Other ways to look at this: ${togg}</div><footer>Lines and prices: DraftKings via ESPN, refreshed every 5 minutes. Your book's price can differ. Hit rates describe past games; they don't predict the next one. For entertainment and analysis only, not betting advice.</footer>`; ppDKForm(); }
   h+=entryTray()+'<div style="height:30vh"></div>';
   const y=$('#pp').scrollTop; $('#ppbody').innerHTML=h; $('#pp').scrollTop=y;
   if(PP.loading && !PP._tick){ PP._tick=setTimeout(()=>{ PP._tick=null; if(PP.loading) renderPP(); },1500); }
