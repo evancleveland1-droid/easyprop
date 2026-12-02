@@ -298,6 +298,23 @@ h2.sec{font-size:12px;letter-spacing:.12em;margin:26px 0 12px}
 .brf{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11.5px;color:var(--muted);margin-top:7px;align-items:center}
 .brf b{color:var(--text)} .brf a{margin-left:auto;font-weight:800;color:var(--accent);text-decoration:none;white-space:nowrap}
 .neoff .brg{opacity:.45}
+/* easy board */
+.bchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px 2px} .bchips::-webkit-scrollbar{display:none}
+.bchip{flex:none;font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 15px;cursor:pointer;white-space:nowrap}
+.bchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#pp .pkgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:700px){#pp .pkgrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.pk2{cursor:pointer;border-radius:18px;padding:12px 10px 10px;gap:3px;transition:transform .1s}
+.pk2:active{transform:scale(.985)}
+.pk2 img{width:72px;height:72px}
+.pk2 .nm{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk2 .ln{font-size:32px;font-family:inherit;letter-spacing:-.02em}
+.pk2 .st{font-size:13px;font-weight:700;color:var(--text)}
+.pk2 .hr{font-size:11.5px;color:var(--muted);min-height:16px}
+.pk2 .ml button{padding:9px 0 7px;border-radius:12px;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:0;border-width:1.5px}
+.pk2 .ml button small{font-size:11px;font-weight:600;opacity:.75}
+.pk2 .ml button.on.more,.pk2 .ml button.on.less{background:var(--accent);border-color:var(--accent);color:#fff}
+#ppsports .tab,#ppgames .tab{font-size:13.5px}
 .tn8h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:14px 0 6px}
 .tn8{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px} .tn8::-webkit-scrollbar{display:none}
 .tn8 a{flex:none;min-width:150px;max-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 11px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
@@ -449,9 +466,9 @@ header .tabs{padding-bottom:10px}
 
 <!-- bottom navigation -->
 <nav class="bnav" id="bnav">
-  <button data-nav=""><b>🏠</b><span>Games</span></button>
+  <button data-nav="#props" id="propsopen"><b>🎯</b><span>Board</span></button>
+  <button data-nav=""><b>🏟</b><span>Games</span></button>
   <button data-nav="#today" id="tpopen"><b>⭐</b><span>Picks</span></button>
-  <button data-nav="#props" id="propsopen"><b>🎯</b><span>Props</span></button>
   <button data-nav="#results"><b>📊</b><span>Results</span></button>
   <button id="moreopen"><b>☰</b><span>More</span></button>
 </nav>
@@ -499,7 +516,7 @@ header .tabs{padding-bottom:10px}
 
 <div class="gv" id="pp" hidden>
   <div class="gvh"><div class="wrap">
-    <div class="gvtop"><button class="back" id="ppback">‹ Games</button><b style="font-size:16px">Player props</b></div>
+    <div class="gvtop"><b style="font-size:19px;color:var(--accent);font-weight:800">● EasyProp</b><span style="flex:1"></span><button class="back" id="ppback" style="font-size:12.5px">All games ›</button></div>
     <div class="tabs" id="ppsports"></div>
     <div class="tabs" id="ppgames"></div>
   </div></div>
@@ -1208,7 +1225,7 @@ function updateSlipFab(){
   f.hidden=!n || !$('#sl')?.hidden; if(f.hidden) return;
   const books=new Set(OB.slip.flatMap(l=>Object.keys(l.prices)));
   let best=0; for(const k of books){ if(OB.slip.every(l=>l.prices[k]!=null)) best=Math.max(best, OB.slip.reduce((t,l)=>t*decOdds(l.prices[k]),1)); }
-  f.innerHTML=`<span class="c">${n}</span> Bet slip${best?` <b>${toAmerican(best)}</b>`:''}<span style="opacity:.8">›</span>`;
+  f.innerHTML=`<span class="c">${n}</span> ${n===1?'pick':'picks'}${best?` <b>${toAmerican(best)}</b>`:''} · View slip<span style="opacity:.8">›</span>`;
 }
 function boardCard(g){
   const {sport,ev,status,state,home,away,out}=g, live=state==='in', fin=state==='post', c=ev.competitions[0];
@@ -3086,7 +3103,10 @@ function closeProps(){ $('#pp').hidden=true; if($('#gv').hidden&&$('#ob').hidden
 
 async function loadPPGames(){
   PP.loading=true; PP.msg=''; PP.players=[]; PP.day=dayOffset; renderPP();
-  try{ PP.games=(await fetchSport(ppSport(), ymd(dayOffset))).map(x=>x.ev).filter(ev=>(ev.competitions[0].status||ev.status).type.state!=='post'); }
+  PP.rolled=false;
+  try{ const isPre=ev=>(ev.competitions[0].status||ev.status).type.state==='pre';
+    PP.games=(await fetchSport(ppSport(), ymd(dayOffset))).map(x=>x.ev).filter(ev=>(ev.competitions[0].status||ev.status).type.state!=='post');
+    if(dayOffset===0 && !PP.games.some(isPre)){ const sk=PP.sport, nx=(await fetchSport(ppSport(), ymd(1))).map(x=>x.ev).filter(isPre); if(PP.sport===sk && nx.length){ PP.games=PP.games.concat(nx); PP.rolled=true; } } }
   catch(e){ PP.games=[]; PP.msg=`Couldn't load ${ppSport().label} games (${e.message}).`; }
   if(PP.game!=='all' && !PP.games.some(g=>g.id===PP.game)) PP.game='all';
   loadPPDK();
@@ -3304,6 +3324,7 @@ function paperHTML(){
     <div class="note">Each pick keeps the line, price, book and time from when you saved it. Graded from ESPN box scores: void if he did not play or the game was cancelled, push if he lands exactly on the line.</div></div>`;
 }
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-dkadd]')) return;   // More / Less buttons add a pick; only the rest of the card opens the details
   const o=e.target.closest('[data-px]'); if(o){ e.stopPropagation(); openPX(o.dataset.px); return; }
   if(e.target.closest('#pxback')){ closePX(); return; }
   const sv=e.target.closest('[data-pxsave]'); if(sv&&PX.leg){ savePaperPick(PX.leg, sv.dataset.pxsave); renderPX(); return; }
@@ -3335,15 +3356,18 @@ async function ppDKForm(){
 }
 function ppDKHTML(){
   const all=ppDKAll(), cnt=c=>all.filter(l=>l.cat===c).length;
-  let h=`<div class="bookchips" style="margin-top:10px">${[['prop','Over / under'],['mile','Milestones (15+ pts)'],['scorer','Scorers & specials']].map(([k,l])=>`<label style="${PP.dkCat===k?'background:var(--text);color:var(--bg)':''}" data-dkcat="${k}">${l} · ${cnt(k)}</label>`).join('')}</div>`;
+  let h='__PPQ__';
   const inCat=all.filter(l=>l.cat===PP.dkCat), stats=[...new Set(inCat.map(l=>l.stat||l.label.split(' ').slice(-2).join(' ')))].sort((a,b)=>((DK_ORDER.indexOf(a)+1)||99)-((DK_ORDER.indexOf(b)+1)||99));
   const statOf=l=>l.stat||l.label.split(' ').slice(-2).join(' ');
   if(PP.dkStat!=='all' && !stats.includes(PP.dkStat)) PP.dkStat='all';
-  h+=`<div class="bookchips">${[['all','All'],...stats.map(x=>[x,x])].map(([k,l])=>`<label style="${PP.dkStat===k?'background:var(--text);color:var(--bg)':''}" data-dkstat="${esc(k)}">${esc(l)}</label>`).join('')}</div>`;
-  h+=`<div class="note"><b>Real DraftKings lines and prices</b> (via ESPN) for every player the book lists${PP.dkLeft>0?` · loading ${PP.dkLeft} more game${PP.dkLeft>1?'s':''}…`:''}. “Market” is the chance the price implies with the book's cut removed. ${PP.game==='all'?'Tap a game above to also see how often each player has cleared his line lately.':'Hit rates are from each player’s last 10 games against this exact line.'}</div>`;
+  const NICE={'points':'Points','rebounds':'Rebounds','assists':'Assists','threes':'3-pointers','pts+reb+ast':'Pts+Reb+Ast','pts+reb':'Pts+Reb','pts+ast':'Pts+Ast','ast+reb':'Reb+Ast','steals':'Steals','blocks':'Blocks','passing yards':'Pass yards','rushing yards':'Rush yards','receiving yards':'Rec yards','receptions':'Receptions','shots on goal':'Shots'};
+  const chip=(on,attr,l)=>`<button class="bchip ${on?'on':''}" ${attr}>${l}</button>`;
+  h+=`<div class="bchips">${PP.dkCat==='prop'
+      ? chip(PP.dkStat==='all','data-dkstat="all"','🔥 All')+stats.map(x=>chip(PP.dkStat===x,`data-dkstat="${esc(x)}"`,esc(NICE[x]||x))).join('')+(cnt('mile')?chip(false,'data-dkcat="mile"','Milestones'):'')+(cnt('scorer')?chip(false,'data-dkcat="scorer"','Scorers'):'')
+      : chip(false,'data-dkcat="prop"','‹ More / Less')+chip(PP.dkStat==='all','data-dkstat="all"',PP.dkCat==='mile'?'All milestones':'All scorers')+stats.map(x=>chip(PP.dkStat===x,`data-dkstat="${esc(x)}"`,esc(NICE[x]||x))).join('')}</div>`;
+  h+=`<div class="note" style="margin:8px 0 0">${PP.rolled?'<b>Today’s games have started, so these are tomorrow’s.</b> ':''}Tap <b>More</b> or <b>Less</b> to add a pick. Tap a player to see why and compare prices.${PP.dkLeft>0?` Loading ${PP.dkLeft} more game${PP.dkLeft>1?'s':''}…`:''}</div>`;
   if(NE.on) h+=`<div class="nebar ok">🌽 Nebraska casino mode: prices are DraftKings lines; the casino's will differ, so check the board at the window.</div>`;
-  h+=paperHTML();
-  h+=`<input id="ppq" type="search" placeholder="Search a player" aria-label="Search players" autocomplete="off" value="${esc(PP.q||'')}">`;
+  h=h.replace('__PPQ__',`<input id="ppq" type="search" placeholder="Search a player" aria-label="Search players" autocomplete="off" value="${esc(PP.q||'')}">`);
   const pq=(PP.q||'').trim().toLowerCase();
   const list=inCat.filter(l=>(PP.dkStat==='all'||statOf(l)===PP.dkStat) && (!pq||l.label.toLowerCase().includes(pq))), onSlip=l=>OB.slip.some(x=>x.label===l.label);
   const tm=l=>new Date(l.start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}), img=id=>`https://a.espncdn.com/i/headshots/${LEAGUE_IMG[PP.sport]||'nba'}/players/full/${id}.png`;
@@ -3353,12 +3377,11 @@ function ppDKHTML(){
     const m=new Map(); for(const l of list){ const k=l.ev+'|'+l.player+'|'+l.stat; (m.get(k)||m.set(k,{}).get(k))[l.side]=l; }
     const cards=[...m.values()].filter(c=>c.over&&c.under).sort((a,b)=>((DK_ORDER.indexOf(a.over.stat)+1)||99)-((DK_ORDER.indexOf(b.over.stat)+1)||99)||b.over.line-a.over.line);
     h+=`<div class="pkgrid">${cards.slice(0,150).map(c=>{ const o=c.over, u=c.under, name=o.label.split(' over ')[0], sel=onSlip(o)||onSlip(u);
-      return `<div class="pk ${sel?'sel':''}"><img src="${img(o.player)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      return `<div class="pk pk2 ${sel?'sel':''}" data-px="${esc(o.id)}"><img src="${img(o.player)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="nm">${esc(name)}</div><div class="mt">${esc(o.game)} · ${tm(o)}</div>
-        <div class="ln">${o.line}</div><div class="st">${esc(o.stat)}</div>
-        <div class="hr">Market: over <b>${pct(o.p)}</b>${o.hit?` · over ${esc(o.hit)}`:''}</div>
-        <div class="ml"><button class="less ${onSlip(u)?'on':''}" data-dkadd="${esc(u.id)}">Under ${fmtA(u.price)}</button><button class="more ${onSlip(o)?'on':''}" data-dkadd="${esc(o.id)}">Over ${fmtA(o.price)}</button></div>
-        <button class="addb" data-px="${esc(o.id)}" style="margin-top:6px">Compare books &amp; why ›</button></div>`; }).join('')}</div>
+        <div class="ln">${o.line}</div><div class="st">${esc(NICE[o.stat]||o.stat)}</div>
+        <div class="hr">${o.hit?`Over ${esc(o.hit)}`:`Price leans ${o.p>=0.5?'over':'under'} ${pct(Math.max(o.p,1-o.p))}`} · <span style="color:var(--accent);font-weight:700">why ›</span></div>
+        <div class="ml"><button class="less ${onSlip(u)?'on':''}" data-dkadd="${esc(u.id)}">Less<small>${fmtA(u.price)}</small></button><button class="more ${onSlip(o)?'on':''}" data-dkadd="${esc(o.id)}">More<small>${fmtA(o.price)}</small></button></div></div>`; }).join('')}</div>
       ${cards.length>150?`<div class="note">Showing 150 of ${cards.length}. Pick a stat or a game to narrow it.</div>`:''}`;
   } else {
     const rows=[...list].sort((a,b)=>b.p-a.p);
@@ -3371,7 +3394,7 @@ document.addEventListener('input',e=>{ if(e.target.id!=='ppq') return; PP.q=e.ta
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-dkcat]'); if(c){ PP.dkCat=c.dataset.dkcat; PP.dkStat='all'; renderPP(); return; }
   const t=e.target.closest('[data-dkstat]'); if(t){ PP.dkStat=t.dataset.dkstat; renderPP(); return; }
-  const a=e.target.closest('[data-dkadd]'); if(!a) return; e.stopPropagation();
+  const a=e.target.closest('[data-dkadd]'); if(!a) return; e.stopPropagation(); e.stopImmediatePropagation();
   const l=ppDKAll().find(x=>x.id===a.dataset.dkadd); if(!l) return;
   const i=OB.slip.findIndex(x=>x.label===l.label);
   if(i>=0){ OB.slip.splice(i,1); store.set('wc_slip',OB.slip); renderSlip(); updateSlipFab(); }
@@ -3397,10 +3420,10 @@ function ppRows(){
 }
 function renderPP(){
   if($('#pp').hidden) return;
-  $('#ppsports').innerHTML=PP_SPORTS.map(k=>`<button class="tab ${PP.sport===k?'on':''}" data-pps="${k}">${BY_KEY[k].label}</button>`).join('');
-  $('#ppgames').innerHTML=`<button class="tab ${PP.game==='all'?'on':''}" data-ppg="all">All games · top players</button>`+
-    PP.games.map(ev=>{ const c=ev.competitions[0], st=(c.status||ev.status).type, a=c.competitors.find(x=>x.homeAway==='away').team.abbreviation, h=c.competitors.find(x=>x.homeAway==='home').team.abbreviation;
-      return `<button class="tab ${PP.game===ev.id?'on':''}" data-ppg="${ev.id}">${a} @ ${h} · ${st.state==='in'?'<span style="color:var(--live)">live</span>':new Date(ev.date).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</button>`; }).join('');
+  $('#ppsports').innerHTML=PP_SPORTS.map(k=>`<button class="tab ${PP.sport===k?'on':''}" data-pps="${k}">${SPORT_ICON[k]||''} ${BY_KEY[k].label}</button>`).join('');
+  $('#ppgames').innerHTML=`<button class="tab ${PP.game==='all'?'on':''}" data-ppg="all">All games</button>`+
+    PP.games.map(ev=>{ const c=ev.competitions[0], st=(c.status||ev.status).type, a=c.competitors.find(x=>x.homeAway==='away').team.abbreviation, h=c.competitors.find(x=>x.homeAway==='home').team.abbreviation, d=new Date(ev.date), tom=d.toDateString()!==new Date().toDateString();
+      return `<button class="tab ${PP.game===ev.id?'on':''}" data-ppg="${ev.id}">${a} @ ${h} · ${st.state==='in'?'<span style="color:var(--live)">live</span>':(tom?d.toLocaleDateString(undefined,{weekday:'short'})+' ':'')+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</button>`; }).join('');
   let h='';
   const props=ppProps();
   h+=`<div class="bookchips" style="margin-top:12px">${[['','All props'],...props.map(([l])=>[l,l])].map(([k,l])=>`<label style="${(PP.prop||'')===k?'background:var(--text);color:var(--bg)':''}" data-ppp="${esc(k)}">${esc(l)}</label>`).join('')}</div>`;
@@ -3430,7 +3453,7 @@ function renderPP(){
   if(PP.loading && view!=='dk') h+=`<div class="note">Loading player game logs (${PP.players.filter(p=>p.log!==undefined).length}/${PP.players.length})…</div>${skel(2)}`;
   if(Object.keys(PP.book).length) h+=`<div class="note">Want a combo? Lines loaded here are now in the <a href="#odds" style="color:var(--accent)">combo shuffler</a> under Best odds &amp; parlay (pick the same sport there).</div>`;
   h+=`<footer>Hit rates describe past games against today's line; they don't predict the next one, and books set lines knowing these numbers. Player stats: ESPN. Lines: The Odds API. Not betting advice.</footer>`;
-  if(view==='dk'){ h=`<div style="margin-top:12px">${togg}</div>`+ppDKHTML()+`<footer>Lines and prices: DraftKings via ESPN, refreshed every 5 minutes. Your book's price can differ. Hit rates describe past games; they don't predict the next one. For entertainment and analysis only, not betting advice.</footer>`; ppDKForm(); }
+  if(view==='dk'){ h=ppDKHTML()+paperHTML()+`<div class="note" style="margin-top:14px">Other ways to look at this: ${togg}</div><footer>Lines and prices: DraftKings via ESPN, refreshed every 5 minutes. Your book's price can differ. Hit rates describe past games; they don't predict the next one. For entertainment and analysis only, not betting advice.</footer>`; ppDKForm(); }
   h+=entryTray()+'<div style="height:30vh"></div>';
   const y=$('#pp').scrollTop; $('#ppbody').innerHTML=h; $('#pp').scrollTop=y;
   if(PP.loading && !PP._tick){ PP._tick=setTimeout(()=>{ PP._tick=null; if(PP.loading) renderPP(); },1500); }
@@ -3509,7 +3532,7 @@ $('#sl').addEventListener('change',e=>{ if(e.target.id==='stake'){ OB.stake=+e.t
 $('#picks').addEventListener('click',e=>{ const sr=e.target.closest('[data-showrec]'); if(sr){ PK.showAll=sr.dataset.showrec==='1'; render(); return; }
   const h=e.target.closest('[data-hp]'); if(h){ if(e.target.closest('.leg')) return; const id=h.dataset.hp; HP.open.has(id)?HP.open.delete(id):HP.open.add(id); renderPicks(); return; }
   const b=e.target.closest('[data-pk2]'); if(!b||e.target.closest('.leg')) return; const id=b.dataset.pk2; PK.open.has(id)?PK.open.delete(id):PK.open.add(id); renderPicks(); });
-$('#ppback').onclick=()=>{ if(location.hash) history.back(); else closeProps(); };
+$('#ppback').onclick=()=>{ location.hash=''; };
 $('#ppsports').addEventListener('click',e=>{ const b=e.target.closest('[data-pps]'); if(!b) return; PP.sport=b.dataset.pps; store.set('wc_ppsport',PP.sport); PP.game='all'; PP.prop=null; PP.book={}; PP.bookMsg=''; loadPPGames(); });
 $('#ppgames').addEventListener('click',e=>{ const b=e.target.closest('[data-ppg]'); if(!b) return; PP.game=b.dataset.ppg; loadPPPlayers(); });
 $('#pp').addEventListener('click',e=>{
@@ -4038,6 +4061,8 @@ function route(){
   const m=location.hash.match(/^#g\/(\w+)\/(\d+)/); if(m&&BY_KEY[m[1]]) openGame(m[1],m[2]); else if(!$('#gv').hidden) closeGame(); }
 addEventListener('hashchange',route);
 neBanner();
+// open on the pick board the first time in a visit; after that, an empty address means the Games page
+try{ if(!location.hash && !sessionStorage.getItem('wc_landed')){ sessionStorage.setItem('wc_landed','1'); location.replace('#props'); } else sessionStorage.setItem('wc_landed','1'); }catch(e){}
 
 /* ---------------- Events ---------------- */
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(!b) return; tab=b.dataset.k; store.set('wc_tab',tab); lastGames=[]; $('#list').innerHTML='<div class="empty">Loading…</div>'; renderTabs({}); refresh(); });
