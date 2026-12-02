@@ -2107,7 +2107,7 @@ function addLegsToSlip(legs){
   for(const l of legs){ const id=`x|${l.ev||''}|${l.label}`; if(!OB.slip.some(x=>x.id===id || x.label===l.label)) OB.slip.push({id, ev:l.ev||'', game:l.game||'', sport:l.sk||'', label:l.label, prices:{draftkings:l.price??-110}, fair:l.fair??null, start:l.start||''}); }
   store.set('wc_slip',OB.slip); renderSlip(); updateSlipFab();
 }
-function openTP(){ $('#tp').hidden=false; document.body.style.overflow='hidden'; renderTP(); loadHandPicks(); ensureDailyPicks(); loadTPGames(); loadTPLines(); ['nba','nfl','ncaaf','ncaam'].forEach(sk=>loadTPProps(sk,tpDay())); liveWatch(true); }
+function openTP(){ $('#tp').hidden=false; document.body.style.overflow='hidden'; (async()=>{ for(const k of ['nba','nfl']){ try{ await ensureTop5(k); }catch(e){} } gradePaper(); })(); renderTP(); loadHandPicks(); ensureDailyPicks(); loadTPGames(); loadTPLines(); ['nba','nfl','ncaaf','ncaam'].forEach(sk=>loadTPProps(sk,tpDay())); liveWatch(true); }
 function closeTP(){ $('#tp').hidden=true; if([...document.querySelectorAll('.gv')].every(x=>x.hidden)) document.body.style.overflow=''; }
 function renderTP(){
   if($('#tp').hidden) return;
@@ -2145,13 +2145,23 @@ function renderTP(){
   $('#tptabs').hidden=$('#tpwho').hidden=!!TP.simple;
   if(TP.simple){
     $('#tpday').innerHTML=[0,1,2].map(o=>`<button class="tab ${TP.off===o?'on':''}" data-tpd="${o}">${dayChipLabel(o)}</button>`).join('');
-    const mine=all.filter(b=>b.picker==='claude'&&tpKind(b)!=='futures'), sing=mine.filter(b=>tpKind(b)==='singles'), rest=mine.filter(b=>tpKind(b)!=='singles');
+    const mine=all.filter(b=>b.picker==='claude'&&tpKind(b)!=='futures'), sing=mine.filter(b=>tpKind(b)==='singles'), rest=mine.filter(b=>tpKind(b)==='parlays');
+    const cprops=mine.filter(b=>tpKind(b)==='props'), fprops=all.filter(b=>b.picker==='formula'&&!b.auto&&tpKind(b)==='props');
+    const t5=TP.off===0?['nba','nfl'].map(k=>top5HTML(k,'#today')).join(''):'';
+    const posted=k=>TOP5.posted?.[k], gms=k=>TOP5.games?.[k];
+    const propsNote=TP.off!==0?'':TOP5.busy?'Checking players’ last 10 games for today’s top 5…'
+      : t5?'' : ['nba','nfl'].map(k=>gms(k)===0?`No ${BY_KEY[k].label} games left to start today.`:gms(k)==null?'':posted(k)===0?`${BY_KEY[k].label}: the book hasn’t posted player props yet. They usually go up the morning of the game.`:posted(k)!=null?`${BY_KEY[k].label}: props are posted, but none passed the top-5 rule today, so none are listed.`:'').filter(Boolean).join(' ')||'Loading today’s posted props…';
+    const propsSec=`<h2 class="sec">🎯 Player props</h2>${t5}${propsNote?`<div class="note" style="margin:6px 0">${esc(propsNote)}</div>`:''}
+      ${cprops.length?`<div class="note" style="margin:10px 0 4px"><b>Claude's prop picks</b> (lines posted with the pick; check them against your app)</div>${cprops.map(tpCard).join('')}`:''}
+      ${fprops.length?`<div class="note" style="margin:10px 0 4px"><b>Formula's prop parlay</b></div>${fprops.map(tpCard).join('')}`:''}
+      <a href="#props" class="oddsbtn" style="display:inline-flex;margin-top:8px;text-decoration:none">🎯 Open the full prop board</a>`;
     const C=HP.bets?handStat('claude'):null, F=HP.bets?handStat('formula'):null;
     h=(TP.off===0?tiersHTML():'')
       +(C?`<div class="pc"><b>📊 Honest scoreboard</b><div class="note" style="margin:4px 0 0">Claude's picks so far: <b>${C.w}-${C.l}</b>. The formula's: <b>${F.w}-${F.l}</b>. ${C.w<=C.l*1.1?'That is about break-even, not a proven edge.':''} <a href="#results" style="color:var(--accent);font-weight:700">See every graded pick ›</a></div></div>`:'')
-      +(sing.length?`<h2 class="sec">🤖 Claude's singles · ${sing.length}</h2>${sing.map(tpCard).join('')}`:'')
+      +propsSec
+      +(sing.length?`<h2 class="sec">🤖 Claude's game picks · ${sing.length}</h2>${sing.map(tpCard).join('')}`:'')
       +(rest.length?(()=>{ const pay=b=>b.legs.reduce((t,l)=>t*decOdds(l.price),1), top=[...rest].sort((a,b)=>pay(a)-pay(b)).slice(0,5); return `<h2 class="sec">🤖 Claude's parlays · ${top.length}${rest.length>top.length?` of ${rest.length}, safest first`:''}</h2>${top.map(tpCard).join('')}`; })():'')
-      +(!mine.length?`<div class="empty">${HP.busy?'Loading picks…':TP.off===0?'Claude’s picks for today aren’t posted yet. They go up around 8:30 each morning.':'No picks posted for this day yet.'}</div>`:'')
+      +(!sing.length&&!rest.length?`<div class="empty">${HP.busy?'Loading picks…':TP.off===0?'Claude’s picks for today aren’t posted yet. They go up around 8:30 each morning.':'No picks posted for this day yet.'}</div>`:'')
       +`<button class="tbtn morebtn" data-tpfull="1">Show every idea (${all.length}): formula picks, combos and futures</button>
         <a href="#build" class="oddsbtn" style="display:inline-flex;margin-top:10px;text-decoration:none">🛠 Build my own bet</a>
         <footer>Prices are DraftKings via ESPN at the time of the pick; your book's may differ. Paper picks for research: nothing is guaranteed. Not betting advice.</footer>`;
@@ -3364,11 +3374,27 @@ document.addEventListener('click',e=>{
    Rule: real DraftKings over/unders priced between -150 and +120 where the price already leans that way (52%+),
    and the player went that way in at least 6 of his last 8-10 games at this exact line. Best five, one per player, two per game. */
 const TOP5={busy:false, tried:{}, st:store.get('wc_top5',{})};
-async function makeTop5(){
-  const sk=PP.sport, day=ymd(0), key=day+'|'+sk, sport=BY_KEY[sk];
-  if(TOP5.busy||TOP5.st[key]||TOP5.tried[key]||PP.dkLeft>0||dayOffset!==0||!/basketball|football/.test(sport.path)) return;
-  const legs=PP.games.flatMap(ev=>DKX[ev.id]?.legs||[]).filter(l=>l.cat==='prop'&&DK_STAT[l.stat]&&l.price>=-150&&l.price<=120&&l.p>=0.52&&new Date(l.start)>new Date()&&!neWhy(l.ev,'prop'));
-  if(legs.length<10) return; TOP5.busy=true; TOP5.tried[key]=true; renderPP();
+const top5Redraw=()=>{ try{ renderPP(); }catch(e){} try{ renderTP(); }catch(e){} };
+function makeTop5(){ if(PP.dkLeft>0||dayOffset!==0) return; return top5Core(PP.sport, PP.games); }
+// from the Picks screen: load today's games and their real DraftKings props for one league, then build its top 5
+async function ensureTop5(sk){
+  const key=ymd(0)+'|'+sk, sport=BY_KEY[sk]; if(!sport) return;
+  if(TOP5.st[key]){   // already picked today: just make sure its games' lines are loaded so the cards can open
+    const need=[...new Set(PAPER.list.filter(p=>TOP5.st[key].includes(p.id)&&p.status==='pending'&&!DKX[p.ev]?.legs?.length).map(p=>p.ev))]; if(!need.length||(TOP5.warm ||= {})[key]) return; TOP5.warm[key]=true;
+    try{ const evs=(await fetchSport(sport, ymd(0))).map(x=>x.ev).filter(ev=>need.includes(String(ev.id))&&(ev.competitions[0].status||ev.status).type.state==='pre'); await pool(evs,3,async ev=>{ try{ await loadDKX(sk,ev,false); }catch(e){} }); if(evs.length) top5Redraw(); }catch(e){} return; }
+  if(TOP5.tried[key]||TOP5.busy) return;
+  let evs=[]; try{ evs=(await fetchSport(sport, ymd(0))).map(x=>x.ev).filter(ev=>(ev.competitions[0].status||ev.status).type.state==='pre'); }catch(e){ return; }
+  (TOP5.games ||= {})[sk]=evs.length; if(!evs.length){ top5Redraw(); return; }
+  await pool(evs,3,async ev=>{ try{ await loadDKX(sk,ev,false); }catch(e){} });
+  await top5Core(sk, evs);
+}
+async function top5Core(sk, games){
+  const day=ymd(0), key=day+'|'+sk, sport=BY_KEY[sk];
+  if(TOP5.busy||TOP5.st[key]||TOP5.tried[key]||!/basketball|football/.test(sport.path)) return;
+  const legs=games.flatMap(ev=>DKX[ev.id]?.legs||[]).filter(l=>l.cat==='prop'&&DK_STAT[l.stat]&&l.price>=-150&&l.price<=120&&l.p>=0.52&&new Date(l.start)>new Date()&&!neWhy(l.ev,'prop'));
+  { const cnt=games.flatMap(ev=>DKX[ev.id]?.legs||[]).filter(l=>l.cat==='prop').length, was=(TOP5.posted ||= {})[sk]; TOP5.posted[sk]=cnt;
+    if(legs.length<10){ if(was!==cnt) top5Redraw(); return; } }   // redraw only when the count changed, so this can't loop
+  TOP5.busy=true; TOP5.tried[key]=true; top5Redraw();
   const cand=[...legs].sort((a,b)=>b.p-a.p).slice(0,18), ids=[...new Set(cand.map(l=>l.player))], logs={}, fns=Object.fromEntries([...BB_PROPS,...FB_PROPS]), bb=isBB(sport);
   await pool(ids,5,async id=>{ try{ logs[id]=await gamelog(sport,id); }catch(e){} });
   const scored=[];
@@ -3382,18 +3408,20 @@ async function makeTop5(){
         why:`${l.side==='over'?'Over':'Under'} in ${x.hits} of his last ${x.n} · price leans ${pct(l.p)}`});
       out.push(id); }
     TOP5.st[key]=out; store.set('wc_top5',TOP5.st); savePaper(); }
-  TOP5.busy=false; if(PP.sport===sk) renderPP();
+  TOP5.busy=false; top5Redraw();
 }
-function top5HTML(){
-  if(dayOffset!==0) return '';
-  const key=ymd(0)+'|'+PP.sport, ids=TOP5.st[key]||[], picks=PAPER.list.filter(p=>ids.includes(p.id)), x=paperStats(PAPER.list.filter(p=>p.tag==='top'));
+function top5HTML(sk, href){
+  sk=sk||PP.sport; href=href||'#props';
+  if(dayOffset!==0 && href==='#props') return '';
+  const lg=href==='#props'?'':` · ${BY_KEY[sk]?.label||sk}`;
+  const key=ymd(0)+'|'+sk, ids=TOP5.st[key]||[], picks=PAPER.list.filter(p=>ids.includes(p.id)), x=paperStats(PAPER.list.filter(p=>p.tag==='top'));
   const rec=`${x.won}-${x.lost}${x.push?`-${x.push}`:''} on ${x.n} graded`;
-  if(!picks.length) return TOP5.busy?`<div class="tn8h">🔥 Today's top 5</div><div class="note" style="margin:0">Checking each player's last 10 games…</div>`:'';
+  if(!picks.length) return TOP5.busy&&href==='#props'?`<div class="tn8h">🔥 Today's top 5</div><div class="note" style="margin:0">Checking each player's last 10 games…</div>`:'';
   const NICE={'points':'Points','rebounds':'Rebounds','assists':'Assists','threes':'3-pointers','pts+reb+ast':'Pts+Reb+Ast','passing yards':'Pass yards','rushing yards':'Rush yards','receiving yards':'Rec yards','receptions':'Receptions'};
   const icon={won:'✅ ',lost:'❌ ',push:'➖ ',void:'⚪ ',pending:''};
   const card=p=>{ const leg=(DKX[p.ev]?.legs||[]).find(l=>l.cat==='prop'&&l.player===p.player&&l.stat===p.stat&&l.side===p.side);
-    return `<a href="#props" ${leg?`data-px="${esc(leg.id)}"`:''} class="${p.status==='won'?'won':p.status==='lost'?'lost':''}"><b>${icon[p.status]||''}${esc(p.name)}</b><span style="color:var(--text);font-weight:700">${p.side==='over'?'More':'Less'} ${p.line} ${esc(NICE[p.stat]||p.stat)} · ${fmtA(p.price)}</span><span>${esc(p.why||'')}</span></a>`; };
-  return `<div class="tn8h">🔥 Today's top 5 <span style="text-transform:none;letter-spacing:0;font-weight:600">· record ${rec}</span></div><div class="tn8">${picks.map(card).join('')}</div>
+    return `<a href="${href}" ${leg?`data-px="${esc(leg.id)}"`:''} class="${p.status==='won'?'won':p.status==='lost'?'lost':''}"><b>${icon[p.status]||''}${esc(p.name)}</b><span style="color:var(--text);font-weight:700">${p.side==='over'?'More':'Less'} ${p.line} ${esc(NICE[p.stat]||p.stat)} · ${fmtA(p.price)}</span><span>${esc(p.why||'')}</span></a>`; };
+  return `<div class="tn8h">🔥 Today's top 5${lg} <span style="text-transform:none;letter-spacing:0;font-weight:600">· record ${rec}</span></div><div class="tn8">${picks.map(card).join('')}</div>
     <div class="note" style="margin:6px 0 0">Picked by one fixed rule and graded automatically as paper picks. ${x.n<100?`<b>Unproven:</b> ${x.n} graded so far, and it needs about 100 before the record means anything.`:''}</div>`;
 }
 
