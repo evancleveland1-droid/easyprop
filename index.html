@@ -3554,7 +3554,9 @@ function ppDKHTML(){
   const liveN=PP.games.filter(ev=>ppState(ev)==='in').length;
   const seg=`<div class="bseg">${[['player','Players'],['team','Team props'],['game','Game props']].map(([k,l])=>`<button class="${PP.dkGroup===k?'on':''}" data-dkgroup="${k}">${l}<small>${nG(k)}</small></button>`).join('')}</div>
     <div class="note" style="margin:6px 0 0">DraftKings prices via ESPN${liveN?` · <b style="color:var(--live)">${liveN} live</b>`:''}${PP.dkAt?` · updated ${new Date(PP.dkAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})}`:''} · refreshes on its own while this page is open.</div>`;
-  if(PP.dkCat==='prop' && !all.some(l=>l.cat==='prop') && all.some(l=>l.cat==='mile'||l.cat==='scorer')) PP.dkCat=all.some(l=>l.cat==='mile')?'mile':'scorer';
+  // soccer posts players only as milestones: switch to them on our own, and switch back when real over/unders show up
+  if(PP.dkCat==='prop' && !all.some(l=>l.cat==='prop') && all.some(l=>l.cat==='mile'||l.cat==='scorer')){ PP.dkCat=all.some(l=>l.cat==='mile')?'mile':'scorer'; PP.dkAuto=true; }
+  else if(PP.dkAuto && all.some(l=>l.cat==='prop')){ PP.dkCat='prop'; PP.dkStat='all'; PP.dkAuto=false; }
   if(PP.dkGroup!=='player') return seg+(PP.rolled?'<div class="note" style="margin:8px 0 0"><b>Today’s games have started, so tomorrow’s are included.</b></div>':'')+ppDKLinesHTML(PP.dkGroup);
   let h=seg+'__PPQ__';
   const inCat=all.filter(l=>l.cat===PP.dkCat), stats=[...new Set(inCat.map(l=>l.stat||l.label.split(' ').slice(-2).join(' ')))].sort((a,b)=>((DK_ORDER.indexOf(a)+1)||99)-((DK_ORDER.indexOf(b)+1)||99));
@@ -3601,7 +3603,7 @@ document.addEventListener('click',e=>{
     if(i>=0){ OB.slip.splice(i,1); store.set('wc_slip',OB.slip); renderSlip(); updateSlipFab(); }
     else if(ev){ const c=ev.competitions[0], A=c.competitors.find(x=>x.homeAway==='away'), H=c.competitors.find(x=>x.homeAway==='home'); addLegsToSlip([{label:lb, game:`${A.team.abbreviation} @ ${H.team.abbreviation}`, price:kxAm(+ask), start:ev.date, sk:PP.sport, ev:evId, fair:(+ask + +bid)/2, book:'kalshi', kind:'game'}]); }
     renderPP(); return; }
-  const c=e.target.closest('[data-dkcat]'); if(c){ PP.dkCat=c.dataset.dkcat; PP.dkStat='all'; renderPP(); return; }
+  const c=e.target.closest('[data-dkcat]'); if(c){ PP.dkCat=c.dataset.dkcat; PP.dkStat='all'; PP.dkAuto=false; renderPP(); return; }
   const t=e.target.closest('[data-dkstat]'); if(t){ PP.dkStat=t.dataset.dkstat; renderPP(); return; }
   const a=e.target.closest('[data-dkadd]'); if(!a) return; e.stopPropagation(); e.stopImmediatePropagation();
   const l=ppDKAll().find(x=>x.id===a.dataset.dkadd); if(!l) return;
