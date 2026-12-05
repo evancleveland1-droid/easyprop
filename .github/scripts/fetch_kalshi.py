@@ -90,6 +90,69 @@ def fetch_poly(errors):
     return out
 
 
+# Kalshi player props ("N+" ladders) and team totals, public data. stat names match the app's DraftKings stat names.
+KPROPS = {'KXNBAPTS': ('nba', 'points'), 'KXNBAREB': ('nba', 'rebounds'), 'KXNBAAST': ('nba', 'assists'), 'KXNBA3PT': ('nba', 'threes'),
+          'KXNBAPRA': ('nba', 'pts+reb+ast'), 'KXNBASTL': ('nba', 'steals'), 'KXNBABLK': ('nba', 'blocks'),
+          'KXNFLPASSYDS': ('nfl', 'passing yards'), 'KXNFLRSHYDS': ('nfl', 'rushing yards'), 'KXNFLRECYDS': ('nfl', 'receiving yards'),
+          'KXNFLREC': ('nfl', 'receptions'), 'KXNHLGOAL': ('nhl', 'goals'), 'KXNHLPTS': ('nhl', 'points'), 'KXNHLAST': ('nhl', 'assists')}
+KTEAM = {'KXNBATEAMTOTAL': 'nba', 'KXNFLTEAMTOTAL': 'nfl', 'KXNHLTEAMTOTAL': 'nhl', 'KXNCAAFTEAMTOTAL': 'ncaaf'}
+
+
+def fetch_kalshi_props(errors):
+    today = datetime.datetime.utcnow().date()
+    props, teams = [], []
+
+    def walk(series):
+        cursor = ''
+        for _ in range(6):
+            q = {'series_ticker': series, 'status': 'open', 'limit': 200}
+            if cursor:
+                q['cursor'] = cursor
+            j = get('/markets?' + urllib.parse.urlencode(q))
+            for m in j.get('markets', []):
+                yield m
+            cursor = j.get('cursor') or ''
+            if not cursor:
+                return
+            time.sleep(0.4)
+
+    def day_of(et):
+        d = re.match(r'^[A-Z0-9]+-(\d{2})([A-Z]{3})(\d{2})', et or '')
+        if not d or d.group(2) not in MON:
+            return None
+        date = datetime.date(2000 + int(d.group(1)), MON[d.group(2)], int(d.group(3)))
+        return date.isoformat() if -1 <= (date - today).days <= 4 else None
+
+    for series, (lg, stat) in KPROPS.items():
+        try:
+            for m in walk(series):
+                date = day_of(m.get('event_ticker'))
+                sub = (m.get('yes_sub_title') or '')
+                mm = re.match(r'^(.+?):\s*(\d+(?:\.\d+)?)\+', sub)
+                if not date or not mm:
+                    continue
+                props.append({'lg': lg, 'date': date, 'ev': m.get('event_ticker'), 'name': mm.group(1).strip(), 'stat': stat, 'n': float(mm.group(2)),
+                              'bid': num(m.get('yes_bid_dollars')), 'ask': num(m.get('yes_ask_dollars')), 'last': num(m.get('last_price_dollars')), 'vol': num(m.get('volume_fp'))})
+        except Exception as e:
+            errors.append(f'kalshi props {series}: {e}')
+        time.sleep(0.4)
+    for series, lg in KTEAM.items():
+        try:
+            for m in walk(series):
+                date = day_of(m.get('event_ticker'))
+                sub = (m.get('yes_sub_title') or '')
+                mm = re.match(r'^(.+?) over (\d+(?:\.\d+)?)', sub)
+                code = re.match(r'^([A-Z]+)', (m.get('ticker') or '').rsplit('-', 1)[-1])
+                if not date or not mm or not code:
+                    continue
+                teams.append({'lg': lg, 'date': date, 'ev': m.get('event_ticker'), 'team': mm.group(1).strip(), 'a': code.group(1), 'line': float(mm.group(2)),
+                              'bid': num(m.get('yes_bid_dollars')), 'ask': num(m.get('yes_ask_dollars')), 'last': num(m.get('last_price_dollars')), 'vol': num(m.get('volume_fp'))})
+        except Exception as e:
+            errors.append(f'kalshi team totals {series}: {e}')
+        time.sleep(0.4)
+    return props, teams
+
+
 def num(v):
     try:
         return round(float(v), 4)
@@ -132,15 +195,16 @@ def main():
         games.extend(events.values())
         time.sleep(0.5)
     poly = fetch_poly(errors)
+    kprops, kteams = fetch_kalshi_props(errors)
     if not games and errors:
         print('No data fetched:', errors, file=sys.stderr)
         sys.exit(1)   # keep the last good file rather than publishing an empty one
     out = {'updated': datetime.datetime.utcnow().replace(microsecond=0).isoformat() + 'Z',
            'source': 'Kalshi public market data (prediction-market prices, not sportsbook odds)',
-           'errors': errors, 'games': games, 'poly': poly}
+           'errors': errors, 'games': games, 'poly': poly, 'kprops': kprops, 'kteams': kteams}
     with open('kalshi.json', 'w') as f:
         json.dump(out, f, separators=(',', ':'))
-    print(len(games), 'kalshi games,', len(poly), 'polymarket games, errors:', errors)
+    print(len(games), 'kalshi games,', len(poly), 'polymarket games,', len(kprops), 'kalshi player props,', len(kteams), 'kalshi team totals, errors:', errors)
 
 
 if __name__ == '__main__':

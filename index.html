@@ -649,6 +649,7 @@ async function loadKalshi(){
   try{ const r=await fetch(KAL.url+'?t='+Math.floor(Date.now()/3e5), {cache:'no-store'}); if(!r.ok) return; const j=await r.json(), by={};
     for(const g of j.games||[]) (by[g.lg+'|'+g.date] ||= []).push(g);
     const pol={}; for(const g of j.poly||[]) (pol[g.lg] ||= []).push(g); KAL.poly=pol;
+    KAL.kprops=j.kprops||[]; KAL.kteams=j.kteams||[]; KAL.kpI=null; KAL.ktI=null; try{ if(!$('#pp').hidden) ppSoftRender(); }catch(e){}
     KAL.by=by; KAL.updated=+new Date(j.updated)||0; try{ if(typeof render==='function') render(); }catch(e){} }catch(e){}
 }
 function kalFor(sk, ev){
@@ -2114,8 +2115,8 @@ document.addEventListener('click',e=>{
 // Put any legs on the bet slip (props included); prices are DraftKings via ESPN, or -110 for estimated prop lines.
 function addLegsToSlip(legs){
   if(NE.on){ const bad=legs.filter(l=>neWhy(l.ev, neLegKind(l), /\(live\)/.test(l.label||''))); if(bad.length){ toast('🌽 Nebraska casino mode', `${bad.length===legs.length?'Not added':`Left off ${bad.length} leg${bad.length>1?'s':''}`}: ${neWhy(bad[0].ev, neLegKind(bad[0]), /\(live\)/.test(bad[0].label||''))}`); legs=legs.filter(l=>!bad.includes(l)); if(!legs.length) return; } }
-  OB.allBooks.draftkings ||= 'DraftKings';
-  for(const l of legs){ const id=`x|${l.ev||''}|${l.label}`; if(!OB.slip.some(x=>x.id===id || x.label===l.label)) OB.slip.push({id, ev:l.ev||'', game:l.game||'', sport:l.sk||'', label:l.label, prices:{draftkings:l.price??-110}, fair:l.fair??null, start:l.start||''}); }
+  OB.allBooks.draftkings ||= 'DraftKings'; OB.allBooks.kalshi ||= 'Kalshi';
+  for(const l of legs){ const id=`x|${l.ev||''}|${l.label}`; if(!OB.slip.some(x=>x.id===id || x.label===l.label)) OB.slip.push({id, ev:l.ev||'', game:l.game||'', sport:l.sk||'', label:l.label, prices:{[l.book||'draftkings']:l.price??-110}, fair:l.fair??null, start:l.start||''}); }
   store.set('wc_slip',OB.slip); renderSlip(); updateSlipFab();
 }
 function openTP(){ $('#tp').hidden=false; document.body.style.overflow='hidden'; (async()=>{ for(const k of ['nba','nfl']){ try{ await ensureTop5(k); }catch(e){} } gradePaper(); })(); renderTP(); loadHandPicks(); ensureDailyPicks(); loadTPGames(); loadTPLines(); ['nba','nfl','ncaaf','ncaam'].forEach(sk=>loadTPProps(sk,tpDay())); liveWatch(true); }
@@ -3323,6 +3324,7 @@ function renderPX(){
     <div class="pc"><b>Prices at this exact line (${leg.line})</b>
       ${books.length?`<div class="tscroll"><table class="pt"><tr><th>Book</th><th>Over</th><th>Under</th><th>Checked at</th></tr>${books.map(row).join('')}</table></div>`:`<div class="empty">No open, current price for this line right now.</div>`}
       <div class="note" style="margin:6px 0 0">${O.r.best||U.r.best?[bestLine('over',O.r),bestLine('under',U.r)].filter(Boolean).join(' '):books.length===1?`<b>${esc(books[0])} is the only book checked</b>, so there is no “best price” to call yet.`:''} ${esc(fs.label)}.</div>
+      ${(()=>{ const k=kxFor(leg); return k?`<div class="note">📈 <b>Kalshi ${k.n}+ ${esc(leg.stat)}</b> (same bet as over ${leg.line}): more ${kxC(k.ask)} (${fmtA(kxAm(k.ask))}) · less ${kxC(1-k.bid)} (${fmtA(kxAm(1-k.bid))}). Kalshi is an exchange, so it isn't ranked against the sportsbooks. <button class="addb" data-kxpx="${esc(leg.id)}">➕ Kalshi more to slip</button></div>`:''; })()}
       ${stale.length?`<div class="note">Left out: ${stale.map(q=>`${esc(q.book)} ${q.side} (${q.why})`).join(', ')}.</div>`:''}
       <div class="note">Prices checked ${tm(Math.max(0,...qs.map(q=>q.checked||0)))}. EasyProp doesn't know which books are legal where you are, so a price here doesn't mean you can get it.</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
@@ -3375,6 +3377,7 @@ document.addEventListener('click',e=>{
   const o=e.target.closest('[data-px]'); if(o){ e.stopPropagation(); openPX(o.dataset.px); return; }
   if(e.target.closest('#pxback')){ closePX(); return; }
   const sv=e.target.closest('[data-pxsave]'); if(sv&&PX.leg){ savePaperPick(PX.leg, sv.dataset.pxsave); renderPX(); return; }
+  const kp=e.target.closest('[data-kxpx]'); if(kp&&PX.leg){ const k=kxFor(PX.leg); if(k){ addLegsToSlip([{label:`${PX.leg.pname} ${k.n}+ ${PX.leg.stat} (Kalshi)`, game:PX.leg.game.split(' · ')[0], price:kxAm(k.ask), start:PX.leg.start, sk:PX.leg.sk, ev:PX.leg.ev, fair:(k.bid+k.ask)/2, book:'kalshi', kind:'prop'}]); kp.textContent='✓ On your slip'; } return; }
   const sl=e.target.closest('[data-pxslip]'); if(sl&&PX.leg){ const l=(DKX[PX.leg.ev]?.legs||[]).find(x=>x.cat==='prop'&&x.player===PX.leg.player&&x.stat===PX.leg.stat&&x.line===PX.leg.line&&x.side===sl.dataset.pxslip); if(l){ addLegsToSlip([{label:l.label, game:l.game, price:l.price, start:l.start, sk:l.sk, ev:l.ev, fair:l.p, kind:'prop'}]); sl.textContent='✓ On your slip'; } return; }
   const po=e.target.closest('[data-paperopen]'); if(po){ PAPER.open=!PAPER.open; if(PAPER.open) gradePaper(); renderPP(); return; }
   const ps=e.target.closest('[data-paperset]'); if(ps){ const p=PAPER.list.find(x=>x.id===ps.dataset.paperset); if(p){ p.status=ps.dataset.res; p.graded=Date.now(); p.byHand=true; savePaper(); renderPP(); } return; }
@@ -3482,9 +3485,53 @@ function ppDKLinesHTML(group){
     const short=t=>[A,H].reduce((x,c)=>x.split(c.team.displayName).join(c.team.shortDisplayName||c.team.name||c.team.abbreviation), t);   // "Memphis Grizzlies" -> "Grizzlies" so the price always fits
     h+=`<div class="pc" style="margin-top:10px"><div class="blg" style="margin:0 0 6px">${live?'<span style="color:var(--live)">●</span> ':''}${esc(A.team.abbreviation)} ${live?esc(A.score)+' - '+esc(H.score)+' ':'@ '}${esc(H.team.abbreviation)} <small>${live?esc(st.shortDetail)+' · live prices':new Date(ev.date).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})}</small></div>
       ${nw?`<div class="nebar">🌽 ${esc(nw)}</div>`:''}
-      ${rows.map(r=>`<div class="lnrow"><span class="lt">${esc(short(lineTitle(r[0])))}</span><span class="lb">${r.map(l=>`<button class="addb ${onSlip(l)?'on':''}" data-dkadd="${esc(l.id)}"><span style="overflow:hidden;text-overflow:ellipsis">${esc(short(lineBtn(l)))}</span> <b>${fmtA(l.price)}</b></button>`).join('')}</span></div>`).join('')}</div>`; }
+      ${rows.map(r=>`<div class="lnrow"><span class="lt">${esc(short(lineTitle(r[0])))}</span><span class="lb">${r.map(l=>`<button class="addb ${onSlip(l)?'on':''}" data-dkadd="${esc(l.id)}"><span style="overflow:hidden;text-overflow:ellipsis">${esc(short(lineBtn(l)))}</span> <b>${fmtA(l.price)}</b></button>`).join('')}</span></div>`).join('')}${group==='team'?kxTeamsHTML(ev):''}</div>`; }
   if(!any) h+=PP.dkLeft>0?skel(2):`<div class="empty">DraftKings hasn't posted ${group==='team'?'team props':'game props'} for ${PP.game==='all'?'these games':'this game'} yet.</div>`;
   return h;
+}
+/* ---- Kalshi player props and team totals (public data, saved every 10 minutes with the Kalshi/Polymarket prices) ----
+   Kalshi sells "N+" contracts. "25+ points" is the same bet as DraftKings "over 24.5 points". Only tight, tradable markets are shown,
+   matched on league, game day, player name and stat; DraftKings stays the main price wherever it has the same bet. */
+const kxDay=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+const kxFresh=()=>KAL.updated && Date.now()-KAL.updated<45*60e3;
+const kxOk=x=>x&&x.bid!=null&&x.ask!=null&&x.bid>0&&x.ask<1&&x.ask>x.bid&&x.ask-x.bid<=0.10;
+const kxC=x=>Math.round(x*100)+'¢';
+const kxAm=p=>{ p=Math.min(0.99,Math.max(0.01,p)); return p>=0.5?Math.round(-100*p/(1-p)):Math.round(100*(1-p)/p); };
+function kxIndex(){ if(KAL.kpI) return KAL.kpI; const I={}; for(const p of KAL.kprops||[]){ (I[[p.lg,normName(p.name),p.stat].join('|')] ||= []).push(p); } return KAL.kpI=I; }
+function kxFor(l){ if(!kxFresh()||l.kind!=='prop'||l.line==null||!l.pname) return null; const day=kxDay(l.start);
+  const hits=(kxIndex()[[l.sk,normName(l.pname),l.stat].join('|')]||[]).filter(p=>p.date===day&&p.n===l.line+0.5&&kxOk(p)); return hits.length===1?hits[0]:null; }
+// the ESPN game a Kalshi event belongs to: both team codes must appear in its ticker, and only one game may match
+function kxGame(evTicker, games){ const tk=String(evTicker||'').split('-')[1]?.slice(7)||''; if(!tk) return null;
+  const has=c=>{ const a=String(c.team.abbreviation||'').toUpperCase(); return tk.includes(a)||(KAL_AB[a]&&tk.includes(KAL_AB[a])); };
+  const m=games.filter(ev=>{ const cs=ev.competitions[0].competitors; return cs.length===2&&cs.every(has); }); return m.length===1?m[0]:null; }
+function kxOnly(){
+  if(!kxFresh()) return []; const games=PP.games.filter(ev=>PP.game==='all'||ev.id===PP.game); if(!games.length) return [];
+  const days=new Set(games.map(ev=>kxDay(ev.date))), dk=new Set(), who={};
+  for(const ev of games) for(const l of DKX[ev.id]?.legs||[]) if(l.kind==='prop'&&l.pname){ who[normName(l.pname)]=l; if(l.line!=null) dk.add([normName(l.pname),l.stat,l.line+0.5].join('|')); }
+  const out=[]; KAL.kxItems={};
+  for(const p of KAL.kprops||[]){ if(p.lg!==PP.sport||!days.has(p.date)||!kxOk(p)||p.ask<0.08||p.ask>0.92||dk.has([normName(p.name),p.stat,p.n].join('|'))) continue;
+    const ref=who[normName(p.name)], ev=ref?games.find(g=>g.id===ref.ev):kxGame(p.ev,games); if(!ev) continue;
+    const c=ev.competitions[0], A=c.competitors.find(x=>x.homeAway==='away'), H=c.competitors.find(x=>x.homeAway==='home');
+    const it={id:['kx',p.ev,normName(p.name),p.stat,p.n].join('|'), label:`${p.name} ${p.n}+ ${p.stat}`, name:p.name, stat:p.stat, n:p.n, ask:p.ask, bid:p.bid, ev:ev.id, sk:PP.sport, start:ev.date, game:`${A.team.abbreviation} @ ${H.team.abbreviation}`};
+    KAL.kxItems[it.id]=it; out.push(it); }
+  return out;
+}
+function kxOnlyHTML(){
+  const pq=(PP.q||'').trim().toLowerCase(), all=kxOnly(), list=all.filter(x=>!pq||x.label.toLowerCase().includes(pq)).sort((a,b)=>a.name.localeCompare(b.name)||a.stat.localeCompare(b.stat)||a.n-b.n), onSlip=x=>OB.slip.some(s=>s.label===x.label+' (Kalshi)');
+  let h=`<div class="note" style="margin:8px 0 0"><b>Props only Kalshi offers right now.</b> Kalshi is a prediction exchange: you buy “Yes” at the price shown, and it pays $1 if it happens. ${KAL.updated?`Kalshi prices as of ${new Date(KAL.updated).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}.`:''}</div>`;
+  if(!kxFresh()) return h+`<div class="empty">Kalshi prices are more than 45 minutes old, so they're hidden until the next update.</div>`;
+  if(!list.length) return h+`<div class="empty">${pq?`No Kalshi-only prop matches “${esc(PP.q)}”.`:'No extra Kalshi props for these games right now.'}</div>`;
+  return h+`<div class="pc">${list.slice(0,200).map(x=>`<div class="leg" style="padding:7px 0"><span><b>${esc(x.label)}</b> <small style="color:var(--muted)">${esc(x.game)} · 📈 Kalshi only</small></span><span style="white-space:nowrap">${pct((x.bid+x.ask)/2)} <button class="addb ${onSlip(x)?'on':''}" data-kxadd="${esc(x.id)}">${onSlip(x)?'✓ ':''}Yes ${kxC(x.ask)}</button></span></div>`).join('')}</div>
+    ${list.length>200?`<div class="note">Showing 200 of ${list.length}. Search a player to narrow it.</div>`:''}`;
+}
+function kxTeamsHTML(ev){
+  if(!kxFresh()) return ''; const c=ev.competitions[0], day=kxDay(ev.date), onSlip=lb=>OB.slip.some(s=>s.label===lb);
+  const codes=c.competitors.map(x=>{ const a=String(x.team.abbreviation||'').toUpperCase(); return [a,KAL_AB[a]].filter(Boolean); });
+  const rungs=(KAL.kteams||[]).filter(t=>t.lg===PP.sport&&t.date===day&&kxOk(t)&&t.ask>=0.15&&t.ask<=0.85&&kxGame(t.ev,[ev])&&codes.some(cs=>cs.includes(t.a)));
+  if(!rungs.length) return '';
+  const nm=t=>{ const cp=c.competitors.find(x=>{ const a=String(x.team.abbreviation||'').toUpperCase(); return a===t.a||KAL_AB[a]===t.a; }); return cp?(cp.team.shortDisplayName||cp.team.name):t.team; };
+  return `<div class="lnrow"><span class="lt">📈 Kalshi team totals (exchange prices)</span><span class="lb">${rungs.sort((a,b)=>a.a.localeCompare(b.a)||a.line-b.line).map(t=>{ const lb=`${nm(t)} over ${t.line} points (Kalshi)`;
+    return `<button class="addb ${onSlip(lb)?'on':''}" data-kxteam="${esc([ev.id,t.a,t.line,t.ask,t.bid].join('|'))}" data-kxlabel="${esc(lb)}"><span style="overflow:hidden;text-overflow:ellipsis">${esc(nm(t))} o${t.line}</span> <b>${kxC(t.ask)}</b></button>`; }).join('')}</span></div>`;
 }
 const DK_ORDER=['points','pts+reb+ast','rebounds','assists','threes','pts+reb','pts+ast','ast+reb','passing yards','rushing yards','receiving yards','receptions','shots on goal'];
 // hit rate vs the real line, for the game you tapped (one game = few enough players to load their logs)
@@ -3511,11 +3558,12 @@ function ppDKHTML(){
   const NICE={'points':'Points','rebounds':'Rebounds','assists':'Assists','threes':'3-pointers','pts+reb+ast':'Pts+Reb+Ast','pts+reb':'Pts+Reb','pts+ast':'Pts+Ast','ast+reb':'Reb+Ast','steals':'Steals','blocks':'Blocks','passing yards':'Pass yards','rushing yards':'Rush yards','receiving yards':'Rec yards','receptions':'Receptions','shots on goal':'Shots'};
   const chip=(on,attr,l)=>`<button class="bchip ${on?'on':''}" ${attr}>${l}</button>`;
   h+=`<div class="bchips">${PP.dkCat==='prop'
-      ? chip(PP.dkStat==='all','data-dkstat="all"','🔥 All')+stats.map(x=>chip(PP.dkStat===x,`data-dkstat="${esc(x)}"`,esc(NICE[x]||x))).join('')+(cnt('mile')?chip(false,'data-dkcat="mile"','Milestones'):'')+(cnt('scorer')?chip(false,'data-dkcat="scorer"','Scorers'):'')
-      : chip(false,'data-dkcat="prop"','‹ More / Less')+chip(PP.dkStat==='all','data-dkstat="all"',PP.dkCat==='mile'?'All milestones':'All scorers')+stats.map(x=>chip(PP.dkStat===x,`data-dkstat="${esc(x)}"`,esc(NICE[x]||x))).join('')}</div>`;
+      ? chip(PP.dkStat==='all','data-dkstat="all"','🔥 All')+stats.map(x=>chip(PP.dkStat===x,`data-dkstat="${esc(x)}"`,esc(NICE[x]||x))).join('')+(cnt('mile')?chip(false,'data-dkcat="mile"','Milestones'):'')+(cnt('scorer')?chip(false,'data-dkcat="scorer"','Scorers'):'')+(kxFresh()&&(KAL.kprops||[]).some(p=>p.lg===PP.sport)?chip(false,'data-dkcat="kalshi"','📈 Kalshi only'):'')
+      : chip(false,'data-dkcat="prop"','‹ More / Less')+chip(PP.dkStat==='all','data-dkstat="all"',PP.dkCat==='mile'?'All milestones':PP.dkCat==='kalshi'?'📈 Kalshi only':'All scorers')+stats.map(x=>chip(PP.dkStat===x,`data-dkstat="${esc(x)}"`,esc(NICE[x]||x))).join('')}</div>`;
   h+=`<div class="note" style="margin:8px 0 0">${PP.rolled?'<b>Today’s games have started, so these are tomorrow’s.</b> ':''}Tap <b>More</b> or <b>Less</b> to add a pick. Tap a player to see why and compare prices.${PP.dkLeft>0?` Loading ${PP.dkLeft} more game${PP.dkLeft>1?'s':''}…`:''}</div>`;
   if(NE.on) h+=`<div class="nebar ok">🌽 Nebraska casino mode: prices are DraftKings lines; the casino's will differ, so check the board at the window.</div>`;
   h=h.replace('__PPQ__',`<input id="ppq" type="search" placeholder="Search a player" aria-label="Search players" autocomplete="off" value="${esc(PP.q||'')}">`);
+  if(PP.dkCat==='kalshi') return h+kxOnlyHTML();
   const pq=(PP.q||'').trim().toLowerCase();
   const list=inCat.filter(l=>(PP.dkStat==='all'||statOf(l)===PP.dkStat) && (!pq||l.label.toLowerCase().includes(pq))), onSlip=l=>OB.slip.some(x=>x.label===l.label);
   const tm=l=>new Date(l.start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}), img=id=>`https://a.espncdn.com/i/headshots/${LEAGUE_IMG[PP.sport]||'nba'}/players/full/${id}.png`;
@@ -3529,6 +3577,7 @@ function ppDKHTML(){
         <div class="nm">${esc(name)}</div><div class="mt">${o.live?'<span style="color:var(--live);font-weight:700">● live</span> '+esc(o.game):esc(o.game)+' · '+tm(o)}</div>
         <div class="ln">${o.line}</div><div class="st">${esc(NICE[o.stat]||o.stat)}</div>
         <div class="hr">${o.hit?`Over ${esc(o.hit)}`:`Price leans ${o.p>=0.5?'over':'under'} ${pct(Math.max(o.p,1-o.p))}`} · <span style="color:var(--accent);font-weight:700">why ›</span></div>
+        ${(()=>{ const k=kxFor(o); return k?`<div class="hr" style="color:var(--text)">📈 Kalshi ${k.n}+: more ${kxC(k.ask)} · less ${kxC(1-k.bid)}</div>`:''; })()}
         <div class="ml"><button class="less ${onSlip(u)?'on':''}" data-dkadd="${esc(u.id)}">Less<small>${fmtA(u.price)}</small></button><button class="more ${onSlip(o)?'on':''}" data-dkadd="${esc(o.id)}">More<small>${fmtA(o.price)}</small></button></div></div>`; }).join('')}</div>
       ${cards.length>150?`<div class="note">Showing 150 of ${cards.length}. Pick a stat or a game to narrow it.</div>`:''}`;
   } else {
@@ -3541,6 +3590,12 @@ function ppDKHTML(){
 document.addEventListener('input',e=>{ if(e.target.id!=='ppq') return; PP.q=e.target.value; renderPP(); const el=document.getElementById('ppq'); if(el){ el.focus(); try{ el.setSelectionRange(el.value.length, el.value.length); }catch(er){} } });
 document.addEventListener('click',e=>{
   const gp=e.target.closest('[data-dkgroup]'); if(gp){ PP.dkGroup=gp.dataset.dkgroup; renderPP(); return; }
+  const kxa=e.target.closest('[data-kxadd]'); if(kxa){ e.stopPropagation(); const x=KAL.kxItems?.[kxa.dataset.kxadd]; if(!x) return; const lb=x.label+' (Kalshi)', i=OB.slip.findIndex(s=>s.label===lb);
+    if(i>=0){ OB.slip.splice(i,1); store.set('wc_slip',OB.slip); renderSlip(); updateSlipFab(); } else addLegsToSlip([{label:lb, game:x.game, price:kxAm(x.ask), start:x.start, sk:x.sk, ev:x.ev, fair:(x.bid+x.ask)/2, book:'kalshi', kind:'prop'}]); renderPP(); return; }
+  const kxt=e.target.closest('[data-kxteam]'); if(kxt){ e.stopPropagation(); const [evId,,line,ask,bid]=kxt.dataset.kxteam.split('|'), lb=kxt.dataset.kxlabel, ev=PP.games.find(g=>g.id===evId), i=OB.slip.findIndex(s=>s.label===lb);
+    if(i>=0){ OB.slip.splice(i,1); store.set('wc_slip',OB.slip); renderSlip(); updateSlipFab(); }
+    else if(ev){ const c=ev.competitions[0], A=c.competitors.find(x=>x.homeAway==='away'), H=c.competitors.find(x=>x.homeAway==='home'); addLegsToSlip([{label:lb, game:`${A.team.abbreviation} @ ${H.team.abbreviation}`, price:kxAm(+ask), start:ev.date, sk:PP.sport, ev:evId, fair:(+ask + +bid)/2, book:'kalshi', kind:'game'}]); }
+    renderPP(); return; }
   const c=e.target.closest('[data-dkcat]'); if(c){ PP.dkCat=c.dataset.dkcat; PP.dkStat='all'; renderPP(); return; }
   const t=e.target.closest('[data-dkstat]'); if(t){ PP.dkStat=t.dataset.dkstat; renderPP(); return; }
   const a=e.target.closest('[data-dkadd]'); if(!a) return; e.stopPropagation(); e.stopImmediatePropagation();
