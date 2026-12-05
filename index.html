@@ -634,6 +634,10 @@ const SPORTS = [
   {key:'ucl',   label:'Champions League', path:'soccer/uefa.champions', model:'poisson', total:2.9, hfaP:0.06, k:4, ties:'draw', soccer:true},
   {key:'laliga',label:'La Liga', path:'soccer/esp.1', model:'poisson', total:2.6, hfaP:0.06, k:6, ties:'draw', soccer:true},
   {key:'mls',   label:'MLS',   path:'soccer/usa.1', model:'poisson', total:3.0, hfaP:0.07, k:6, ties:'draw', soccer:true},
+  {key:'seriea',label:'Serie A', path:'soccer/ita.1', model:'poisson', total:2.6, hfaP:0.06, k:6, ties:'draw', soccer:true},
+  {key:'bund',  label:'Bundesliga', path:'soccer/ger.1', model:'poisson', total:3.1, hfaP:0.06, k:6, ties:'draw', soccer:true},
+  {key:'ligue1',label:'Ligue 1', path:'soccer/fra.1', model:'poisson', total:2.7, hfaP:0.06, k:6, ties:'draw', soccer:true},
+  {key:'ncaaw', label:'NCAAW', path:'basketball/womens-college-basketball', model:'normal', sigma:12, hfa:3.5, periods:4, plen:600, total:135, k:6},
 ];
 const BY_KEY = Object.fromEntries(SPORTS.map(s=>[s.key,s]));
 
@@ -1197,7 +1201,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= Sportsbook-style board ================= */
-const SPORT_ICON={nba:'🏀',nfl:'🏈',nhl:'🏒',mlb:'⚾',ncaaf:'🏈',ncaam:'🏀',wnba:'🏀',epl:'⚽',ucl:'⚽',laliga:'⚽',mls:'⚽'};
+const SPORT_ICON={nba:'🏀',nfl:'🏈',nhl:'🏒',mlb:'⚾',ncaaf:'🏈',ncaam:'🏀',ncaaw:'🏀',wnba:'🏀',epl:'⚽',ucl:'⚽',laliga:'⚽',mls:'⚽',seriea:'⚽',bund:'⚽',ligue1:'⚽'};
 // ESPN's DraftKings line for a game, as tappable markets. Kept per game so live games still show the pregame line.
 const rawLines=store.get('wc_lines',{});
 function linesOf(ev){
@@ -1561,7 +1565,7 @@ const BD_MK=[['ml','Moneyline'],['spread','Spread'],['total','Over/Under'],['hal
 const BD_GAME_MK=['ml','spread','total','half','period','teamtot'], BD_PROP_MK=['prop','mile','scorer'];
 
 /* ---- Real DraftKings markets via ESPN: player props, halves/quarters, team totals, and live in-game odds ---- */
-const DKX={}, DKX_SPORTS=['nba','nfl','nhl','mlb','wnba','epl','mls','ucl'];
+const DKX={}, DKX_SPORTS=['nba','nfl','nhl','mlb','wnba','epl','mls','ucl','laliga','seriea','bund','ligue1','ncaaw'];
 const dkId=(r,w)=>(String(r?.$ref||'').match(new RegExp('/'+w+'/(\\d+)'))||[])[1];
 const amN=v=>{ if(v==null||v==='') return null; if(/even/i.test(v)) return 100; const x=parseFloat(String(v).replace('+','')); return isFinite(x)&&x!==0?x:null; };
 const DK_STAT={'points':'PTS','rebounds':'REB','assists':'AST','threes':'3PM','pts+reb+ast':'PRA','passing yards':'Pass Yds','rushing yards':'Rush Yds','receiving yards':'Rec Yds','receptions':'Rec'};
@@ -1665,7 +1669,7 @@ async function loadBDLive(){
   renderBD();
 }
 setInterval(()=>{ if(BD.off==='live' && !$('#bd').hidden && !document.hidden) loadBDLive(); }, 30e3);
-const BD_SPORTS=['nba','nfl','nhl','ncaaf','ncaam','mlb','wnba','epl','ucl','mls'];
+const BD_SPORTS=['nba','nfl','nhl','ncaaf','ncaam','ncaaw','mlb','wnba','epl','ucl','laliga','seriea','bund','ligue1','mls'];
 async function loadBDCands(){
   const want=ymd(BD.off);
   if(BD.busy===want || (Date.now()-BD.t<10*60e3 && BD.req===want)) return; BD.busy=want; BD.req=want; renderBD();
@@ -1927,7 +1931,7 @@ async function loadTPGames(day){
 }
 /* Player-prop parlays for Today's picks: each sport's leading players today, from their ESPN game logs. */
 const TPP={};
-const SPORT_NAME={nfl:'NFL',nba:'NBA',ncaaf:'College football',ncaam:'College basketball',nhl:'NHL',mlb:'MLB',wnba:'WNBA',epl:'Premier League',ucl:'Champions League',laliga:'La Liga',mls:'MLS'};
+const SPORT_NAME={nfl:'NFL',nba:'NBA',ncaaf:'College football',ncaam:'College basketball',ncaaw:'Women’s college basketball',nhl:'NHL',mlb:'MLB',wnba:'WNBA',epl:'Premier League',ucl:'Champions League',laliga:'La Liga',seriea:'Serie A',bund:'Bundesliga',ligue1:'Ligue 1',mls:'MLS'};
 async function loadTPProps(sk, day){
   day=day||ymd(0);
   const S=TPP[sk+'|'+day] ||= {rows:[], t:0, busy:false}; if(S.busy || Date.now()-S.t<15*60e3) return; S.busy=true;
@@ -3137,7 +3141,7 @@ $('#mb').addEventListener('click',e=>{
 /* ================= Player props tab =================
    Every player prop for a sport's slate: season/L5/L10 averages and hit rates from ESPN game logs,
    matched to sportsbook lines (The Odds API) when a key is saved. */
-const PP_SPORTS=['nba','nfl','nhl','ncaaf','ncaam','wnba'];
+const PP_SPORTS=['nba','nfl','nhl','ncaaf','ncaam','ncaaw','epl','ucl','laliga','seriea','bund','ligue1','mls','mlb','wnba'];
 const BOOK_MK={PTS:'player_points',REB:'player_rebounds',AST:'player_assists','3PM':'player_threes',PRA:'player_points_rebounds_assists',
   'Pass Yds':'player_pass_yds','Pass TD':'player_pass_tds','Comp':'player_pass_completions','Pass Att':'player_pass_attempts','INT':'player_pass_interceptions',
   'Rush Yds':'player_rush_yds','Carries':'player_rush_attempts','Rec':'player_receptions','Rec Yds':'player_reception_yds','Rush+Rec Yds':'player_rush_reception_yds'};
@@ -3158,11 +3162,11 @@ async function loadPPGames(){
   catch(e){ PP.games=[]; PP.msg=`Couldn't load ${ppSport().label} games (${e.message}).`; }
   if(PP.game!=='all' && !PP.games.some(g=>g.id===PP.game)) PP.game='all';
   loadPPDK();
-  if(PP.sport==='nhl'){ PP.players=[]; PP.loading=false; renderPP(); return; }
+  if(!/basketball|football/.test(ppSport().path)){ PP.players=[]; PP.loading=false; renderPP(); return; }
   await loadPPPlayers();
 }
 async function loadPPPlayers(){
-  if(PP.sport==='nhl'){ PP.players=[]; PP.loading=false; renderPP(); return; }
+  if(!/basketball|football/.test(ppSport().path)){ PP.players=[]; PP.loading=false; renderPP(); return; }
   const sport=ppSport(), bb=isBB(sport); PP.loading=true; PP.players=[]; renderPP();
   const games=PP.game==='all'?PP.games:PP.games.filter(g=>g.id===PP.game);
   const seen=new Set(), list=[];
@@ -3550,12 +3554,13 @@ function ppDKHTML(){
   const liveN=PP.games.filter(ev=>ppState(ev)==='in').length;
   const seg=`<div class="bseg">${[['player','Players'],['team','Team props'],['game','Game props']].map(([k,l])=>`<button class="${PP.dkGroup===k?'on':''}" data-dkgroup="${k}">${l}<small>${nG(k)}</small></button>`).join('')}</div>
     <div class="note" style="margin:6px 0 0">DraftKings prices via ESPN${liveN?` · <b style="color:var(--live)">${liveN} live</b>`:''}${PP.dkAt?` · updated ${new Date(PP.dkAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})}`:''} · refreshes on its own while this page is open.</div>`;
+  if(PP.dkCat==='prop' && !all.some(l=>l.cat==='prop') && all.some(l=>l.cat==='mile'||l.cat==='scorer')) PP.dkCat=all.some(l=>l.cat==='mile')?'mile':'scorer';
   if(PP.dkGroup!=='player') return seg+(PP.rolled?'<div class="note" style="margin:8px 0 0"><b>Today’s games have started, so tomorrow’s are included.</b></div>':'')+ppDKLinesHTML(PP.dkGroup);
   let h=seg+'__PPQ__';
   const inCat=all.filter(l=>l.cat===PP.dkCat), stats=[...new Set(inCat.map(l=>l.stat||l.label.split(' ').slice(-2).join(' ')))].sort((a,b)=>((DK_ORDER.indexOf(a)+1)||99)-((DK_ORDER.indexOf(b)+1)||99));
   const statOf=l=>l.stat||l.label.split(' ').slice(-2).join(' ');
   if(PP.dkStat!=='all' && !stats.includes(PP.dkStat)) PP.dkStat='all';
-  const NICE={'points':'Points','rebounds':'Rebounds','assists':'Assists','threes':'3-pointers','pts+reb+ast':'Pts+Reb+Ast','pts+reb':'Pts+Reb','pts+ast':'Pts+Ast','ast+reb':'Reb+Ast','steals':'Steals','blocks':'Blocks','passing yards':'Pass yards','rushing yards':'Rush yards','receiving yards':'Rec yards','receptions':'Receptions','shots on goal':'Shots'};
+  const NICE={'points':'Points','rebounds':'Rebounds','assists':'Assists','threes':'3-pointers','pts+reb+ast':'Pts+Reb+Ast','pts+reb':'Pts+Reb','pts+ast':'Pts+Ast','ast+reb':'Reb+Ast','steals':'Steals','blocks':'Blocks','passing yards':'Pass yards','rushing yards':'Rush yards','receiving yards':'Rec yards','receptions':'Receptions','shots on goal':'Shots on goal','shots':'Shots','shots on target':'Shots on target','tackles':'Tackles','fouls':'Fouls','fouls committed':'Fouls committed','goalkeeper saves':'Saves','offsides':'Offsides','goals':'Goals','strikeouts':'Strikeouts','hits':'Hits','total bases':'Total bases'};
   const chip=(on,attr,l)=>`<button class="bchip ${on?'on':''}" ${attr}>${l}</button>`;
   h+=`<div class="bchips">${PP.dkCat==='prop'
       ? chip(PP.dkStat==='all','data-dkstat="all"','🔥 All')+stats.map(x=>chip(PP.dkStat===x,`data-dkstat="${esc(x)}"`,esc(NICE[x]||x))).join('')+(cnt('mile')?chip(false,'data-dkcat="mile"','Milestones'):'')+(cnt('scorer')?chip(false,'data-dkcat="scorer"','Scorers'):'')+(kxFresh()&&(KAL.kprops||[]).some(p=>p.lg===PP.sport)?chip(false,'data-dkcat="kalshi"','📈 Kalshi only'):'')
@@ -3665,7 +3670,7 @@ function renderPP(){
 }
 /* ---------- Pick'em cards + entry ---------- */
 PP.view=store.get('wc_ppview2','dk'); PP.dkCat='prop'; PP.dkStat='all'; PP.dkLeft=0; PP.entry=store.get('wc_entry',[]); PP.mult=store.get('wc_mult',{});
-const LEAGUE_IMG={nba:'nba',wnba:'wnba',nfl:'nfl',nhl:'nhl',ncaaf:'college-football',ncaam:'mens-college-basketball'};
+const LEAGUE_IMG={nba:'nba',wnba:'wnba',nfl:'nfl',nhl:'nhl',mlb:'mlb',ncaaf:'college-football',ncaam:'mens-college-basketball',ncaaw:'womens-college-basketball',epl:'soccer',ucl:'soccer',laliga:'soccer',seriea:'soccer',bund:'soccer',ligue1:'soccer',mls:'soccer'};
 const headOf=p=>(typeof p.head==='string'&&p.head)||p.head?.href||`https://a.espncdn.com/i/headshots/${LEAGUE_IMG[PP.sport]||'nba'}/players/full/${p.id}.png`;
 // Chance of going over: the market's fair chance when a sportsbook line is loaded, otherwise his hit rates
 // (season 50%, last 10 30%, last 5 20%) pulled toward 50% when he has few games.
@@ -3738,7 +3743,7 @@ $('#picks').addEventListener('click',e=>{ const sr=e.target.closest('[data-showr
   const h=e.target.closest('[data-hp]'); if(h){ if(e.target.closest('.leg')) return; const id=h.dataset.hp; HP.open.has(id)?HP.open.delete(id):HP.open.add(id); renderPicks(); return; }
   const b=e.target.closest('[data-pk2]'); if(!b||e.target.closest('.leg')) return; const id=b.dataset.pk2; PK.open.has(id)?PK.open.delete(id):PK.open.add(id); renderPicks(); });
 $('#ppback').onclick=()=>{ location.hash=''; };
-$('#ppsports').addEventListener('click',e=>{ const b=e.target.closest('[data-pps]'); if(!b) return; PP.sport=b.dataset.pps; store.set('wc_ppsport',PP.sport); PP.game='all'; PP.prop=null; PP.book={}; PP.bookMsg=''; loadPPGames(); });
+$('#ppsports').addEventListener('click',e=>{ const b=e.target.closest('[data-pps]'); if(!b) return; PP.sport=b.dataset.pps; store.set('wc_ppsport',PP.sport); PP.dkCat='prop'; PP.dkStat='all'; PP.game='all'; PP.prop=null; PP.book={}; PP.bookMsg=''; loadPPGames(); });
 $('#ppgames').addEventListener('click',e=>{ const b=e.target.closest('[data-ppg]'); if(!b) return; PP.game=b.dataset.ppg; loadPPPlayers(); });
 $('#pp').addEventListener('click',e=>{
   const pr=e.target.closest('[data-ppp]'); if(pr){ PP.prop=pr.dataset.ppp||null; renderPP(); return; }
@@ -3830,7 +3835,7 @@ $('#bb').addEventListener('click',e=>{
 
 /* ================= Weather (Open-Meteo, free, no key) =================
    Outdoor games only; forecasts reach about 16 days ahead. Stadium city from ESPN's venue. */
-const WX_SPORTS=new Set(['nfl','ncaaf','mlb','epl','ucl','laliga','mls']);
+const WX_SPORTS=new Set(['nfl','ncaaf','mlb','epl','ucl','laliga','seriea','bund','ligue1','mls']);
 const US_ST={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
 const geoCache=store.get('wc_geo',{}), wxMem={};
 async function geocode(addr){
