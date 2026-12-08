@@ -11936,9 +11936,9 @@
    "day": "20261208",
    "stake": 10,
    "name": "Hawks +3.5 single (Tuesday vs Celtics)",
-   "verdict": "Lean",
+   "verdict": "Skip",
    "chance": 0.511,
-   "why": "UPDATE (Dec 7): moved my way: Hawks +3.5 is now -105 (posted -115) and Boston's moneyline is down to -166. Atlanta is missing CJ McCollum, Asa Newell, Mouhamed Gueye and Henri Veesaar, so the dog has a thin bench. Still a Lean. Posted two days ahead. Atlanta (14-8) already won in Boston on Nov 27, and the line has moved a point toward the Hawks (Boston -180 to -147). Home underdog getting points with the line moving its way. CJ McCollum is out for Atlanta. Gets re-checked.",
+   "why": "UPDATE (Dec 8): the move turned against Atlanta. Luguentz Dort is now out too (five Hawks out), Boston's moneyline went from -147 to -197 and the spread from 3.5 to 4.5. The reason for this pick (line moving the Hawks' way) is gone. Skip. UPDATE (Dec 7): moved my way: Hawks +3.5 is now -105 (posted -115) and Boston's moneyline is down to -166. Atlanta is missing CJ McCollum, Asa Newell, Mouhamed Gueye and Henri Veesaar, so the dog has a thin bench. Still a Lean. Posted two days ahead. Atlanta (14-8) already won in Boston on Nov 27, and the line has moved a point toward the Hawks (Boston -180 to -147). Home underdog getting points with the line moving its way. CJ McCollum is out for Atlanta. Gets re-checked.",
    "legs": [
     {
      "ev": "401937079",
@@ -11963,7 +11963,7 @@
    "name": "Spurs single (Tuesday at Grizzlies)",
    "verdict": "Lean",
    "chance": 0.712,
-   "why": "UPDATE (Dec 7): the Spurs moneyline is now -310 (posted -287), a move toward San Antonio; the spread is back up to 7.5 (it was 6.5 Saturday). Memphis is still without Pippen Jr., Boozer, Grant and Jackson. Still a Lean. Posted two days ahead. San Antonio is 19-5; Memphis is without Cameron Boozer, Jerami Grant, GG Jackson and Scotty Pippen Jr. and has lost three of its last five. The spread has come down a point (7.5 to 6.5), so it gets re-checked before Tuesday.",
+   "why": "UPDATE (Dec 8): moved in its favor again: Spurs now -354 (posted -287), spread 8.5. Memphis still without Pippen Jr., Boozer and Grant; Cedric Coward and Ty Jerome are day-to-day. Still a Lean. UPDATE (Dec 7): the Spurs moneyline is now -310 (posted -287), a move toward San Antonio; the spread is back up to 7.5 (it was 6.5 Saturday). Memphis is still without Pippen Jr., Boozer, Grant and Jackson. Still a Lean. Posted two days ahead. San Antonio is 19-5; Memphis is without Cameron Boozer, Jerami Grant, GG Jackson and Scotty Pippen Jr. and has lost three of its last five. The spread has come down a point (7.5 to 6.5), so it gets re-checked before Tuesday.",
    "legs": [
     {
      "ev": "401937080",
@@ -11985,9 +11985,9 @@
    "day": "20261208",
    "stake": 10,
    "name": "Tuesday 2-leg: Hawks +3.5 + Spurs",
-   "verdict": "Lean",
+   "verdict": "Skip",
    "chance": 0.364,
-   "why": "UPDATE (Dec 7, 10:30 AM): Spurs leg now -310 and Hawks +3.5 now -105 (better). Stays a Lean. Both Tuesday singles together. Both get re-checked before Tuesday, and this goes to Skip if either leg does.",
+   "why": "UPDATE (Dec 8): Skip because the Hawks leg went to Skip (Dort out, money moved to Boston). The Spurs leg is still fine. UPDATE (Dec 7, 10:30 AM): Spurs leg now -310 and Hawks +3.5 now -105 (better). Stays a Lean. Both Tuesday singles together. Both get re-checked before Tuesday, and this goes to Skip if either leg does.",
    "legs": [
     {
      "ev": "401937079",
@@ -12497,26 +12497,544 @@
      "line": 3.5
     }
    ]
+  },
+  {
+   "id": "c-20261208-bos",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Celtics -4.5 single (at Hawks)",
+   "verdict": "Lean",
+   "chance": 0.515,
+   "why": "Atlanta now has five players out: CJ McCollum, Luguentz Dort (newly listed), Asa Newell, Mouhamed Gueye and Henri Veesaar. The money has gone Boston's way since Sunday (Celtics moneyline -147 to -197, spread 3.5 to 4.5). Two reasons, not just the injuries. The Hawks did win in Boston on Nov 27, so a Lean.",
+   "legs": [
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "spread",
+     "side": "away",
+     "teamId": "2",
+     "line": -4.5,
+     "price": -117,
+     "label": "Celtics -4.5"
+    }
+   ]
+  },
+  {
+   "id": "c-20261208-las",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "La Salle single (at Monmouth)",
+   "verdict": "Lean",
+   "chance": 0.526,
+   "why": "The line flipped three points toward La Salle (Monmouth opened -1.5, now La Salle -1.5 and -122 on the moneyline). La Salle is 6-4 and Monmouth is 1-8. Moneyline instead of -1.5 so a one-point win still cashes. Today's only new moneyline-favorite single.",
+   "legs": [
+    {
+     "ev": "401925815",
+     "sk": "ncaam",
+     "d": "20261208",
+     "game": "LAS @ MONM",
+     "start": "2026-12-09T00:00Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "2325",
+     "price": -122,
+     "label": "La Salle moneyline"
+    }
+   ]
+  },
+  {
+   "id": "c-20261208-kc",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Kansas City -2.5 single (vs Denver)",
+   "verdict": "Lean",
+   "chance": 0.512,
+   "why": "The line moved a point toward Kansas City (-1.5 to -2.5, moneyline -125 to -155). Kansas City is 6-5 at home; Denver is 2-7. Small spread, line move plus the better record.",
+   "legs": [
+    {
+     "ev": "401921012",
+     "sk": "ncaam",
+     "d": "20261208",
+     "game": "DEN @ KC",
+     "start": "2026-12-08T23:30Z",
+     "kind": "spread",
+     "side": "home",
+     "teamId": "140",
+     "line": -2.5,
+     "price": -116,
+     "label": "Kansas City -2.5"
+    }
+   ]
+  },
+  {
+   "id": "c-20261208-p2-nba",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "NBA 2-leg: Celtics -4.5 + Spurs",
+   "verdict": "Lean",
+   "chance": 0.386,
+   "why": "Both NBA singles together. Both lines have moved toward my side (Boston -147 to -197, Spurs -287 to -354). Pays about $23.80 on $10.",
+   "legs": [
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "spread",
+     "side": "away",
+     "teamId": "2",
+     "line": -4.5,
+     "price": -117,
+     "label": "Celtics -4.5"
+    },
+    {
+     "ev": "401937080",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "SA @ MEM",
+     "start": "2026-12-09T02:30Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "24",
+     "price": -354,
+     "label": "Spurs moneyline"
+    }
+   ]
+  },
+  {
+   "id": "c-20261208-p2-college",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "College hoops 2-leg: La Salle + Kansas City -2.5",
+   "verdict": "Lean",
+   "chance": 0.269,
+   "why": "The two college singles, both on teams the money moved toward this morning. Pays about $33.90 on $10. Two coin-flip legs, so only a Lean.",
+   "legs": [
+    {
+     "ev": "401925815",
+     "sk": "ncaam",
+     "d": "20261208",
+     "game": "LAS @ MONM",
+     "start": "2026-12-09T00:00Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "2325",
+     "price": -122,
+     "label": "La Salle moneyline"
+    },
+    {
+     "ev": "401921012",
+     "sk": "ncaam",
+     "d": "20261208",
+     "game": "DEN @ KC",
+     "start": "2026-12-08T23:30Z",
+     "kind": "spread",
+     "side": "home",
+     "teamId": "140",
+     "line": -2.5,
+     "price": -116,
+     "label": "Kansas City -2.5"
+    }
+   ]
+  },
+  {
+   "id": "c-20261208-prop-castle-ast",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Prop single: Stephon Castle over 6.5 assists",
+   "verdict": "Lean",
+   "chance": 0.486,
+   "why": "Over 6.5 assists in 8 of his last 10 (averaging 8.4) in 34 minutes a night. Memphis is without guard Scotty Pippen Jr. and Tobias Harris is out for San Antonio, so the ball stays in Castle's hands. Risk: a Spurs blowout cuts his minutes.",
+   "legs": [
+    {
+     "ev": "401937080",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "SA @ MEM",
+     "start": "2026-12-09T02:30Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4845367",
+     "stat": "AST",
+     "line": 6.5,
+     "price": -108,
+     "label": "Stephon Castle over 6.5 assists"
+    }
+   ]
+  },
+  {
+   "id": "c-20261208-prop-jjohnson-pra",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Prop single: Jalen Johnson over 36.5 pts+reb+ast",
+   "verdict": "Lean",
+   "chance": 0.491,
+   "why": "Over 36.5 in 8 of his last 10 (averaging 38.3) in 34 minutes. With CJ McCollum and Luguentz Dort both out, Atlanta's offense runs through him even more.",
+   "legs": [
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4701230",
+     "stat": "PRA",
+     "line": 36.5,
+     "price": -110,
+     "label": "Jalen Johnson over 36.5 points+rebounds+assists"
+    }
+   ]
+  },
+  {
+   "id": "c-20261208-prop-daniels-reb",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Prop single: Dyson Daniels over 8.5 rebounds",
+   "verdict": "Lean",
+   "chance": 0.446,
+   "why": "Over 8.5 rebounds in 7 of his last 10 (averaging 9.2) in 35 minutes, and the price is plus money (+110). Atlanta is missing three frontcourt players (Newell, Gueye, Veesaar), which leaves more boards for him.",
+   "legs": [
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4869342",
+     "stat": "REB",
+     "line": 8.5,
+     "price": 110,
+     "label": "Dyson Daniels over 8.5 rebounds"
+    }
+   ]
+  },
+  {
+   "id": "c-20261208-props-safe",
+   "picker": "claude",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Safer prop 2-leg: Castle over 6.5 assists + Jalen Johnson over 36.5 PRA",
+   "verdict": "Long shot",
+   "chance": 0.238,
+   "why": "The two prop singles with 8-of-10 records, each with a reason beyond the count (a missing guard for Memphis, two Hawks starters out). Prop parlays keep the Long shot label until they win 3 of 5. Pays about $35 on $10.",
+   "legs": [
+    {
+     "ev": "401937080",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "SA @ MEM",
+     "start": "2026-12-09T02:30Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4845367",
+     "stat": "AST",
+     "line": 6.5,
+     "price": -108,
+     "label": "Stephon Castle over 6.5 assists"
+    },
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4701230",
+     "stat": "PRA",
+     "line": 36.5,
+     "price": -110,
+     "label": "Jalen Johnson over 36.5 points+rebounds+assists"
+    }
+   ]
+  },
+  {
+   "id": "f-20261208-neb",
+   "picker": "formula",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Nebraska single",
+   "verdict": "Favorite",
+   "chance": 0.757,
+   "why": "Formula: biggest moneyline favorite at -400 or shorter (the day's one college favorite).",
+   "legs": [
+    {
+     "ev": "401921884",
+     "sk": "ncaam",
+     "d": "20261208",
+     "game": "NEB @ PSU",
+     "start": "2026-12-09T01:00Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "158",
+     "price": -375,
+     "label": "Nebraska moneyline"
+    }
+   ]
+  },
+  {
+   "id": "f-20261208-spurs",
+   "picker": "formula",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Spurs single",
+   "verdict": "Favorite",
+   "chance": 0.749,
+   "why": "Formula: second-biggest moneyline favorite at -400 or shorter.",
+   "legs": [
+    {
+     "ev": "401937080",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "SA @ MEM",
+     "start": "2026-12-09T02:30Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "24",
+     "price": -354,
+     "label": "Spurs moneyline"
+    }
+   ]
+  },
+  {
+   "id": "f-20261208-canes",
+   "picker": "formula",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Hurricanes single",
+   "verdict": "Favorite",
+   "chance": 0.741,
+   "why": "Formula: third-biggest moneyline favorite at -400 or shorter.",
+   "legs": [
+    {
+     "ev": "401892885",
+     "sk": "nhl",
+     "d": "20261208",
+     "game": "NYR @ CAR",
+     "start": "2026-12-09T00:00Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "7",
+     "price": -340,
+     "label": "Hurricanes moneyline"
+    }
+   ]
+  },
+  {
+   "id": "f-20261208-p2",
+   "picker": "formula",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Formula 2-leg: Nebraska + Spurs",
+   "verdict": "Favorite",
+   "chance": 0.567,
+   "why": "Formula: the two biggest favorites from different games, both stronger than -150. No 3-leg (paused until formula parlays win).",
+   "legs": [
+    {
+     "ev": "401921884",
+     "sk": "ncaam",
+     "d": "20261208",
+     "game": "NEB @ PSU",
+     "start": "2026-12-09T01:00Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "158",
+     "price": -375,
+     "label": "Nebraska moneyline"
+    },
+    {
+     "ev": "401937080",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "SA @ MEM",
+     "start": "2026-12-09T02:30Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "24",
+     "price": -354,
+     "label": "Spurs moneyline"
+    }
+   ]
+  },
+  {
+   "id": "f-20261208-prop-naw-3pm",
+   "picker": "formula",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Formula prop single: Nickeil Alexander-Walker under 3.5 threes",
+   "verdict": "Favorite",
+   "chance": 0.518,
+   "why": "Formula: best last-10 hit rate at a real line with a price between -150 and +120 (under 3.5 in 9 of his last 10).",
+   "legs": [
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "prop",
+     "side": "under",
+     "pid": "4278039",
+     "stat": "3PM",
+     "line": 3.5,
+     "price": -124,
+     "label": "Nickeil Alexander-Walker under 3.5 threes"
+    }
+   ]
+  },
+  {
+   "id": "f-20261208-prop-harper-ast",
+   "picker": "formula",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Formula prop single: Dylan Harper under 4.5 assists",
+   "verdict": "Favorite",
+   "chance": 0.559,
+   "why": "Formula: next-best last-10 hit rate in the price range (under 4.5 in 8 of his last 10). Ty Jerome and Cedric Coward had good counts but carry injury tags, so they were left off.",
+   "legs": [
+    {
+     "ev": "401937080",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "SA @ MEM",
+     "start": "2026-12-09T02:30Z",
+     "kind": "prop",
+     "side": "under",
+     "pid": "5037871",
+     "stat": "AST",
+     "line": 4.5,
+     "price": -148,
+     "label": "Dylan Harper under 4.5 assists"
+    }
+   ]
+  },
+  {
+   "id": "f-20261208-props4",
+   "picker": "formula",
+   "day": "20261208",
+   "stake": 10,
+   "name": "Formula prop 4-leg (NBA)",
+   "verdict": "Favorite",
+   "chance": 0.076,
+   "why": "Formula: the four best last-10 hit rates at real lines, one leg per player (Alexander-Walker 9/10, Harper 8/10, Queta 8/10, Jalen Johnson 8/10).",
+   "legs": [
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "prop",
+     "side": "under",
+     "pid": "4278039",
+     "stat": "3PM",
+     "line": 3.5,
+     "price": -124,
+     "label": "Nickeil Alexander-Walker under 3.5 threes"
+    },
+    {
+     "ev": "401937080",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "SA @ MEM",
+     "start": "2026-12-09T02:30Z",
+     "kind": "prop",
+     "side": "under",
+     "pid": "5037871",
+     "stat": "AST",
+     "line": 4.5,
+     "price": -148,
+     "label": "Dylan Harper under 4.5 assists"
+    },
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4397424",
+     "stat": "PTS",
+     "line": 9.5,
+     "price": -131,
+     "label": "Neemias Queta over 9.5 points"
+    },
+    {
+     "ev": "401937079",
+     "sk": "nba",
+     "d": "20261208",
+     "game": "BOS @ ATL",
+     "start": "2026-12-09T00:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4701230",
+     "stat": "PRA",
+     "line": 36.5,
+     "price": -110,
+     "label": "Jalen Johnson over 36.5 points+rebounds+assists"
+    }
+   ]
+  },
+  {
+   "id": "c-20261210-ahead-min",
+   "picker": "claude",
+   "day": "20261210",
+   "stake": 10,
+   "name": "Vikings single (Thursday at Patriots)",
+   "verdict": "Lean",
+   "chance": 0.675,
+   "why": "Posted two days ahead. New England is on backup QB Tommy DeVito, and the line has swung ten points (Patriots opened -4.5, now Vikings -5.5). Minnesota is 9-3. I'm going with the move, not against it, but DeVito did beat Buffalo Sunday, so only a Lean on the moneyline. No weather issue (about 38F, light wind). Gets re-checked Thursday.",
+   "legs": [
+    {
+     "ev": "401873109",
+     "sk": "nfl",
+     "d": "20261210",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "16",
+     "price": -237,
+     "label": "Vikings moneyline",
+     "game": "MIN @ NE",
+     "start": "2026-12-11T01:15Z"
+    }
+   ]
   }
  ],
- "insights": "Through eighteen days Claude is 104-113-1 (+$286 on $10 stakes) and the formula is 39-53 (+$153). Sunday Claude went 6-8 (-$10): the singles went 4-2 and the Steelers + Browns 2-leg won +$27, but the 'safest' 2-leg (Bills lost at -461), the 3-leg and the 4-leg all lost, and props missed even on stars (Shai Gilgeous-Alexander 23 on 30.5, James Harden 22 on 28.5); the formula went 2-5 (-$45) when the -365 Bengals lost in Cleveland. So today (Monday, a small slate) leans on singles and dogs with points: Indiana +1.5, Heat +1.5, the Bulls and one under, a 2-leg of the two dogs, three prop singles with a reason behind each, no 3-leg (paused), no 4-leg (only three good dogs), no safest 2-leg (only one favorite at -250 or stronger), no NHL and no NFL props (the book shows no prices). Eighteen days is still a small sample.",
+ "insights": "Through nineteen days Claude is 110-118-1 (+$306 on $10 stakes) and the formula is 45-54 (+$180). Monday Claude went 6-5 (+$20): all three prop singles and the prop 2-leg cashed (Scottie Barnes scored 54), Indiana +1.5 and the Seattle/Dallas under won, but the Heat, Bulls, Cowboys +7 and the Hornets/Raptors under lost; the formula went 6-1 (+$27). Tuesday is a small slate (two NBA games), so the card is short: Celtics -4.5, La Salle, Kansas City -2.5, two 2-legs, three prop singles with a reason each and one prop 2-leg. No safest 2-leg (only one NBA favorite of -250 or stronger), no 3-leg (paused), no 4-leg, no NHL. The Hawks +3.5 pick posted Sunday is now a Skip: Dort is out and the money went to Boston.",
  "learning": {
-  "updated": "20261207",
+  "updated": "20261208",
   "claude": {
-   "w": 104,
-   "l": 113,
+   "w": 110,
+   "l": 118,
    "push": 1,
-   "profit": 285.75
+   "profit": 305.63
   },
   "formula": {
-   "w": 39,
-   "l": 53,
-   "profit": 153.27
+   "w": 45,
+   "l": 54,
+   "profit": 180.15
   },
   "lastNight": {
-   "day": "20261206",
-   "claude": "6-8 (-$10.12)",
-   "formula": "2-5 (-$44.58)"
+   "day": "20261207",
+   "claude": "6-5 (+$19.88)",
+   "formula": "6-1 (+$26.88)"
   },
   "byDay": {
    "claude": {
@@ -12537,7 +13055,8 @@
     "20261203": "6-4 (+$20.12)",
     "20261204": "6-6 (+$4.94)",
     "20261205": "5-8 (-$41.24)",
-    "20261206": "6-8 (-$10.12)"
+    "20261206": "6-8 (-$10.12)",
+    "20261207": "6-5 (+$19.88)"
    },
    "formula": {
     "20261119": "2-1 (+$16.86)",
@@ -12554,82 +13073,81 @@
     "20261203": "2-5 (-$38.77)",
     "20261204": "4-3 (-$15.05)",
     "20261205": "5-2 (+$1.97)",
-    "20261206": "2-5 (-$44.58)"
+    "20261206": "2-5 (-$44.58)",
+    "20261207": "6-1 (+$26.88)"
    }
   },
   "byType": {
    "claude": {
-    "singles": "68-40-1 (+$106.80)",
-    "2-leg": "16-17 (+$28.09)",
+    "2-leg": "16-18 (+$18.09)",
     "3-leg": "8-15 (+$24.32)",
+    "singles": "70-44-1 (+$75.77)",
     "4+ leg": "3-13 (+$77.15)",
-    "prop singles": "6-6 (-$12.49)",
-    "props": "3-22 (+$71.88)"
+    "prop parlays": "4-22 (+$96.64)",
+    "prop singles": "9-6 (+$13.66)"
    },
    "formula": {
-    "singles": "28-15 (-$66.36)",
-    "2-leg": "5-9 (-$58.68)",
-    "3-leg": "0-5 (-$50.00)",
+    "singles": "31-15 (-$56.56)",
     "4+ leg": "1-1 (+$15.41)",
-    "prop singles": "2-6 (-$44.13)",
-    "props": "3-17 (+$357.03)"
+    "3-leg": "0-5 (-$50.00)",
+    "prop parlays": "3-18 (+$347.03)",
+    "2-leg": "6-9 (-$50.48)",
+    "prop singles": "4-6 (-$25.25)"
    }
   },
   "byMarket": {
    "claude": {
-    "moneyline favorites": "126-56",
+    "moneyline favorites": "126-57",
+    "unders": "13-4",
+    "spreads, underdog getting points": "68-39-2",
     "moneyline underdogs": "0-4",
-    "prop overs": "36-26-3",
+    "prop overs": "41-26-3",
     "prop unders": "20-13",
-    "spreads, favorite giving points": "3-3",
-    "spreads, underdog getting points": "66-36-2",
-    "unders": "12-3"
+    "spreads, favorite giving points": "3-3"
    },
    "formula": {
-    "moneyline favorites": "61-35",
-    "prop overs": "19-17-1",
-    "prop unders": "35-27-1"
+    "moneyline favorites": "66-35",
+    "prop unders": "35-27-1",
+    "prop overs": "24-18-1"
    }
   },
   "bySport": {
    "claude": {
+    "nfl": "31-19",
+    "nba": "129-77-3",
+    "college hoops": "50-27",
     "college football": "50-10-2",
-    "college hoops": "43-26",
-    "nba": "80-36",
-    "nfl": "24-17",
     "nhl": "11-10",
     "soccer": "0-3"
    },
    "formula": {
+    "nfl": "13-9",
+    "nba": "63-48-2",
+    "college hoops": "33-15",
     "college football": "10-6",
-    "college hoops": "27-14",
-    "nba": "13-8",
-    "nfl": "7-5",
-    "nhl": "4-2"
+    "nhl": "6-2"
    }
   },
   "legs": {
-   "claude": "263-142-5 counting repeats, 173-91-4 different",
-   "formula": "115-79-2 counting repeats, 85-55-2 different"
+   "claude": "271-146 (65%)",
+   "formula": "125-80 (61%)"
   },
   "working": [
-   "Singles overall (68-40-1, +$107): Sunday's singles went 4-2 (Steelers +2.5, Browns +7, Magic +1.5, Lakers); singles have now won three days running",
-   "Underdogs getting points: 9-4 as legs Sunday, 66-36-2 overall; as singles 28-18-1",
-   "NBA legs 80-36 (8-2 Sunday) and NBA singles",
-   "Unders with a clear reason (12-3 as legs)",
-   "Sunday's 2-leg of the two NFL dogs (Steelers + Browns) won +$27: dog-with-points 2-legs built from singles",
-   "Formula favorites as singles 28-15, though still -$66 because the prices are short"
+   "Props with a reason behind them: Monday all three Claude prop singles cashed (Barnes 54 points, Zion 29, Naz Reid 39 PRA) and the safer prop 2-leg won +$24.76; Claude prop singles now 9-6 (+$13.66)",
+   "Formula went 6-1 Monday (+$26.88): all three favorites, the 2-leg and both prop singles won",
+   "Singles overall 70-44-1 for Claude; underdogs getting points 68-39 as legs",
+   "NBA legs 129-77; college football legs 50-10",
+   "Unders with a reason: Seahawks/Cowboys under won Monday (13-4 as legs)"
   ],
   "notWorking": [
-   "Claude is 104-113-1 overall, below .500 (the +$286 leans on early big parlay hits); the last six days are 28-42 (-$139)",
-   "Parlays: the safest 2-leg (Bills lost at -461), the 3-leg (Jaguars) and the 4-leg (Bucks) all lost Sunday; 3-leg is 8-15 and now paused after two straight losses, 4+ leg 3-13",
-   "Props even on stars: Shai Gilgeous-Alexander had 23 on a 30.5 line and James Harden 22 PRA on 28.5. Claude prop singles 6-6, prop parlays 3-22; formula prop singles 2-6, prop 4-legs lost again",
-   "Big favorites in the 'safest' 2-leg: the -461 Bills lost Sunday and the -500 Liberty lost Friday",
-   "Formula 2-legs 5-9 (Bengals -365 lost to Cleveland), 3-legs 0-5",
-   "NHL (11-10) and soccer moneylines (0-3)"
+   "Claude is still under .500 overall (110-118-1), even though profit is +$306; Monday's team singles went 2-4 (Heat +1.5, Bulls, Cowboys +7 and the Hornets/Raptors under lost)",
+   "Parlays of team bets: 2-legs 16-18, 3-legs 8-15 (paused), 4+ legs 3-13",
+   "Prop parlays still 4-22 for Claude and 3-18 for the formula; the formula 4-leg missed Monday when Kalkbrenner scored 0",
+   "Formula 2-legs 6-9 and 3-legs 0-5; formula favorites win often (31-15 as singles) but lose money at short prices",
+   "Moneyline favorite singles that aren't heavy (Bulls -150 lost Monday); NHL legs 11-10; soccer 0-3"
   ],
   "rules": [
-   "Sample is seventeen days (about 255 different results): do not raise stakes or leg counts because of it",
+   "Sample is nineteen days (about 330 results): do not raise stakes or leg counts because of it",
    "Keep the card around 10-14 new Claude bets a day (picks already posted ahead for that day come on top), plus futures once a week",
    "At most two Good bet tags a day, none on parlays; a Good bet needs a line move or injury edge, not just a favorite",
    "No team in more than 2 bets per day per picker",
@@ -12667,8 +13185,10 @@
    "Safest 2-leg needs two NBA/NFL favorites of -250 or stronger; if the slate has fewer than two, skip it and say so (Monday Dec 7 had one)",
    "Props are the weakest part of the card: prop parlays get the Long shot label until they win 3 of 5, and prop singles stay at three a day with a reason besides the last-10 count (a teammate out, a matchup)",
    "Book posts lines for players already ruled Out (Dec 7: RJ Barrett, Stephen Curry): always check the injury list before any prop, formula too",
-   "NFL props: lines without prices for the fourth time (Dec 3, Dec 6 twice, Dec 7); post none until prices show up"
+   "NFL props: lines without prices for the fourth time (Dec 3, Dec 6 twice, Dec 7); post none until prices show up",
+   "Ahead picks whose reason was 'the line is moving our way' go to Skip if the move reverses by game day (Dec 8: Hawks +3.5 after Dort was ruled out and Boston went -147 to -197)",
+   "When an NFL line swings a touchdown or more on a QB change (Dec 10: Patriots -4.5 to +5.5 with Tommy DeVito), only bet with the move, never against it, and only as a Lean"
   ],
-  "note": "Market, sport and leg counts are recounted from ESPN every morning and count every leg in every bet; sport counts leave out player props. Bets marked Skip are left out of the records."
+  "note": "Graded by script from ESPN finals and box scores. Skip-tagged picks are not counted. Futures are not graded until they settle."
  }
 }
