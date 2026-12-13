@@ -13049,7 +13049,7 @@
    "name": "Raptors +4.5 single (at Thunder)",
    "verdict": "Lean",
    "chance": 0.5,
-   "why": "Oklahoma City is only 12-12 and is missing Jalen Williams, Chet Holmgren, Cason Wallace and Thomas Sorber. The line has moved a point toward Toronto (5.5 to 4.5). Toronto is without Kawhi Leonard, but Scottie Barnes and RJ Barrett have both been scoring well over their lines lately.",
+   "why": "UPDATE (Dec 13, 8:50 AM): Line moved 1 point toward OKC (Raptors now +5.5 at -119). Under our 1.5-point limit, so still a Lean; if your book has +5.5, take the extra point. Oklahoma City is only 12-12 and is missing Jalen Williams, Chet Holmgren, Cason Wallace and Thomas Sorber. The line has moved a point toward Toronto (5.5 to 4.5). Toronto is without Kawhi Leonard, but Scottie Barnes and RJ Barrett have both been scoring well over their lines lately.",
    "legs": [
     {
      "ev": "401910099",
@@ -13074,7 +13074,7 @@
    "name": "Pacers moneyline single (vs Pistons)",
    "verdict": "Lean",
    "chance": 0.511,
-   "why": "Detroit is without Cade Cunningham, Jalen Duren, Paul Reed, Javonte Green and Taurean Prince. The line has flipped three points, from Detroit -1.5 to Indiana -1.5, so the money agrees. Indiana is at home and has won three of its last five. Small favorite, so a Lean.",
+   "why": "UPDATE (Dec 13, 8:50 AM): Moved our way: Pacers now -121 (from -114) with Cade Cunningham and Jalen Duren still out for Detroit. Haliburton is listed day-to-day; check he plays. Still a Lean. Detroit is without Cade Cunningham, Jalen Duren, Paul Reed, Javonte Green and Taurean Prince. The line has flipped three points, from Detroit -1.5 to Indiana -1.5, so the money agrees. Indiana is at home and has won three of its last five. Small favorite, so a Lean.",
    "legs": [
     {
      "ev": "401910100",
@@ -13147,7 +13147,7 @@
    "name": "Safest 2-leg: Rockets + Lions",
    "verdict": "Lean",
    "chance": 0.644,
-   "why": "Two big NBA/NFL favorites, both stronger than -250. Houston is 19-5 and has won five straight; Chicago is missing Norman Powell and Caleb Wilson. Detroit (9-3) hosts Tennessee (2-10) indoors. Pays about $14 on $10.",
+   "why": "UPDATE (Dec 13, 8:50 AM): Lions drifted from -576 to -534 and Jahmyr Gibbs is listed questionable; Rockets steady at -440. Still a Lean. Two big NBA/NFL favorites, both stronger than -250. Houston is 19-5 and has won five straight; Chicago is missing Norman Powell and Caleb Wilson. Detroit (9-3) hosts Tennessee (2-10) indoors. Pays about $14 on $10.",
    "legs": [
     {
      "ev": "401910101",
@@ -13183,7 +13183,7 @@
    "name": "NBA 2-leg: Raptors +4.5 + Pacers",
    "verdict": "Lean",
    "chance": 0.255,
-   "why": "Both NBA singles from today: a short-handed Thunder team getting less respect from the line, and a Pistons team missing its two best players. Pays about $36 on $10.",
+   "why": "UPDATE (Dec 13, 8:50 AM): Raptors line moved to +5.5 (-119) and Pacers firmed to -121; both legs still stand. Both NBA singles from today: a short-handed Thunder team getting less respect from the line, and a Pistons team missing its two best players. Pays about $36 on $10.",
    "legs": [
     {
      "ev": "401910099",
@@ -13321,7 +13321,7 @@
    "name": "Prop single: Scottie Barnes over 25.5 points",
    "verdict": "Lean",
    "chance": 0.485,
-   "why": "Real DraftKings line. Barnes is over in 8 of his last 10, typical game 30.5 and plays about 38 minutes. Kawhi Leonard is out, and the Thunder are missing Jalen Williams, Chet Holmgren and Cason Wallace, so the shots and the matchup both help.",
+   "why": "UPDATE (Dec 13, 8:50 AM): DraftKings dropped Barnes to 24.5 points (-114). Posted line 25.5 is now a point worse; still a Lean, but 24.5 is the better bet if you haven't placed it. Real DraftKings line. Barnes is over in 8 of his last 10, typical game 30.5 and plays about 38 minutes. Kawhi Leonard is out, and the Thunder are missing Jalen Williams, Chet Holmgren and Cason Wallace, so the shots and the matchup both help.",
    "legs": [
     {
      "ev": "401910099",
@@ -13399,7 +13399,7 @@
    "name": "Safer prop 2-leg: Barnes over 25.5 points + Randle over 19.5 points",
    "verdict": "Long shot",
    "chance": 0.249,
-   "why": "Two prop singles from different games, each with a teammate out and 8 of 10 over the line. Prop parlays keep the Long shot label until they win 3 of 5. Pays about $37 on $10.",
+   "why": "UPDATE (Dec 13, 8:50 AM): Barnes line now 24.5 (was 25.5), Randle over 19.5 now -110. Still a Long shot. Two prop singles from different games, each with a teammate out and 8 of 10 over the line. Prop parlays keep the Long shot label until they win 3 of 5. Pays about $37 on $10.",
    "legs": [
     {
      "ev": "401910099",
@@ -13526,7 +13526,7 @@
    "name": "Formula single: Celtics moneyline",
    "verdict": "Favorite",
    "chance": 0.726,
-   "why": "Formula: second-biggest favorite at -400 or better.",
+   "why": "UPDATE (Dec 13, 8:50 AM): Celtics firmed to -336 (from -310); Paul George is listed day-to-day. Formula: second-biggest favorite at -400 or better.",
    "legs": [
     {
      "ev": "401910098",
@@ -13610,7 +13610,7 @@
    "name": "Formula prop: Matas Buzelis under 5.5 rebounds",
    "verdict": "Favorite",
    "chance": 0.56,
-   "why": "Formula: highest last-10 hit rate at the real line (under in 8 of his last 10) among prices -150 to +120.",
+   "why": "UPDATE (Dec 13, 8:50 AM): Line moved against: Buzelis rebounds now 4.5 (under +120). The 5.5 under is a better number than what's posted now. Formula: highest last-10 hit rate at the real line (under in 8 of his last 10) among prices -150 to +120.",
    "legs": [
     {
      "ev": "401910101",
@@ -13730,7 +13730,7 @@
    "name": "Jaguars moneyline single (Monday vs Steelers)",
    "verdict": "Lean",
    "chance": 0.722,
-   "why": "Posted a day ahead. The line has moved from Jaguars -3 to -6.5 and rain is in the Jacksonville forecast (the total fell from 44.5 to 37.5). Both teams are 8-4; Pittsburgh has three defensive backs/linebackers out. I'm going with the move, but I can't see a single injury that explains all of it, so only a Lean. Gets re-checked Monday.",
+   "why": "UPDATE (Dec 13, 8:50 AM): Re-checked: Jaguars still -299 (was -302), no new injuries to key starters; light rain, calm wind in Jacksonville. Still a Lean. Posted a day ahead. The line has moved from Jaguars -3 to -6.5 and rain is in the Jacksonville forecast (the total fell from 44.5 to 37.5). Both teams are 8-4; Pittsburgh has three defensive backs/linebackers out. I'm going with the move, but I can't see a single injury that explains all of it, so only a Lean. Gets re-checked Monday.",
    "legs": [
     {
      "ev": "401873123",
@@ -13747,7 +13747,7 @@
    ]
   }
  ],
- "insights": "Through twenty days (recounted from scratch) Claude is 119-126-2 (+$216 on $10 stakes) and the formula is 52-54 (+$213). Tuesday Dec 8 Claude went 5-7 (-$25): Celtics -4.5, La Salle, the NBA 2-leg and Dyson Daniels' rebounds won, but two of three prop singles, the prop 2-leg and Kansas City -2.5 lost; the Vikings pick posted for Thursday won. The formula went 6-1 (+$19). No menus went out Dec 9-12 (the daily run didn't post). Today leans on what wins: five singles (four of them dogs with points or small favorites the line moved toward), two 2-legs, one safest 2-leg, NBA props only (NFL prop lines have no prices again), no college bets, no 3-leg (still paused), and one 4-leg of dogs with points as the long shot.",
+ "insights": "Through twenty days (recounted from scratch) Claude is 119-126-2 (+$216 on $10 stakes) and the formula is 52-54 (+$213). Tuesday Dec 8 Claude went 5-7 (-$25): Celtics -4.5, La Salle, the NBA 2-leg and Dyson Daniels' rebounds won, but two of three prop singles, the prop 2-leg and Kansas City -2.5 lost; the Vikings pick posted for Thursday won. The formula went 6-1 (+$19). No menus went out Dec 9-12 (the daily run didn't post). Today leans on what wins: five singles (four of them dogs with points or small favorites the line moved toward), two 2-legs, one safest 2-leg, NBA props only (NFL prop lines have no prices again), no college bets, no 3-leg (still paused), and one 4-leg of dogs with points as the long shot. Morning re-check (8:50 AM): no Skips. Pacers and Celtics moved our way; Raptors (+5.5 now) and Barnes (24.5 now) moved a point against, under the limit. NFL prop lines still have no prices (6th time), so no NFL props. No new picks for Monday or Tuesday: NBA/NHL lines aren't posted yet, the only NFL game already has the Jaguars pick, and the two Tuesday bowls show no edge.",
  "learning": {
   "updated": "20261213",
   "claude": {
@@ -13923,7 +13923,7 @@
    "When an NFL line swings a touchdown or more on a QB change (Dec 10: Patriots -4.5 to +5.5 with Tommy DeVito), only bet with the move, never against it, and only as a Lean",
    "Formula props: also skip players who have not played in the last five days (Dec 13: Zach LaVine showed 10 of 10 over 2.5 rebounds but has not played since Nov 24)",
    "Prop singles: prefer points props on stars with a teammate out; Tuesday's assist and PRA overs missed by a lot (Castle, Jalen Johnson)",
-   "NFL props: lines without prices again on Dec 13 (fifth time); still post none"
+   "NFL props: lines without prices again on Dec 13 (fifth and sixth checks, overnight and 8:50 AM); still post none"
   ],
   "note": "Graded by script from ESPN finals and box scores. Skip-tagged picks are not counted. Futures are not graded until they settle."
  }
