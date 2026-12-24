@@ -17174,7 +17174,7 @@
    "name": "Texans -7 at Eagles (Thursday)",
    "verdict": "Lean",
    "chance": 0.503,
-   "why": "UPDATE (Dec 23): no change. Still Texans -7 (-112); the moneyline is -350. Eagles: Joe Milton III doubtful, Saquon Barkley questionable. Stays a Lean. The line has swung almost ten points: the Eagles opened as 2.5-point favorites and are now 7-point underdogs because they are down to their third quarterback, Tanner McKee. Philadelphia has lost three straight, one of them 27-0. Betting with the move only, and only as a Lean, since Houston is 5-9 itself. Will be re-checked Wednesday and Thursday.",
+   "why": "UPDATE (Dec 24): line unchanged at Texans -7 (now -107). Tanner McKee starts for the Eagles; Joe Milton III is on injured reserve and Saquon Barkley is out too. Houston is missing three starters (guard Ed Ingram, tackle Tommy Togiai, linebacker Henry To'oTo'o), and rain can keep a game close. Stays a Lean. UPDATE (Dec 23): no change. Still Texans -7 (-112); the moneyline is -350. Eagles: Joe Milton III doubtful, Saquon Barkley questionable. Stays a Lean. The line has swung almost ten points: the Eagles opened as 2.5-point favorites and are now 7-point underdogs because they are down to their third quarterback, Tanner McKee. Philadelphia has lost three straight, one of them 27-0. Betting with the move only, and only as a Lean, since Houston is 5-9 itself. Will be re-checked Wednesday and Thursday.",
    "legs": [
     {
      "ev": "401873140",
@@ -17769,7 +17769,7 @@
    "name": "Bears -3.5 vs Packers (Christmas)",
    "verdict": "Lean",
    "chance": 0.48,
-   "why": "Chicago is 11-3 and at home; Green Bay is 8-6 with Josh Jacobs and Christian Watson both questionable. The line opened Bears -1.5 and is now -3.5, so the money agrees. It is a favorite under a touchdown, which fits the rule of no big NFL favorites posted ahead. Will be re-checked Thursday and Friday.",
+   "why": "UPDATE (Dec 24): no change. Still Bears -3.5 (-101). Packers Josh Jacobs and Christian Watson are still questionable; Bears cornerback Kyler Gordon is doubtful. Windy in Chicago, gusts near 30 mph. Stays a Lean. Chicago is 11-3 and at home; Green Bay is 8-6 with Josh Jacobs and Christian Watson both questionable. The line opened Bears -1.5 and is now -3.5, so the money agrees. It is a favorite under a touchdown, which fits the rule of no big NFL favorites posted ahead. Will be re-checked Thursday and Friday.",
    "legs": [
     {
      "ev": "401873141",
@@ -17794,7 +17794,7 @@
    "name": "Spurs moneyline at Knicks (Christmas)",
    "verdict": "Lean",
    "chance": 0.588,
-   "why": "San Antonio is 25-6 and plays in Brooklyn tonight, so it stays in New York with a day off before this one. The Knicks have lost two straight, are without McBride, Shamet and Clarkson, and Jalen Brunson is day-to-day. Spurs are missing De'Aaron Fox. Will be re-checked; if Brunson is cleared and the price jumps, this may change.",
+   "why": "UPDATE (Dec 24): moved our way, from -158 to -177. Jalen Brunson is back (29 points Wednesday), but the Knicks still lost at home to 8-23 Utah, their third loss in a row. Spurs forward Keldon Johnson is now out along with De'Aaron Fox. Stays a Lean. San Antonio is 25-6 and plays in Brooklyn tonight, so it stays in New York with a day off before this one. The Knicks have lost two straight, are without McBride, Shamet and Clarkson, and Jalen Brunson is day-to-day. Spurs are missing De'Aaron Fox. Will be re-checked; if Brunson is cleared and the price jumps, this may change.",
    "legs": [
     {
      "ev": "401909097",
@@ -17818,7 +17818,7 @@
    "name": "Nuggets moneyline at Warriors (Christmas)",
    "verdict": "Lean",
    "chance": 0.513,
-   "why": "Denver is healthy and just won by 38; Golden State is without Curry, Draymond Green, Horford, Moody and Melton and has lost four of five. The price is near even (-115), so the book is not asking much. Will be re-checked Friday morning.",
+   "why": "UPDATE (Dec 24): moved our way, from -115 to -137, and Denver won by 22 in Los Angeles Wednesday. One reason below is out of date: Curry (32 points), Draymond Green and Horford all played Wednesday, though the Warriors still lost to the 6-win Clippers. Butler, Porzingis, Moody and Melton are out. Stays a Lean. Denver is healthy and just won by 38; Golden State is without Curry, Draymond Green, Horford, Moody and Melton and has lost four of five. The price is near even (-115), so the book is not asking much. Will be re-checked Friday morning.",
    "legs": [
     {
      "ev": "401909101",
@@ -17842,7 +17842,7 @@
    "name": "Christmas 2-leg: Spurs + Nuggets",
    "verdict": "Lean",
    "chance": 0.302,
-   "why": "Both legs are posted as singles: two road teams with the better record against short-handed opponents (Knicks without three guards and maybe Brunson; Warriors without five including Curry). Pays about $20 on $10. Will be re-checked with the singles.",
+   "why": "UPDATE (Dec 24): both legs moved our way (Spurs -158 to -177, Nuggets -115 to -137). Curry and Brunson are both back, so the injury edge is smaller than when this was posted. Stays a Lean. Both legs are posted as singles: two road teams with the better record against short-handed opponents (Knicks without three guards and maybe Brunson; Warriors without five including Curry). Pays about $20 on $10. Will be re-checked with the singles.",
    "legs": [
     {
      "ev": "401909097",
@@ -17869,27 +17869,219 @@
      "start": "2026-12-26T03:30Z"
     }
    ]
+  },
+  {
+   "id": "c-20261224-unlv",
+   "picker": "claude",
+   "day": "20261224",
+   "stake": 10,
+   "name": "UNLV moneyline vs San Diego State (Hawai'i Bowl)",
+   "verdict": "Lean",
+   "chance": 0.593,
+   "why": "UNLV is 8-4 and has won three straight; San Diego State is 6-7, has lost two in a row and is expected to be missing four offensive starters or former starters to the transfer portal and opt-outs. Its freshman quarterback has 4 touchdowns and 7 interceptions. The line moved from UNLV -1.5 to -3, so the price already covers part of this. UNLV is missing linebacker Elias Rudolph.",
+   "legs": [
+    {
+     "ev": "401874416",
+     "sk": "ncaaf",
+     "d": "20261224",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "2439",
+     "price": -162,
+     "label": "UNLV moneyline",
+     "game": "SDSU VS UNLV",
+     "start": "2026-12-25T00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261224-houphi-under",
+   "picker": "claude",
+   "day": "20261224",
+   "stake": 10,
+   "name": "Texans at Eagles under 35.5",
+   "verdict": "Lean",
+   "chance": 0.49,
+   "why": "Rain is likely all game in Philadelphia (over 90% chance from 8 PM Eastern) with gusts around 20 mph. The Eagles start third-string quarterback Tanner McKee without Saquon Barkley, and Houston has scored 10, 19 and 10 in its last three. The total has already dropped from 41.5 to 35.5, so much of the value is gone; that is why this is only a Lean.",
+   "legs": [
+    {
+     "ev": "401873140",
+     "sk": "nfl",
+     "d": "20261224",
+     "kind": "total",
+     "side": "under",
+     "line": 35.5,
+     "price": -105,
+     "label": "HOU/PHI under 35.5",
+     "game": "HOU @ PHI",
+     "start": "2026-12-25T01:15Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261224-p2",
+   "picker": "claude",
+   "day": "20261224",
+   "stake": 10,
+   "name": "Christmas Eve 2-leg: UNLV + Texans/Eagles under",
+   "verdict": "Lean",
+   "chance": 0.291,
+   "why": "Both legs are also posted as singles: the healthier team in the Hawai'i Bowl, and a low-scoring game in the rain with a backup quarterback. Not a 'safest' 2-leg, because only one NFL or NBA favorite is priced -250 or stronger today.",
+   "legs": [
+    {
+     "ev": "401874416",
+     "sk": "ncaaf",
+     "d": "20261224",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "2439",
+     "price": -162,
+     "label": "UNLV moneyline",
+     "game": "SDSU VS UNLV",
+     "start": "2026-12-25T00:00Z"
+    },
+    {
+     "ev": "401873140",
+     "sk": "nfl",
+     "d": "20261224",
+     "kind": "total",
+     "side": "under",
+     "line": 35.5,
+     "price": -105,
+     "label": "HOU/PHI under 35.5",
+     "game": "HOU @ PHI",
+     "start": "2026-12-25T01:15Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261226-ahead-jmu",
+   "picker": "claude",
+   "day": "20261226",
+   "stake": 10,
+   "name": "James Madison moneyline vs Pitt (Fenway Bowl)",
+   "verdict": "Lean",
+   "chance": 0.645,
+   "why": "James Madison is 9-3; Pitt is 6-6 and has gone 1-6 since starting quarterback Mason Heintschel tore his ACL. Pitt is also missing its right tackle and its starting middle linebacker, who is transferring. The line moved from James Madison -2.5 to -4.5. One unknown: reports disagree on which of its two quarterbacks James Madison starts. Will be re-checked Friday and Saturday.",
+   "legs": [
+    {
+     "ev": "401874418",
+     "sk": "ncaaf",
+     "d": "20261226",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "256",
+     "price": -205,
+     "label": "James Madison moneyline",
+     "game": "JMU VS PITT",
+     "start": "2026-12-26T19:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261224-hou",
+   "picker": "formula",
+   "day": "20261224",
+   "stake": 10,
+   "name": "Texans moneyline",
+   "verdict": "Favorite",
+   "chance": 0.738,
+   "why": "Biggest favorite on the board inside the -400 cap.",
+   "legs": [
+    {
+     "ev": "401873140",
+     "sk": "nfl",
+     "d": "20261224",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "34",
+     "price": -331,
+     "label": "Texans moneyline",
+     "game": "HOU @ PHI",
+     "start": "2026-12-25T01:15Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261224-unlv",
+   "picker": "formula",
+   "day": "20261224",
+   "stake": 10,
+   "name": "UNLV moneyline (bowl)",
+   "verdict": "Favorite",
+   "chance": 0.593,
+   "why": "Second biggest favorite on a three-game day.",
+   "legs": [
+    {
+     "ev": "401874416",
+     "sk": "ncaaf",
+     "d": "20261224",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "2439",
+     "price": -162,
+     "label": "UNLV moneyline",
+     "game": "SDSU VS UNLV",
+     "start": "2026-12-25T00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261224-p2",
+   "picker": "formula",
+   "day": "20261224",
+   "stake": 10,
+   "name": "Formula 2-leg: Texans + UNLV",
+   "verdict": "Favorite",
+   "chance": 0.438,
+   "why": "The only two favorites of -150 or stronger today, from different games. The third game (Wyoming -112) is close to a coin flip, so it was left out.",
+   "legs": [
+    {
+     "ev": "401873140",
+     "sk": "nfl",
+     "d": "20261224",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "34",
+     "price": -331,
+     "label": "Texans moneyline",
+     "game": "HOU @ PHI",
+     "start": "2026-12-25T01:15Z"
+    },
+    {
+     "ev": "401874416",
+     "sk": "ncaaf",
+     "d": "20261224",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "2439",
+     "price": -162,
+     "label": "UNLV moneyline",
+     "game": "SDSU VS UNLV",
+     "start": "2026-12-25T00:00Z"
+    }
+   ]
   }
  ],
- "insights": "Through 29 days Claude is 150-167-3 (+$174.30) and the formula 74-81 (+$140.23). Tuesday Claude went 5-3 (+$31), the first winning day after eight losing ones: all three points props and the prop 2-leg cashed (Flagg, Jenkins, Podziemski) and Mavericks +3.5 won outright, while the Thunder and Creighton lost. The formula went 3-4 (-$26): its two big favorites and the Barrett under won, but the Lightning lost and Quickley scored 40 on an under, which sank the 4-leg. Today, on a 15-game NBA night: three more points props on lead scorers with teammates out (Bane, Booker, Reaves), four home or rematch dogs with points, the safest 2-leg is back (Celtics + Grizzlies), one 4-leg long shot returns, still no 3-leg, no bowls, no totals, no NFL props (no prices). Everything is a Lean or Long shot; one good day is not enough for a Good bet tag.",
+ "insights": "Through 30 days Claude is 158-170-3 (+$328.97) and the formula 78-84 (+$131.85). Wednesday Claude went 8-3 (+$155): all five game singles won, plus the safest 2-leg and a 4-leg of underdogs with points that paid $128 on its own. Points props were the weak spot (1-2). The formula went 4-3 (-$8) because the Heat lost by 33 as a big favorite. Today is Christmas Eve with only three games: one NFL and two bowls, no NBA. So it is a short card: UNLV, the Texans/Eagles under in the rain, a 2-leg of those, and the Texans -7 posted earlier. No player props (NFL lines still have no prices). All Leans.",
  "learning": {
-  "updated": "20261223",
+  "updated": "20261224",
   "claude": {
-   "w": 150,
-   "l": 167,
+   "w": 158,
+   "l": 170,
    "push": 3,
-   "profit": 174.3
+   "profit": 328.97
   },
   "formula": {
-   "w": 74,
-   "l": 81,
-   "profit": 140.23
+   "w": 78,
+   "l": 84,
+   "profit": 131.85
   },
   "lastNight": {
-   "day": "20261222",
-   "claude": "5-3 (+$30.73)",
-   "formula": "3-4 (-$25.91)",
-   "note": "Tuesday: Claude's first winning day since Dec 10. All three points props won (Cooper Flagg 29 on 28.5, Daniss Jenkins 21, Brandin Podziemski 29) and so did the Jenkins + Podziemski 2-leg (+$25). Mavericks +3.5 won outright. Lost: Thunder moneyline (lost by 10 at home to Detroit), Creighton +4.5 (lost by 6) and the dogs 2-leg. Formula: Washington and San José State won, RJ Barrett under won; the Lightning lost 2-1 and Immanuel Quickley scored 40 on an under 19.5, which sank the 4-leg with the other three legs in."
+   "day": "20261223",
+   "claude": "8-3 (+$154.67)",
+   "formula": "4-3 (-$8.38)",
+   "note": "Wednesday: Claude's best day in a month. All five game singles won (Grizzlies, Bucks +10.5, Nets +11.5, Bulls +8.5, Clippers +4.5), so did the safest 2-leg and the 4-leg of dogs with points (+$128). Desmond Bane's points prop won; Booker (26 on 29.5) and Reaves (18 on 23.5) lost. Formula: St. John's, Air Force and both prop singles won; the Heat lost by 33 at home at -345 and sank the 2-leg; one leg (Cameron Boozer) sank the 4-leg."
   },
   "byDay": {
    "claude": {
@@ -17922,7 +18114,8 @@
     "20261218": "1-2 (-$11.67)",
     "20261220": "4-6 (-$27.25)",
     "20261221": "4-6 (-$29.11)",
-    "20261222": "5-3 (+$30.73)"
+    "20261222": "5-3 (+$30.73)",
+    "20261223": "8-3 (+$154.67)"
    },
    "formula": {
     "20261119": "2-1 (+$16.86)",
@@ -17948,47 +18141,48 @@
     "20261216": "5-2 (+$6.59)",
     "20261220": "2-5 (-$44.04)",
     "20261221": "4-3 (+$84.28)",
-    "20261222": "3-4 (-$25.91)"
+    "20261222": "3-4 (-$25.91)",
+    "20261223": "4-3 (-$8.38)"
    }
   },
   "byType": {
    "claude": {
-    "2-leg": "22-27 (-$11.03)",
+    "2-leg": "23-27 (-$4.07)",
     "3-leg": "9-14 (+$44.89)",
-    "4+ leg": "3-17 (+$37.15)",
-    "prop parlays": "5-29 (+$51.70)",
-    "prop singles": "21-17-1 (+$10.99)",
-    "singles": "90-63-2 (+$40.60)"
+    "4+ leg": "4-17 (+$164.90)",
+    "prop parlays": "5-30 (+$41.70)",
+    "prop singles": "22-19-1 (+$0.08)",
+    "singles": "95-63-2 (+$81.46)"
    },
    "formula": {
-    "2-leg": "9-14 (-$79.83)",
+    "2-leg": "9-15 (-$89.83)",
     "3-leg": "0-5 (-$50.00)",
     "4+ leg": "1-1 (+$15.41)",
-    "prop parlays": "4-25 (+$370.72)",
-    "prop singles": "12-14 (-$43.10)",
-    "singles": "48-22 (-$72.97)"
+    "prop parlays": "4-26 (+$360.72)",
+    "prop singles": "14-14 (-$26.96)",
+    "singles": "50-23 (-$77.49)"
    }
   },
   "byMarket": {
    "claude": {
-    "moneyline favorites": "146-63",
+    "moneyline favorites": "149-63",
     "unders": "13-4",
-    "spreads, underdog getting points": "93-64",
+    "spreads, underdog getting points": "101-64",
     "moneyline underdogs": "0-4",
-    "prop overs": "61-45",
+    "prop overs": "63-48",
     "prop unders": "20-13",
     "spreads, favorite giving points": "5-8"
    },
    "formula": {
-    "moneyline favorites": "93-48",
-    "prop unders": "51-39",
-    "prop overs": "32-30"
+    "moneyline favorites": "96-50",
+    "prop unders": "53-39",
+    "prop overs": "35-31"
    }
   },
   "bySport": {
    "claude": {
     "nfl": "42-28",
-    "nba": "179-111",
+    "nba": "192-114",
     "college hoops": "54-35",
     "college football": "52-16",
     "nhl": "11-10",
@@ -17996,29 +18190,27 @@
    },
    "formula": {
     "nfl": "14-11",
-    "nba": "95-76",
-    "college hoops": "41-16",
-    "college football": "11-6",
+    "nba": "100-79",
+    "college hoops": "43-16",
+    "college football": "12-6",
     "nhl": "15-8"
    }
   },
   "legs": {
-   "claude": "338-201 (63%)",
-   "formula": "176-117 (60%)"
+   "claude": "351-204 (63%)",
+   "formula": "184-120 (61%)"
   },
   "working": [
-   "Claude points props on starters playing 30+ minutes with a teammate out: 4-for-4 Tuesday (Flagg, Jenkins, Podziemski and the 2-leg), 6-2 over the last three days",
-   "NBA dogs getting points with a reason: Mavericks +3.5 won outright Tuesday after Bulls +7.5 Monday and Jazz +7.5 Sunday",
-   "Safest 2-leg with both legs -250 or stronger: three in a row (none posted Tuesday because no favorite qualified)",
-   "Formula prop legs with the stricter filter: 9 of 10 legs over the last two days (the one miss cost Tuesday's 4-leg)"
+   "NBA dogs getting points with a reason: 4-for-4 as singles Wednesday (Bulls and Clippers won outright), and the 4-leg built from them paid $128",
+   "Safest 2-leg with both legs -250 or stronger: four in a row (Celtics needed overtime Wednesday)",
+   "Claude game singles: 5-0 Wednesday, 95-63-2 overall",
+   "Formula prop singles with the stricter filter: 2-0 Wednesday"
   ],
   "notWorking": [
-   "Claude is still down over the last two weeks: Tuesday (5-3, +$30.73) was the first winning day after eight losing ones (Dec 13-21, -$191.87)",
-   "Moneyline favorites near pick'em: Thunder lost at home by 10 at -122 Tuesday; Claude's game singles went 1-2",
-   "College hoops dogs on the road: Creighton +4.5 lost by 6",
-   "Formula moneyline favorites in parlays: the Lightning lost at -245 and sank the 2-leg; formula 2-legs are 9-14",
-   "Formula prop unders on a short-handed team: Quickley scored 40 on an under 19.5",
-   "Claude 4+ leg parlays 3-17 and prop parlays 5-29: Long shot label only"
+   "High points lines: Booker over 29.5 and Reaves over 23.5 both missed by 3.5 or more, even with teammates out",
+   "Prop parlays: Claude 5-30, formula 4-26 (one leg sank the formula's 4-leg again)",
+   "Formula 2-legs: 9-15; the Heat lost by 33 at -345",
+   "Most of Wednesday's profit came from one 4-leg; Claude's other 4+ leg parlays are 3-17"
   ],
   "rules": [
    "Sample is twenty days (about 350 results, recounted from scratch on Dec 13): do not raise stakes or leg counts because of it",
@@ -18089,8 +18281,13 @@
    "Claude props: the best spot is a points over on a lead scorer playing 30+ minutes whose team is missing other scorers (4-for-4 on Dec 22); build the three singles and the 2-leg from that first",
    "Formula props: no under on a player whose team is missing two or more regular starters, his shots go up (Dec 22: Quickley 40 on an under 19.5 for a Toronto team short Barnes, Leonard and Poeltl)",
    "No near pick'em moneyline favorite on recent form alone (Dec 22: Thunder -122 lost by 10 at home)",
-   "NFL props: lines without prices again on Dec 23 for Thursday and Christmas (228 lines, no prices); still post none"
+   "NFL props: lines without prices again on Dec 23 for Thursday and Christmas (228 lines, no prices); still post none",
+   "Claude had a second winning day in a row (8-3 on Dec 23), but $128 of the $155 was one long shot: keep the same card size and stakes",
+   "Points props with a line of 28.5 or higher need the typical game well clear of it, not just a teammate out (Dec 23: Booker 26 on 29.5)",
+   "Short slates (Dec 24: one NFL game and two bowls): post fewer bets instead of forcing a full menu",
+   "Bowl bets need named absences or a clear record gap as well as the line move (Dec 24 UNLV, Dec 26 James Madison); skip bowls where reports disagree about who is missing (Wyoming vs Tulane)",
+   "NFL props: lines without prices again on Dec 24 for Thursday and Christmas (all four games); still post none"
   ],
-  "note": "Graded by script from ESPN finals and box scores. Skip-tagged picks are not counted. Futures are not graded until they settle. Recounted from scratch on Dec 15; Dec 15 added Dec 16; Dec 16-18 added Dec 20; Dec 20 added Dec 21; Dec 22 added Dec 23."
+  "note": "Graded by script from ESPN finals and box scores. Skip-tagged picks are not counted. Futures are not graded until they settle. Recounted from scratch on Dec 15; Dec 15 added Dec 16; Dec 16-18 added Dec 20; Dec 20 added Dec 21; Dec 22 added Dec 23; Dec 24 added Dec 23."
  }
 }
