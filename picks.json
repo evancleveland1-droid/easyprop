@@ -19377,7 +19377,7 @@
    "name": "Clemson moneyline vs Oklahoma State (Tuesday, Pop-Tarts Bowl)",
    "verdict": "Lean",
    "chance": 0.551,
-   "why": "UPDATE (Dec 28): no change, still Clemson -135 (-2.5). Stays a Lean. Oklahoma State quarterback Drew Mestemaker has opted out for the NFL draft, so freshman Broderick Vehrs makes his first college start. The line flipped from Oklahoma State -2.5 to Clemson -2.5. Both teams are 8-4. Clemson has opt-outs too (Ashton Hampton, Will Heldt), so it is only a Lean. Will be re-checked Monday and Tuesday.",
+   "why": "UPDATE (Dec 29): moved a lot our way, Clemson -135 to -218 (-2.5 to -5.5). Stays a Lean. UPDATE (Dec 28): no change, still Clemson -135 (-2.5). Stays a Lean. Oklahoma State quarterback Drew Mestemaker has opted out for the NFL draft, so freshman Broderick Vehrs makes his first college start. The line flipped from Oklahoma State -2.5 to Clemson -2.5. Both teams are 8-4. Clemson has opt-outs too (Ashton Hampton, Will Heldt), so it is only a Lean. Will be re-checked Monday and Tuesday.",
    "legs": [
     {
      "ev": "401874425",
@@ -19832,7 +19832,7 @@
    "name": "Auburn moneyline vs Louisville (Wednesday, Gator Bowl)",
    "verdict": "Lean",
    "chance": 0.722,
-   "why": "Louisville's starting quarterback Lincoln Kienholz (33 touchdowns) and running back Isaac Brown are out injured, edge rusher Clev Lubin opted out, and previews say the Cardinals could be missing eight starters. Auburn is reported close to full strength. The line moved from Auburn -7 to -8.5. Moneyline because favorites giving points keep losing for us; -305 is a little pricier than we like. Will be re-checked Tuesday and Wednesday.",
+   "why": "UPDATE (Dec 29): moved our way, Auburn -305 to -485 (-14). Stays a Lean. Louisville's starting quarterback Lincoln Kienholz (33 touchdowns) and running back Isaac Brown are out injured, edge rusher Clev Lubin opted out, and previews say the Cardinals could be missing eight starters. Auburn is reported close to full strength. The line moved from Auburn -7 to -8.5. Moneyline because favorites giving points keep losing for us; -305 is a little pricier than we like. Will be re-checked Tuesday and Wednesday.",
    "legs": [
     {
      "ev": "401874427",
@@ -19856,7 +19856,7 @@
    "name": "Utah +1.5 vs Miami (Wednesday, Fiesta Bowl playoff game)",
    "verdict": "Lean",
    "chance": 0.526,
-   "why": "Utah is 13-0 and getting points from 12-2 Miami in a playoff quarterfinal, and ESPN's predictor calls it a coin flip (49.6%). Small move against Utah (+2.5 to +1.5 on the Miami side), so it is only a Lean. Will be re-checked before the game.",
+   "why": "UPDATE (Dec 29): moved 3 points our way; Utah is now a 1.5-point favorite, so +1.5 is a good number to hold. Stays a Lean. Utah is 13-0 and getting points from 12-2 Miami in a playoff quarterfinal, and ESPN's predictor calls it a coin flip (49.6%). Small move against Utah (+2.5 to +1.5 on the Miami side), so it is only a Lean. Will be re-checked before the game.",
    "legs": [
     {
      "ev": "401874299",
@@ -19881,7 +19881,7 @@
    "name": "Wednesday 2-leg: Auburn + Utah +1.5",
    "verdict": "Long shot",
    "chance": 0.38,
-   "why": "Both Wednesday Leans together: Auburn against a Louisville team without its quarterback and running back, and unbeaten Utah getting points. Pays about +150.",
+   "why": "UPDATE (Dec 29): both legs moved our way (Auburn -485, Utah now favored). Both Wednesday Leans together: Auburn against a Louisville team without its quarterback and running back, and unbeaten Utah getting points. Pays about +150.",
    "legs": [
     {
      "ev": "401874427",
@@ -20069,27 +20069,604 @@
      "start": "2026-12-29T00:30Z"
     }
    ]
+  },
+  {
+   "id": "c-20261229-mem",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Grizzlies +3.5 vs Spurs",
+   "verdict": "Lean",
+   "chance": 0.491,
+   "why": "San Antonio is 28-6 but De'Aaron Fox is out and Victor Wembanyama is day-to-day, and the line has moved from Memphis +5.5 to +3.5. Memphis is 22-12 at home and rested. A dog with points plus a line move and a key opponent out (dogs with points are Claude's best single market).",
+   "legs": [
+    {
+     "ev": "401910215",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "spread",
+     "side": "home",
+     "teamId": "29",
+     "line": 3.5,
+     "price": -106,
+     "label": "Grizzlies +3.5",
+     "game": "SA @ MEM",
+     "start": "2026-12-30T01:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-cha",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Hornets moneyline vs Magic",
+   "verdict": "Lean",
+   "chance": 0.518,
+   "why": "Orlando is without three starters (Paolo Banchero, Franz Wagner, Jonathan Isaac) plus Goga Bitadze. The line flipped from Charlotte +1.5 to -1.5. Charlotte is missing Kon Knueppel and Coby White too, so it stays a Lean, not a Good bet.",
+   "legs": [
+    {
+     "ev": "401910212",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "30",
+     "price": -117,
+     "label": "Hornets moneyline",
+     "game": "ORL @ CHA",
+     "start": "2026-12-30T00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-atl",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Hawks moneyline vs Bulls",
+   "verdict": "Lean",
+   "chance": 0.657,
+   "why": "Atlanta (18-13, home) is a -216 favorite over 13-18 Chicago, and the line moved toward the Hawks (-4.5 to -5.5) even with Jalen Johnson and CJ McCollum already ruled out. Two reasons, not just the record: the move and the home spot. Under -300 as the rules want.",
+   "legs": [
+    {
+     "ev": "401910211",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "1",
+     "price": -216,
+     "label": "Hawks moneyline",
+     "game": "CHI @ ATL",
+     "start": "2026-12-30T00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-okst-under",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Pop-Tarts Bowl under 49.5 (Oklahoma State vs Clemson)",
+   "verdict": "Lean",
+   "chance": 0.511,
+   "why": "Oklahoma State quarterback Drew Mestemaker opted out, so a freshman (Broderick Vehrs) makes his first college start, and the total has dropped from 52.5 to 49.5. A team that may struggle to score is the reason the rules allow for a total. Pairs with the Clemson moneyline posted Sunday.",
+   "legs": [
+    {
+     "ev": "401874425",
+     "sk": "ncaaf",
+     "d": "20261229",
+     "kind": "total",
+     "side": "under",
+     "line": 49.5,
+     "price": -115,
+     "label": "OKST/CLEM under 49.5",
+     "game": "OKST VS CLEM",
+     "start": "2026-12-29T22:30Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-p2-safe",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Safest 2-leg: Thunder + Pacers",
+   "verdict": "Lean",
+   "chance": 0.62,
+   "why": "Two home NBA favorites against two of the worst teams in the league. Milwaukee is 5-28 and missing Myles Turner, Kyle Kuzma and Ryan Rollins. The Clippers are 6-25 without Bradley Beal (Darius Garland day-to-day), and the Pacers line moved from -6.5 to -9.5. Both legs -250 or stronger, as the safest 2-leg rule needs.",
+   "legs": [
+    {
+     "ev": "401910216",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "25",
+     "price": -620,
+     "label": "Thunder moneyline",
+     "game": "MIL @ OKC",
+     "start": "2026-12-30T01:00Z"
+    },
+    {
+     "ev": "401910213",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "11",
+     "price": -355,
+     "label": "Pacers moneyline",
+     "game": "LAC @ IND",
+     "start": "2026-12-30T00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-p3",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "NBA 3-leg: Hawks + Hornets + Grizzlies +3.5",
+   "verdict": "Long shot",
+   "chance": 0.167,
+   "why": "Today's three NBA singles in one ticket; every leg is also posted alone. 3-legs are 9-15, so it gets the Long shot label and is the only 3-leg today.",
+   "legs": [
+    {
+     "ev": "401910211",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "1",
+     "price": -216,
+     "label": "Hawks moneyline",
+     "game": "CHI @ ATL",
+     "start": "2026-12-30T00:00Z"
+    },
+    {
+     "ev": "401910212",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "30",
+     "price": -117,
+     "label": "Hornets moneyline",
+     "game": "ORL @ CHA",
+     "start": "2026-12-30T00:00Z"
+    },
+    {
+     "ev": "401910215",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "spread",
+     "side": "home",
+     "teamId": "29",
+     "line": 3.5,
+     "price": -106,
+     "label": "Grizzlies +3.5",
+     "game": "SA @ MEM",
+     "start": "2026-12-30T01:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-prop-reaves-pts",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Prop single: Austin Reaves over 24.5 points",
+   "verdict": "Lean",
+   "chance": 0.507,
+   "why": "Over in 8 of his last 10; his typical game is 31, clear by 6.5, at 36 minutes a game. Luka Doncic is day-to-day, and if Luka sits Reaves gets even more shots. Real DraftKings line.",
+   "legs": [
+    {
+     "ev": "401910219",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4066457",
+     "stat": "PTS",
+     "line": 24.5,
+     "price": -116,
+     "label": "Austin Reaves over 24.5 points",
+     "game": "HOU @ LAL",
+     "start": "2026-12-30T03:30Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-prop-camara-pts",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Prop single: Toumani Camara over 12.5 points",
+   "verdict": "Lean",
+   "chance": 0.484,
+   "why": "Over in 9 of his last 10; typical game 18, clear by 5.5, 36 minutes a game. Portland is without Damian Lillard and Shaedon Sharpe, so the shots stay with him. Real DraftKings line.",
+   "legs": [
+    {
+     "ev": "401910217",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4431736",
+     "stat": "PTS",
+     "line": 12.5,
+     "price": -106,
+     "label": "Toumani Camara over 12.5 points",
+     "game": "BKN @ POR",
+     "start": "2026-12-30T03:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-prop-dmitchell-3pm",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Prop single: Davion Mitchell under 1.5 three-pointers",
+   "verdict": "Lean",
+   "chance": 0.527,
+   "why": "Under in 9 of his last 10 (one made three in eight of them); typical game 1, 32 minutes a game. Miami's lineup is healthy, so no extra shots come his way. An under on purpose: Claude's prop unders are 20-13, while Monday's star points overs went 1 for 3.",
+   "legs": [
+    {
+     "ev": "401910214",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "under",
+     "pid": "4278053",
+     "stat": "3PM",
+     "line": 1.5,
+     "price": -129,
+     "label": "Davion Mitchell under 1.5 three-pointers",
+     "game": "MIA @ DAL",
+     "start": "2026-12-30T01:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261229-prop-p2",
+   "picker": "claude",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Prop 2-leg: Reaves + Camara points",
+   "verdict": "Long shot",
+   "chance": 0.245,
+   "why": "Two starters playing 36 minutes whose teams are missing scorers (Luka day-to-day; Lillard and Sharpe out). Prop parlays are 6-33, so it keeps the Long shot label.",
+   "legs": [
+    {
+     "ev": "401910219",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4066457",
+     "stat": "PTS",
+     "line": 24.5,
+     "price": -116,
+     "label": "Austin Reaves over 24.5 points",
+     "game": "HOU @ LAL",
+     "start": "2026-12-30T03:30Z"
+    },
+    {
+     "ev": "401910217",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4431736",
+     "stat": "PTS",
+     "line": 12.5,
+     "price": -106,
+     "label": "Toumani Camara over 12.5 points",
+     "game": "BKN @ POR",
+     "start": "2026-12-30T03:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-ahead-usc",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "USC +2.5 at Purdue (Wednesday, college hoops)",
+   "verdict": "Lean",
+   "chance": 0.511,
+   "why": "USC is 13-1 and getting points at 8-6 Purdue. The line has not moved, and ESPN's predictor calls it close to even (Purdue 51.7%). The better record is the reason beyond the points. Will be re-checked Wednesday.",
+   "legs": [
+    {
+     "ev": "401921892",
+     "sk": "ncaam",
+     "d": "20261230",
+     "kind": "spread",
+     "side": "away",
+     "teamId": "30",
+     "line": 2.5,
+     "price": -115,
+     "label": "USC +2.5",
+     "game": "USC @ PUR",
+     "start": "2026-12-30T23:00Z"
+    }
+   ]
+  },
+  {
+   "id": "c-20261231-ahead-miss",
+   "picker": "claude",
+   "day": "20261231",
+   "stake": 10,
+   "name": "Ole Miss moneyline vs USC (Thursday, Las Vegas Bowl)",
+   "verdict": "Lean",
+   "chance": 0.609,
+   "why": "USC has named opt-outs for the NFL draft (DT Jidi Abasiri, CB Jontez Williams, OT Elijah Paige), and the line swung from Ole Miss +1.5 to -3.5. USC quarterback Jayden Maiava is playing, so it is a Lean. Moneyline instead of -3.5 since favorites giving points keep losing. Will be re-checked Wednesday.",
+   "legs": [
+    {
+     "ev": "401874430",
+     "sk": "ncaaf",
+     "d": "20261231",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "145",
+     "price": -175,
+     "label": "Ole Miss moneyline",
+     "game": "USC VS MISS",
+     "start": "2026-12-31T20:45Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261229-phi",
+   "picker": "formula",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Formula: 76ers moneyline",
+   "verdict": "Favorite",
+   "chance": 0.767,
+   "why": "Formula: biggest favorite under the -400 cap. Joel Embiid, Jaylen Brown and LeBron James are all day-to-day, so it is shakier than the price says.",
+   "legs": [
+    {
+     "ev": "401910218",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "20",
+     "price": -396,
+     "label": "76ers moneyline",
+     "game": "PHI @ SAC",
+     "start": "2026-12-30T03:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261229-por",
+   "picker": "formula",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Formula: Trail Blazers moneyline",
+   "verdict": "Favorite",
+   "chance": 0.757,
+   "why": "Formula: second-biggest favorite under the cap. Brooklyn is 12-20.",
+   "legs": [
+    {
+     "ev": "401910217",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "22",
+     "price": -373,
+     "label": "Trail Blazers moneyline",
+     "game": "BKN @ POR",
+     "start": "2026-12-30T03:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261229-ind",
+   "picker": "formula",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Formula: Pacers moneyline",
+   "verdict": "Favorite",
+   "chance": 0.75,
+   "why": "Formula: third-biggest favorite under the cap. The Clippers are 6-25.",
+   "legs": [
+    {
+     "ev": "401910213",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "11",
+     "price": -355,
+     "label": "Pacers moneyline",
+     "game": "LAC @ IND",
+     "start": "2026-12-30T00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261229-p2",
+   "picker": "formula",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Formula 2-leg: 76ers + Pacers",
+   "verdict": "Favorite",
+   "chance": 0.575,
+   "why": "Formula: two top favorites from different games (Portland left out to keep any team to 2 formula bets).",
+   "legs": [
+    {
+     "ev": "401910218",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "20",
+     "price": -396,
+     "label": "76ers moneyline",
+     "game": "PHI @ SAC",
+     "start": "2026-12-30T03:00Z"
+    },
+    {
+     "ev": "401910213",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "11",
+     "price": -355,
+     "label": "Pacers moneyline",
+     "game": "LAC @ IND",
+     "start": "2026-12-30T00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261229-prop-reaves-pts",
+   "picker": "formula",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Formula prop: Austin Reaves over 24.5 points",
+   "verdict": "Favorite",
+   "chance": 0.507,
+   "why": "Formula: over in 8 of his last 10 at the real DraftKings line; typical game 31, 36 minutes.",
+   "legs": [
+    {
+     "ev": "401910219",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4066457",
+     "stat": "PTS",
+     "line": 24.5,
+     "price": -116,
+     "label": "Austin Reaves over 24.5 points",
+     "game": "HOU @ LAL",
+     "start": "2026-12-30T03:30Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261229-prop-cwilson-pts",
+   "picker": "formula",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Formula prop: Caleb Wilson over 13.5 points",
+   "verdict": "Favorite",
+   "chance": 0.51,
+   "why": "Formula: over in 8 of his last 10 at the real DraftKings line; typical game 20, 30 minutes, not on a back-to-back.",
+   "legs": [
+    {
+     "ev": "401910211",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "5095151",
+     "stat": "PTS",
+     "line": 13.5,
+     "price": -118,
+     "label": "Caleb Wilson over 13.5 points",
+     "game": "CHI @ ATL",
+     "start": "2026-12-30T00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f-20261229-prop4",
+   "picker": "formula",
+   "day": "20261229",
+   "stake": 10,
+   "name": "Formula 4-leg props: Camara, Reaves, Wilson, Coward points",
+   "verdict": "Long shot",
+   "chance": 0.066,
+   "why": "Formula: the props with the best last-10 hit rates at real lines, one per game: Camara 9 of 10, Reaves 8, Wilson 8, Coward 7 (typical game 24 on 16.5). All 28+ minutes, rested, no injury tags.",
+   "legs": [
+    {
+     "ev": "401910217",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4431736",
+     "stat": "PTS",
+     "line": 12.5,
+     "price": -106,
+     "label": "Toumani Camara over 12.5 points",
+     "game": "BKN @ POR",
+     "start": "2026-12-30T03:00Z"
+    },
+    {
+     "ev": "401910219",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4066457",
+     "stat": "PTS",
+     "line": 24.5,
+     "price": -116,
+     "label": "Austin Reaves over 24.5 points",
+     "game": "HOU @ LAL",
+     "start": "2026-12-30T03:30Z"
+    },
+    {
+     "ev": "401910211",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "5095151",
+     "stat": "PTS",
+     "line": 13.5,
+     "price": -118,
+     "label": "Caleb Wilson over 13.5 points",
+     "game": "CHI @ ATL",
+     "start": "2026-12-30T00:00Z"
+    },
+    {
+     "ev": "401910215",
+     "sk": "nba",
+     "d": "20261229",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4903027",
+     "stat": "PTS",
+     "line": 16.5,
+     "price": -125,
+     "label": "Cedric Coward over 16.5 points",
+     "game": "SA @ MEM",
+     "start": "2026-12-30T01:00Z"
+    }
+   ]
   }
  ],
- "insights": "Through 35 betting days Claude is 182-180-5 (+$458.70) and the formula 94-92 (+$151.37). Sunday Claude went 6-4-2 (-$0.08): the NFL moneylines and both 2-legs won, but the 49ers sank the 3-leg and one prop missed; the formula went 4-3 (-$7.32) after the Heat lost at -393. Today is a short card on purpose: four of the eight NBA teams played last night, hockey has no clear edge, so it is rested favorites in the safest 2-leg, one dog with points, the Lions moneyline and points props on rested stars, with no 3-leg.",
+ "insights": "Through 36 betting days Claude is 186-185-5 (+$435.56) and the formula 98-94 (+$146.47). Monday Claude went 4-5 (-$23.14): the safest 2-leg, the Lions, Army +1.5 and Booker won, but three star points overs missed; the formula's four favorites all won and both prop overs lost (4-2, -$4.90). Today: dogs with points and line moves in the NBA (Grizzlies +3.5, Hornets), the safest 2-leg (Thunder + Pacers), and one of the three prop singles is now an under, because prop unders keep beating overs.",
  "learning": {
-  "updated": "20261228",
+  "updated": "20261229",
   "claude": {
-   "w": 182,
-   "l": 180,
+   "w": 186,
+   "l": 185,
    "push": 5,
-   "profit": 458.7
+   "profit": 435.56
   },
   "formula": {
-   "w": 94,
-   "l": 92,
-   "profit": 151.37
+   "w": 98,
+   "l": 94,
+   "profit": 146.47
   },
   "lastNight": {
-   "day": "20261227",
-   "claude": "6-4-2 (-$0.08)",
-   "formula": "4-3 (-$7.32)",
-   "note": "Sunday: Jaguars, Buccaneers, Panthers, the Browns/Panthers 2-leg, the safest 2-leg (Nuggets + 76ers) and Bridges points won. The 49ers lost and sank the NFL 3-leg; Podziemski points missed. Browns +3 lost by exactly 3 (push) and LeBron did not play (push). Formula: Heat lost at -393 and sank the 2-leg; Maxey's three-pointers sank the 4-leg props."
+   "day": "20261228",
+   "claude": "4-5 (-$23.14)",
+   "formula": "4-2 (-$4.90)",
+   "note": "Monday: Army +1.5, the Lions, the safest 2-leg (Celtics + Suns) and Booker points won. The Army/Virginia Tech under, Pelicans +4.5, Tatum and White points and the prop 2-leg lost. Formula: all four favorites won (Suns, Arizona, Lions, 2-leg) but both prop overs (White, Jalen Green) missed."
   },
   "byDay": {
    "claude": {
@@ -20127,7 +20704,8 @@
     "20261224": "3-1 (+$27.27)",
     "20261225": "9-2 (+$91.04)",
     "20261226": "6-3 (+$11.47)",
-    "20261227": "6-4-2 (-$0.08)"
+    "20261227": "6-4-2 (-$0.08)",
+    "20261228": "4-5 (-$23.14)"
    },
    "formula": {
     "20261119": "2-1 (+$16.86)",
@@ -20158,78 +20736,78 @@
     "20261224": "3-0 (+$20.25)",
     "20261225": "6-1 (+$32.29)",
     "20261226": "3-4 (-$25.70)",
-    "20261227": "4-3 (-$7.32)"
+    "20261227": "4-3 (-$7.32)",
+    "20261228": "4-2 (-$4.90)"
    }
   },
   "byType": {
    "claude": {
-    "2-leg": "30-27 (+$86.70)",
+    "2-leg": "31-27 (+$92.52)",
     "3-leg": "9-15 (+$34.89)",
-    "singles": "107-66-3 (+$131.53)",
+    "singles": "109-68-3 (+$124.44)",
     "4+ leg": "4-17 (+$164.90)",
-    "prop parlays": "6-32 (+$45.19)",
-    "prop singles": "26-23-2 (-$4.51)"
+    "prop parlays": "6-33 (+$35.19)",
+    "prop singles": "27-25-2 (-$16.38)"
    },
    "formula": {
-    "singles": "59-25 (-$62.26)",
+    "singles": "62-25 (-$53.79)",
     "4+ leg": "1-1 (+$15.41)",
     "3-leg": "0-5 (-$50.00)",
     "prop parlays": "4-29 (+$330.71)",
-    "2-leg": "11-17 (-$87.16)",
-    "prop singles": "19-15 (+$4.68)"
+    "2-leg": "12-17 (-$80.53)",
+    "prop singles": "19-17 (-$15.32)"
    }
   },
   "byMarket": {
    "claude": {
-    "moneyline favorites": "172-65-2",
-    "unders": "15-4",
-    "spreads, underdog getting points": "101-65-4",
+    "moneyline favorites": "175-65-2",
+    "unders": "15-5",
+    "spreads, underdog getting points": "102-66-4",
     "moneyline underdogs": "0-4",
-    "prop overs": "69-55-6",
+    "prop overs": "71-58-6",
     "prop unders": "20-13",
     "spreads, favorite giving points": "7-10"
    },
    "formula": {
-    "moneyline favorites": "111-54",
+    "moneyline favorites": "116-54",
     "prop unders": "65-40-1",
-    "prop overs": "37-34-1"
+    "prop overs": "37-36-1"
    }
   },
   "bySport": {
    "claude": {
-    "nfl": "55-32-2",
-    "nba": "206-121-6",
+    "nfl": "56-32-2",
+    "nba": "210-125-6",
     "college hoops": "54-35",
-    "college football": "58-17-2",
+    "college football": "59-18-2",
     "nhl": "11-10",
     "soccer": "0-1-2"
    },
    "formula": {
-    "nfl": "20-13",
-    "nba": "120-85-2",
-    "college hoops": "43-16",
+    "nfl": "22-13",
+    "nba": "122-87-2",
+    "college hoops": "44-16",
     "college football": "14-6",
     "nhl": "16-8"
    }
   },
   "legs": {
-   "claude": "384-216-12 (64%)",
-   "formula": "213-128-2 (62%)"
+   "claude": "390-221-12 (64%)",
+   "formula": "218-130-2 (63%)"
   },
   "working": [
-   "Claude singles: 107-66-3 (+$131.53)",
-   "Moneyline favorites (all Claude legs): 172-65-2",
-   "2-leg parlays: 30-27 (+$86.70), 2-0 Sunday",
-   "Safest 2-leg of rested NBA favorites keeps cashing",
-   "Formula prop singles back to 19-15 (+$4.68) with the strict filter"
+   "Claude singles: 109-68-3 (+$124.44)",
+   "Moneyline favorites (all Claude legs): 175-65-2",
+   "2-leg parlays: 31-27 (+$92.52); the safest 2-leg won again Monday",
+   "Formula moneyline favorites 4-0 Monday (116-54 overall)",
+   "Prop unders beat prop overs for both pickers (Claude 20-13, formula 65-40-1)"
   ],
   "notWorking": [
-   "3-leg parlays: 9-15; Sunday's lost on the 49ers, so only one a day and only from posted singles",
-   "Favorites giving points as singles: 7-10",
-   "Prop parlays: Claude 6-32, formula 4-29; only ahead because of rare big hits",
-   "Claude prop singles 26-23-2 (-$4.51)",
-   "Formula 2-leg 11-17 (-$87.16) and favorites near -400 (Heat lost at -393)",
-   "Sunday ended a five-day winning run with a near break-even day (-$0.08)"
+   "Prop singles: Claude 27-25-2 (-$16.38), formula 19-17 (-$15.32); Monday's star points overs went 1 for 4 (Tatum, White twice, Green missed)",
+   "Prop parlays: Claude 6-33, formula 4-29",
+   "3-leg parlays: 9-15",
+   "Formula 2-leg 12-17 (-$80.53) even after Monday's win",
+   "Favorites giving points as singles: 7-10"
   ],
   "rules": [
    "Sample is twenty days (about 350 results, recounted from scratch on Dec 13): do not raise stakes or leg counts because of it",
@@ -20317,8 +20895,11 @@
    "Star listed day-to-day with no props posted (Wembanyama Dec 27): treat him as likely out and pass on that team that day",
    "Back-to-backs are checked against Sunday's local slate before any pick: Dec 28 skipped the Cavaliers, Warriors, Timberwolves and Nuggets (all played Dec 27) and took the rested side instead",
    "NFL props: lines without prices again on Dec 28 (Giants/Lions); still post none",
-   "Formula 4-leg prop parlay needs four different eligible games; when back-to-backs leave fewer, post none (Dec 28 had three)"
+   "Formula 4-leg prop parlay needs four different eligible games; when back-to-backs leave fewer, post none (Dec 28 had three)",
+   "Prop overs went 1 for 4 on Dec 28 while prop unders lead overs for both pickers: one of Claude's three prop singles should be an under when a clean one exists (Dec 29: Davion Mitchell under 1.5 threes)",
+   "Bowls with both quarterbacks gone (Dec 31 Texas Bowl: Missouri's Austin Simmons opted out and Baylor's D.J. Lagway transferred, plus Baylor fired its coach): no pick, too much unknown",
+   "Late run (Dec 29 fired at 2:47 PM): games before about 3:30 PM CT were left out; the 4:30 PM Pop-Tarts Bowl was still in time"
   ],
-  "note": "Graded by script from ESPN finals and box scores. Skip-tagged picks are not counted. Futures are not graded until they settle. Recounted from scratch on Dec 15; Dec 15 added Dec 16; Dec 16-18 added Dec 20; Dec 20 added Dec 21; Dec 22 added Dec 23; Dec 24 added Dec 23. Dec 25 added Dec 24. Soccer draws count as a push here, the same way the app grades them, but at DraftKings a draw loses a normal soccer moneyline; counted that way Claude would be 160-173-2 (+$325.71). Dec 26 added Dec 25, and a full recount from ESPN matched every earlier day. Dec 27 added Dec 26, and a full recount from ESPN matched every earlier day. Dec 28 added Dec 27 (graded fresh from ESPN finals and box scores; LeBron did not play, so his prop is a push)."
+  "note": "Graded by script from ESPN finals and box scores. Skip-tagged picks are not counted. Futures are not graded until they settle. Recounted from scratch on Dec 15; Dec 15 added Dec 16; Dec 16-18 added Dec 20; Dec 20 added Dec 21; Dec 22 added Dec 23; Dec 24 added Dec 23. Dec 25 added Dec 24. Soccer draws count as a push here, the same way the app grades them, but at DraftKings a draw loses a normal soccer moneyline; counted that way Claude would be 160-173-2 (+$325.71). Dec 26 added Dec 25, and a full recount from ESPN matched every earlier day. Dec 27 added Dec 26, and a full recount from ESPN matched every earlier day. Dec 28 added Dec 27 (graded fresh from ESPN finals and box scores; LeBron did not play, so his prop is a push). Dec 29 added Dec 28 (graded with easyprop_grade.py from ESPN finals and box scores)."
  }
 }
