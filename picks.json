@@ -19832,7 +19832,7 @@
    "name": "Auburn moneyline vs Louisville (Wednesday, Gator Bowl)",
    "verdict": "Lean",
    "chance": 0.722,
-   "why": "UPDATE (Dec 29): moved our way, Auburn -305 to -485 (-14). Stays a Lean. Louisville's starting quarterback Lincoln Kienholz (33 touchdowns) and running back Isaac Brown are out injured, edge rusher Clev Lubin opted out, and previews say the Cardinals could be missing eight starters. Auburn is reported close to full strength. The line moved from Auburn -7 to -8.5. Moneyline because favorites giving points keep losing for us; -305 is a little pricier than we like. Will be re-checked Tuesday and Wednesday.",
+   "why": "UPDATE (Dec 30): moved further our way, Auburn -485 to -520 (spread -14.5). Stays a Lean. UPDATE (Dec 29): moved our way, Auburn -305 to -485 (-14). Stays a Lean. Louisville's starting quarterback Lincoln Kienholz (33 touchdowns) and running back Isaac Brown are out injured, edge rusher Clev Lubin opted out, and previews say the Cardinals could be missing eight starters. Auburn is reported close to full strength. The line moved from Auburn -7 to -8.5. Moneyline because favorites giving points keep losing for us; -305 is a little pricier than we like. Will be re-checked Tuesday and Wednesday.",
    "legs": [
     {
      "ev": "401874427",
@@ -19856,7 +19856,7 @@
    "name": "Utah +1.5 vs Miami (Wednesday, Fiesta Bowl playoff game)",
    "verdict": "Lean",
    "chance": 0.526,
-   "why": "UPDATE (Dec 29): moved 3 points our way; Utah is now a 1.5-point favorite, so +1.5 is a good number to hold. Stays a Lean. Utah is 13-0 and getting points from 12-2 Miami in a playoff quarterfinal, and ESPN's predictor calls it a coin flip (49.6%). Small move against Utah (+2.5 to +1.5 on the Miami side), so it is only a Lean. Will be re-checked before the game.",
+   "why": "UPDATE (Dec 30): no real change, Utah +1.5 now -120 (was -122). Stays a Lean. UPDATE (Dec 29): moved 3 points our way; Utah is now a 1.5-point favorite, so +1.5 is a good number to hold. Stays a Lean. Utah is 13-0 and getting points from 12-2 Miami in a playoff quarterfinal, and ESPN's predictor calls it a coin flip (49.6%). Small move against Utah (+2.5 to +1.5 on the Miami side), so it is only a Lean. Will be re-checked before the game.",
    "legs": [
     {
      "ev": "401874299",
@@ -19881,7 +19881,7 @@
    "name": "Wednesday 2-leg: Auburn + Utah +1.5",
    "verdict": "Long shot",
    "chance": 0.38,
-   "why": "UPDATE (Dec 29): both legs moved our way (Auburn -485, Utah now favored). Both Wednesday Leans together: Auburn against a Louisville team without its quarterback and running back, and unbeaten Utah getting points. Pays about +150.",
+   "why": "UPDATE (Dec 30): Auburn moved further our way (-520), Utah +1.5 steady. Stays a Long shot. UPDATE (Dec 29): both legs moved our way (Auburn -485, Utah now favored). Both Wednesday Leans together: Auburn against a Louisville team without its quarterback and running back, and unbeaten Utah getting points. Pays about +150.",
    "legs": [
     {
      "ev": "401874427",
@@ -20378,7 +20378,7 @@
    "name": "USC +2.5 at Purdue (Wednesday, college hoops)",
    "verdict": "Lean",
    "chance": 0.511,
-   "why": "USC is 13-1 and getting points at 8-6 Purdue. The line has not moved, and ESPN's predictor calls it close to even (Purdue 51.7%). The better record is the reason beyond the points. Will be re-checked Wednesday.",
+   "why": "UPDATE (Dec 30): no change, still USC +2.5 (-111 now). Stays a Lean. USC is 13-1 and getting points at 8-6 Purdue. The line has not moved, and ESPN's predictor calls it close to even (Purdue 51.7%). The better record is the reason beyond the points. Will be re-checked Wednesday.",
    "legs": [
     {
      "ev": "401921892",
@@ -20403,7 +20403,7 @@
    "name": "Ole Miss moneyline vs USC (Thursday, Las Vegas Bowl)",
    "verdict": "Lean",
    "chance": 0.609,
-   "why": "USC has named opt-outs for the NFL draft (DT Jidi Abasiri, CB Jontez Williams, OT Elijah Paige), and the line swung from Ole Miss +1.5 to -3.5. USC quarterback Jayden Maiava is playing, so it is a Lean. Moneyline instead of -3.5 since favorites giving points keep losing. Will be re-checked Wednesday.",
+   "why": "UPDATE (Dec 30): no change, Ole Miss still -175 (-3.5). Stays a Lean. USC has named opt-outs for the NFL draft (DT Jidi Abasiri, CB Jontez Williams, OT Elijah Paige), and the line swung from Ole Miss +1.5 to -3.5. USC quarterback Jayden Maiava is playing, so it is a Lean. Moneyline instead of -3.5 since favorites giving points keep losing. Will be re-checked Wednesday.",
    "legs": [
     {
      "ev": "401874430",
@@ -20646,27 +20646,720 @@
      "start": "2026-12-30T01:00Z"
     }
    ]
+  },
+  {
+   "id": "c-20261230-wsh",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Wizards +7.5 at Raptors",
+   "verdict": "Lean",
+   "chance": 0.496,
+   "why": "Toronto is without Scottie Barnes and Kawhi Leonard, with Immanuel Quickley day-to-day, and the line has moved a point toward Washington (Raptors -8.5 to -7.5). A dog getting 7+ with the line moving its way and the other team's two best players out fits what has worked for us. Washington is missing Porzingis too, so it stays a Lean.",
+   "legs": [
+    {
+     "ev": "401910221",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "WSH @ TOR",
+     "start": "2026-12-31T00:30Z",
+     "kind": "spread",
+     "side": "away",
+     "teamId": "27",
+     "line": 7.5,
+     "price": -108,
+     "label": "Wizards +7.5"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-sju",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "St. John's moneyline at Providence (college hoops)",
+   "verdict": "Lean",
+   "chance": 0.608,
+   "why": "St. John's is 12-2 and ranked 14th; Providence is 8-6. The line has held at St. John's -3.5 all day, so there is no move against it. Moneyline instead of -3.5 because favorites giving points keep losing for us.",
+   "legs": [
+    {
+     "ev": "401920581",
+     "sk": "ncaam",
+     "d": "20261230",
+     "game": "SJU @ PROV",
+     "start": "2026-12-30T23:00Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "2599",
+     "price": -175,
+     "label": "St. John's moneyline"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-p2-safe",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Safest 2-leg: Celtics + Pistons",
+   "verdict": "Lean",
+   "chance": 0.618,
+   "why": "Two NBA favorites stronger than -250. Boston (24-8, five wins in a row) is rested and Chicago played last night, and the line moved Boston's way (-11.5 to -12.5). Detroit is without Cade Cunningham and Jalen Duren, but New Orleans is 8-26 and has lost five straight, and the line has not budged from -9.5. Pays about +149.",
+   "legs": [
+    {
+     "ev": "401910222",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "BOS @ CHI",
+     "start": "2026-12-31T01:00Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "2",
+     "price": -565,
+     "label": "Celtics moneyline"
+    },
+    {
+     "ev": "401910220",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NO @ DET",
+     "start": "2026-12-31T00:00Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "8",
+     "price": -371,
+     "label": "Pistons moneyline"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-p3",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "3-leg dogs with points: Utah + USC + Wizards",
+   "verdict": "Long shot",
+   "chance": 0.13,
+   "why": "Three dogs or near pick'ems getting points, each also posted as a single: unbeaten Utah +1.5 in the Fiesta Bowl, 13-1 USC +2.5 at 8-6 Purdue, and Washington +7.5 against a Toronto team missing Barnes and Leonard. Pays about +600.",
+   "legs": [
+    {
+     "ev": "401874299",
+     "sk": "ncaaf",
+     "d": "20261230",
+     "game": "MIA VS UTAH",
+     "start": "2026-12-31T00:30Z",
+     "kind": "spread",
+     "side": "home",
+     "teamId": "254",
+     "line": 1.5,
+     "price": -120,
+     "label": "Utah +1.5"
+    },
+    {
+     "ev": "401921892",
+     "sk": "ncaam",
+     "d": "20261230",
+     "game": "USC @ PUR",
+     "start": "2026-12-30T23:00Z",
+     "kind": "spread",
+     "side": "away",
+     "teamId": "30",
+     "line": 2.5,
+     "price": -111,
+     "label": "USC +2.5"
+    },
+    {
+     "ev": "401910221",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "WSH @ TOR",
+     "start": "2026-12-31T00:30Z",
+     "kind": "spread",
+     "side": "away",
+     "teamId": "27",
+     "line": 7.5,
+     "price": -108,
+     "label": "Wizards +7.5"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-prop-booker-pts",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Prop single: Devin Booker over 29.5 points",
+   "verdict": "Lean",
+   "chance": 0.488,
+   "why": "Over 29.5 in 7 of his last 10, and his typical game is 32.5 (3 points clear). Phoenix is without Dillon Brooks and Mark Williams, so more shots go to Booker, and Philadelphia is on the second night of a back-to-back. He cashed his points over for us on Monday.",
+   "legs": [
+    {
+     "ev": "401910223",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "PHI @ PHX",
+     "start": "2026-12-31T02:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "3136193",
+     "stat": "PTS",
+     "line": 29.5,
+     "price": -107,
+     "label": "Devin Booker over 29.5 points"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-prop-mbridges-pra",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Prop single: Mikal Bridges over 21.5 points + rebounds + assists",
+   "verdict": "Lean",
+   "chance": 0.508,
+   "why": "Over 21.5 in 7 of his last 10, with a typical game of 26.5, 5 clear of the line, on 36 minutes a night. Utah is 9-24 and without Jusuf Nurkic, Darryn Peterson and Josh Green, and the Knicks are missing Miles McBride, so Bridges should handle the ball more.",
+   "legs": [
+    {
+     "ev": "401910224",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NY @ UTAH",
+     "start": "2026-12-31T02:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "3147657",
+     "stat": "PRA",
+     "line": 21.5,
+     "price": -119,
+     "label": "Mikal Bridges over 21.5 points + rebounds + assists"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-prop-tatum-reb",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Prop single: Jayson Tatum under 7.5 rebounds",
+   "verdict": "Lean",
+   "chance": 0.496,
+   "why": "Under 7.5 in 7 of his last 10 (typical game: 6). Boston is a 12.5-point favorite over a tired Bulls team, so a blowout could cut his minutes. This is the daily under, since prop unders have beaten overs for both pickers.",
+   "legs": [
+    {
+     "ev": "401910222",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "BOS @ CHI",
+     "start": "2026-12-31T01:00Z",
+     "kind": "prop",
+     "side": "under",
+     "pid": "4065648",
+     "stat": "REB",
+     "line": 7.5,
+     "price": -113,
+     "label": "Jayson Tatum under 7.5 rebounds"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-prop-p2",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Prop 2-leg: Booker points + Mikal Bridges PRA",
+   "verdict": "Long shot",
+   "chance": 0.248,
+   "why": "Two props with a reason beyond their averages: Booker's team is missing two starters and he faces a team on a back-to-back, and Bridges faces a short-handed 9-24 Utah team. Prop parlays keep the Long shot tag until they win 3 of 5. Pays about +255.",
+   "legs": [
+    {
+     "ev": "401910223",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "PHI @ PHX",
+     "start": "2026-12-31T02:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "3136193",
+     "stat": "PTS",
+     "line": 29.5,
+     "price": -107,
+     "label": "Devin Booker over 29.5 points"
+    },
+    {
+     "ev": "401910224",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NY @ UTAH",
+     "start": "2026-12-31T02:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "3147657",
+     "stat": "PRA",
+     "line": 21.5,
+     "price": -119,
+     "label": "Mikal Bridges over 21.5 points + rebounds + assists"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-fut-utah",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Future: Utah to win the national title",
+   "verdict": "Long shot",
+   "chance": 0.043,
+   "why": "Utah is 13-0, and tonight's Fiesta Bowl against Miami is a coin flip (ESPN 50-50, line Utah -1.5). Yet DraftKings has Utah at +2200 and Miami at +920. If Utah wins tonight, this price drops a lot.",
+   "legs": [
+    {
+     "kind": "future",
+     "marketLabel": "CFB national title",
+     "marketName": "CFB national title",
+     "teamId": "254",
+     "price": 2200,
+     "label": "Utah Utes to win the national title",
+     "sk": "futures"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-fut-mem",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Future: Grizzlies to win the West",
+   "verdict": "Long shot",
+   "chance": 0.02,
+   "why": "Memphis is 22-13 with a +207 point differential, about the same as Houston (+241, priced +480) and Minnesota (+224, +600). DraftKings has the Grizzlies at +4500. A big price for a top-five team in the West.",
+   "legs": [
+    {
+     "kind": "future",
+     "marketLabel": "West",
+     "marketName": "West",
+     "teamId": "29",
+     "price": 4500,
+     "label": "Memphis Grizzlies to win the West",
+     "sk": "futures"
+    }
+   ]
+  },
+  {
+   "id": "c-20261230-fut-det-nfc",
+   "picker": "claude",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Future: Lions to win the NFC",
+   "verdict": "Long shot",
+   "chance": 0.12,
+   "why": "Detroit is 12-3, the same record and point differential (+89) as Chicago, yet the Bears are +400 and the Lions +680 to win the NFC. San Francisco (13-2) is the favorite at +115.",
+   "legs": [
+    {
+     "kind": "future",
+     "marketLabel": "NFC champion",
+     "marketName": "NFC champion",
+     "teamId": "8",
+     "price": 680,
+     "label": "Detroit Lions to win the NFC",
+     "sk": "futures"
+    }
+   ]
+  },
+  {
+   "id": "f-20261230-det",
+   "picker": "formula",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Pistons moneyline",
+   "verdict": "Favorite",
+   "chance": 0.757,
+   "why": "Top moneyline favorite on the slate within -400 (Pistons -371 vs 8-26 New Orleans).",
+   "legs": [
+    {
+     "ev": "401910220",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NO @ DET",
+     "start": "2026-12-31T00:00Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "8",
+     "price": -371,
+     "label": "Pistons moneyline"
+    }
+   ]
+  },
+  {
+   "id": "f-20261230-tor",
+   "picker": "formula",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Raptors moneyline",
+   "verdict": "Favorite",
+   "chance": 0.716,
+   "why": "Second-best favorite within -400 (Raptors -293 vs Washington).",
+   "legs": [
+    {
+     "ev": "401910221",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "WSH @ TOR",
+     "start": "2026-12-31T00:30Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "28",
+     "price": -293,
+     "label": "Raptors moneyline"
+    }
+   ]
+  },
+  {
+   "id": "f-20261230-hou",
+   "picker": "formula",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Rockets moneyline",
+   "verdict": "Favorite",
+   "chance": 0.712,
+   "why": "Third-best favorite within -400 (Rockets -287 at Golden State, which is without Curry, Davis and Butler).",
+   "legs": [
+    {
+     "ev": "401910225",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "HOU @ GS",
+     "start": "2026-12-31T03:00Z",
+     "kind": "ml",
+     "side": "away",
+     "teamId": "10",
+     "price": -287,
+     "label": "Rockets moneyline"
+    }
+   ]
+  },
+  {
+   "id": "f-20261230-p2",
+   "picker": "formula",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Formula 2-leg: Pistons + Raptors",
+   "verdict": "Favorite",
+   "chance": 0.542,
+   "why": "The two strongest favorites from different games within the -400 cap. Pays about +122.",
+   "legs": [
+    {
+     "ev": "401910220",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NO @ DET",
+     "start": "2026-12-31T00:00Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "8",
+     "price": -371,
+     "label": "Pistons moneyline"
+    },
+    {
+     "ev": "401910221",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "WSH @ TOR",
+     "start": "2026-12-31T00:30Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "28",
+     "price": -293,
+     "label": "Raptors moneyline"
+    }
+   ]
+  },
+  {
+   "id": "f-20261230-prop-bailey-pts",
+   "picker": "formula",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Prop single: Ace Bailey over 13.5 points",
+   "verdict": "Favorite",
+   "chance": 0.488,
+   "why": "Best hit rate at the real line: over 13.5 in 8 of his last 10, typical game 17.5, 31 minutes a night.",
+   "legs": [
+    {
+     "ev": "401910224",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NY @ UTAH",
+     "start": "2026-12-31T02:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4873138",
+     "stat": "PTS",
+     "line": 13.5,
+     "price": -107,
+     "label": "Ace Bailey over 13.5 points"
+    }
+   ]
+  },
+  {
+   "id": "f-20261230-prop-mbridges-pra",
+   "picker": "formula",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Prop single: Mikal Bridges over 21.5 PRA",
+   "verdict": "Favorite",
+   "chance": 0.508,
+   "why": "Over in 7 of his last 10 with the biggest cushion on the board (typical game 26.5 on a 21.5 line).",
+   "legs": [
+    {
+     "ev": "401910224",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NY @ UTAH",
+     "start": "2026-12-31T02:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "3147657",
+     "stat": "PRA",
+     "line": 21.5,
+     "price": -119,
+     "label": "Mikal Bridges over 21.5 points + rebounds + assists"
+    }
+   ]
+  },
+  {
+   "id": "f-20261230-prop4",
+   "picker": "formula",
+   "day": "20261230",
+   "stake": 10,
+   "name": "Formula 4-leg prop parlay",
+   "verdict": "Long shot",
+   "chance": 0.063,
+   "why": "Four props from four different games, picked by last-10 hit rate at the real line (7 or 8 of 10, typical game at least 2 clear), all players 29+ minutes and not on a back-to-back. Pays about +1250.",
+   "legs": [
+    {
+     "ev": "401910224",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NY @ UTAH",
+     "start": "2026-12-31T02:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4873138",
+     "stat": "PTS",
+     "line": 13.5,
+     "price": -107,
+     "label": "Ace Bailey over 13.5 points"
+    },
+    {
+     "ev": "401910222",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "BOS @ CHI",
+     "start": "2026-12-31T01:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "3078576",
+     "stat": "PRA",
+     "line": 22.5,
+     "price": -127,
+     "label": "Derrick White over 22.5 points + rebounds + assists"
+    },
+    {
+     "ev": "401910223",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "PHI @ PHX",
+     "start": "2026-12-31T02:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "3136193",
+     "stat": "PTS",
+     "line": 29.5,
+     "price": -107,
+     "label": "Devin Booker over 29.5 points"
+    },
+    {
+     "ev": "401910220",
+     "sk": "nba",
+     "d": "20261230",
+     "game": "NO @ DET",
+     "start": "2026-12-31T00:00Z",
+     "kind": "prop",
+     "side": "over",
+     "pid": "4684742",
+     "stat": "PRA",
+     "line": 25.5,
+     "price": -118,
+     "label": "Ausar Thompson over 25.5 points + rebounds + assists"
+    }
+   ]
+  },
+  {
+   "id": "c-20261231-ahead-ucla",
+   "picker": "claude",
+   "day": "20261231",
+   "stake": 10,
+   "name": "UCLA moneyline vs SMU (Thursday bowl)",
+   "verdict": "Lean",
+   "chance": 0.723,
+   "why": "UCLA is 10-3 and SMU 7-5 (four losses in its last five), and the line has moved from UCLA -4.5 to -7.5. The record gap plus the move fits our bowl rule. UCLA lost its last three games, so it is a Lean. Moneyline because favorites giving points keep losing for us.",
+   "legs": [
+    {
+     "ev": "401874396",
+     "sk": "ncaaf",
+     "d": "20261231",
+     "game": "SMU VS UCLA",
+     "start": "2026-12-31T19:00Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "26",
+     "price": -298,
+     "label": "UCLA moneyline"
+    }
+   ]
+  },
+  {
+   "id": "c-20261231-ahead-p2",
+   "picker": "claude",
+   "day": "20261231",
+   "stake": 10,
+   "name": "Thursday 2-leg: Ole Miss + UCLA",
+   "verdict": "Long shot",
+   "chance": 0.44,
+   "why": "Both Thursday bowl Leans together: Ole Miss against a USC team with named opt-outs, and UCLA against a 7-5 SMU team that has lost four of five. Pays about +106.",
+   "legs": [
+    {
+     "ev": "401874430",
+     "sk": "ncaaf",
+     "d": "20261231",
+     "game": "USC VS MISS",
+     "start": "2026-12-31T20:45Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "145",
+     "price": -175,
+     "label": "Ole Miss moneyline"
+    },
+    {
+     "ev": "401874396",
+     "sk": "ncaaf",
+     "d": "20261231",
+     "game": "SMU VS UCLA",
+     "start": "2026-12-31T19:00Z",
+     "kind": "ml",
+     "side": "home",
+     "teamId": "26",
+     "price": -298,
+     "label": "UCLA moneyline"
+    }
+   ]
+  },
+  {
+   "id": "c-20270101-ahead-wake",
+   "picker": "claude",
+   "day": "20270101",
+   "stake": 10,
+   "name": "Wake Forest +3.5 vs Texas (Friday playoff game)",
+   "verdict": "Lean",
+   "chance": 0.483,
+   "why": "Wake Forest is 12-1 and getting 3.5 from 11-3 Texas in a playoff quarterfinal. The line has held at 3.5 since it opened. The better record is the reason beyond the points. Will be re-checked Thursday and Friday.",
+   "legs": [
+    {
+     "ev": "401874321",
+     "sk": "ncaaf",
+     "d": "20270101",
+     "game": "TEX VS WAKE",
+     "start": "2027-01-02T01:00Z",
+     "kind": "spread",
+     "side": "home",
+     "teamId": "154",
+     "line": 3.5,
+     "price": -115,
+     "label": "Wake Forest +3.5"
+    }
+   ]
+  },
+  {
+   "id": "c-20270101-ahead-iowa",
+   "picker": "claude",
+   "day": "20270101",
+   "stake": 10,
+   "name": "Iowa +10 vs Notre Dame (Friday playoff game)",
+   "verdict": "Lean",
+   "chance": 0.483,
+   "why": "Iowa is 11-2 and has won five in a row, and the total is low (43.5), so 10 points is a lot in a slow game. The line has held at 10 since it opened. Will be re-checked before the game.",
+   "legs": [
+    {
+     "ev": "401874320",
+     "sk": "ncaaf",
+     "d": "20270101",
+     "game": "IOWA VS ND",
+     "start": "2027-01-01T17:00Z",
+     "kind": "spread",
+     "side": "away",
+     "teamId": "2294",
+     "line": 10,
+     "price": -105,
+     "label": "Iowa +10"
+    }
+   ]
+  },
+  {
+   "id": "c-20270101-ahead-p2",
+   "picker": "claude",
+   "day": "20270101",
+   "stake": 10,
+   "name": "Friday 2-leg: Wake Forest +3.5 + Iowa +10",
+   "verdict": "Long shot",
+   "chance": 0.233,
+   "why": "Both Friday playoff dogs with points together. Pays about +255.",
+   "legs": [
+    {
+     "ev": "401874321",
+     "sk": "ncaaf",
+     "d": "20270101",
+     "game": "TEX VS WAKE",
+     "start": "2027-01-02T01:00Z",
+     "kind": "spread",
+     "side": "home",
+     "teamId": "154",
+     "line": 3.5,
+     "price": -115,
+     "label": "Wake Forest +3.5"
+    },
+    {
+     "ev": "401874320",
+     "sk": "ncaaf",
+     "d": "20270101",
+     "game": "IOWA VS ND",
+     "start": "2027-01-01T17:00Z",
+     "kind": "spread",
+     "side": "away",
+     "teamId": "2294",
+     "line": 10,
+     "price": -105,
+     "label": "Iowa +10"
+    }
+   ]
   }
  ],
- "insights": "Through 36 betting days Claude is 186-185-5 (+$435.56) and the formula 98-94 (+$146.47). Monday Claude went 4-5 (-$23.14): the safest 2-leg, the Lions, Army +1.5 and Booker won, but three star points overs missed; the formula's four favorites all won and both prop overs lost (4-2, -$4.90). Today: dogs with points and line moves in the NBA (Grizzlies +3.5, Hornets), the safest 2-leg (Thunder + Pacers), and one of the three prop singles is now an under, because prop unders keep beating overs.",
+ "insights": "Through 37 betting days Claude is 189-193-5 (+$373.62) and the formula 102-97 (+$130.55). Tuesday Claude went 3-8 (-$61.94): the Hornets, Hawks and the safest 2-leg won, but all three prop singles, the prop 2-leg and both bowl picks lost; the formula's favorites went 4-0 and its props 0-3, so it went 4-3 (-$15.92). That is three losing days in a row, so today is a smaller card: 8 Claude bets, no Good bet tags, no long 4-5 leg parlay. Leaning on what works (the safest 2-leg and dogs with points) and keeping props to the minimum.",
  "learning": {
-  "updated": "20261229",
+  "updated": "20261230",
   "claude": {
-   "w": 186,
-   "l": 185,
+   "w": 189,
+   "l": 193,
    "push": 5,
-   "profit": 435.56
+   "profit": 373.62
   },
   "formula": {
-   "w": 98,
-   "l": 94,
-   "profit": 146.47
+   "w": 102,
+   "l": 97,
+   "profit": 130.55
   },
   "lastNight": {
-   "day": "20261228",
-   "claude": "4-5 (-$23.14)",
-   "formula": "4-2 (-$4.90)",
-   "note": "Monday: Army +1.5, the Lions, the safest 2-leg (Celtics + Suns) and Booker points won. The Army/Virginia Tech under, Pelicans +4.5, Tatum and White points and the prop 2-leg lost. Formula: all four favorites won (Suns, Arizona, Lions, 2-leg) but both prop overs (White, Jalen Green) missed."
+   "day": "20261229",
+   "claude": "3-8 (-$61.94)",
+   "formula": "4-3 (-$15.92)",
+   "note": "Tuesday: the Hornets, the Hawks and the safest 2-leg (Thunder + Pacers) won. Clemson, Grizzlies +3.5, the Oklahoma State/Clemson under, the 3-leg (Grizzlies leg), all three prop singles and the prop 2-leg lost. Formula: all four favorites won (76ers, Trail Blazers, Pacers, 2-leg) but every prop lost."
   },
   "byDay": {
    "claude": {
@@ -20705,7 +21398,8 @@
     "20261225": "9-2 (+$91.04)",
     "20261226": "6-3 (+$11.47)",
     "20261227": "6-4-2 (-$0.08)",
-    "20261228": "4-5 (-$23.14)"
+    "20261228": "4-5 (-$23.14)",
+    "20261229": "3-8 (-$61.94)"
    },
    "formula": {
     "20261119": "2-1 (+$16.86)",
@@ -20737,77 +21431,78 @@
     "20261225": "6-1 (+$32.29)",
     "20261226": "3-4 (-$25.70)",
     "20261227": "4-3 (-$7.32)",
-    "20261228": "4-2 (-$4.90)"
+    "20261228": "4-2 (-$4.90)",
+    "20261229": "4-3 (-$15.92)"
    }
   },
   "byType": {
    "claude": {
-    "2-leg": "31-27 (+$92.52)",
-    "3-leg": "9-15 (+$34.89)",
-    "singles": "109-68-3 (+$124.44)",
+    "2-leg": "32-27 (+$97.40)",
+    "3-leg": "9-16 (+$24.89)",
+    "singles": "111-71-3 (+$107.62)",
     "4+ leg": "4-17 (+$164.90)",
-    "prop parlays": "6-33 (+$35.19)",
-    "prop singles": "27-25-2 (-$16.38)"
+    "prop parlays": "6-34 (+$25.19)",
+    "prop singles": "27-28-2 (-$46.38)"
    },
    "formula": {
-    "singles": "62-25 (-$53.79)",
+    "singles": "65-25 (-$45.76)",
     "4+ leg": "1-1 (+$15.41)",
     "3-leg": "0-5 (-$50.00)",
-    "prop parlays": "4-29 (+$330.71)",
-    "2-leg": "12-17 (-$80.53)",
-    "prop singles": "19-17 (-$15.32)"
+    "prop parlays": "4-30 (+$320.71)",
+    "2-leg": "13-17 (-$74.48)",
+    "prop singles": "19-19 (-$35.32)"
    }
   },
   "byMarket": {
    "claude": {
-    "moneyline favorites": "175-65-2",
-    "unders": "15-5",
-    "spreads, underdog getting points": "102-66-4",
+    "moneyline favorites": "181-66-2",
+    "unders": "15-6",
+    "spreads, underdog getting points": "102-68-4",
     "moneyline underdogs": "0-4",
-    "prop overs": "71-58-6",
-    "prop unders": "20-13",
+    "prop overs": "71-62-6",
+    "prop unders": "20-14",
     "spreads, favorite giving points": "7-10"
    },
    "formula": {
-    "moneyline favorites": "116-54",
+    "moneyline favorites": "121-54",
     "prop unders": "65-40-1",
-    "prop overs": "37-36-1"
+    "prop overs": "38-41-1"
    }
   },
   "bySport": {
    "claude": {
     "nfl": "56-32-2",
-    "nba": "210-125-6",
+    "nba": "216-132-6",
     "college hoops": "54-35",
-    "college football": "59-18-2",
+    "college football": "59-20-2",
     "nhl": "11-10",
     "soccer": "0-1-2"
    },
    "formula": {
     "nfl": "22-13",
-    "nba": "122-87-2",
+    "nba": "128-92-2",
     "college hoops": "44-16",
     "college football": "14-6",
     "nhl": "16-8"
    }
   },
   "legs": {
-   "claude": "390-221-12 (64%)",
-   "formula": "218-130-2 (63%)"
+   "claude": "396-230-12 (63%)",
+   "formula": "224-135-2 (62%)"
   },
   "working": [
-   "Claude singles: 109-68-3 (+$124.44)",
-   "Moneyline favorites (all Claude legs): 175-65-2",
-   "2-leg parlays: 31-27 (+$92.52); the safest 2-leg won again Monday",
-   "Formula moneyline favorites 4-0 Monday (116-54 overall)",
-   "Prop unders beat prop overs for both pickers (Claude 20-13, formula 65-40-1)"
+   "Claude singles: 111-71-3 (+$107.62)",
+   "Moneyline favorites (all Claude legs): 181-66-2",
+   "2-leg parlays: 32-27 (+$97.40); the safest 2-leg won again Tuesday",
+   "Formula moneyline favorites 5-0 Tuesday (121-54 overall)",
+   "College football (Claude legs): 59-20-2, though Tuesday's two bowl picks lost"
   ],
   "notWorking": [
-   "Prop singles: Claude 27-25-2 (-$16.38), formula 19-17 (-$15.32); Monday's star points overs went 1 for 4 (Tatum, White twice, Green missed)",
-   "Prop parlays: Claude 6-33, formula 4-29",
-   "3-leg parlays: 9-15",
-   "Formula 2-leg 12-17 (-$80.53) even after Monday's win",
-   "Favorites giving points as singles: 7-10"
+   "Prop singles: Claude 27-28-2 (-$46.38), formula 19-19 (-$35.32); Tuesday every prop leg but one missed for both pickers",
+   "Prop parlays: Claude 6-34 (+$25.19), formula 4-30 (+$320.71)",
+   "3-leg parlays: 9-16 (+$24.89)",
+   "Formula 2-leg 13-17 (-$74.48) even after Tuesday's win",
+   "Claude has lost three betting days in a row (Dec 27-29)"
   ],
   "rules": [
    "Sample is twenty days (about 350 results, recounted from scratch on Dec 13): do not raise stakes or leg counts because of it",
@@ -20898,8 +21593,14 @@
    "Formula 4-leg prop parlay needs four different eligible games; when back-to-backs leave fewer, post none (Dec 28 had three)",
    "Prop overs went 1 for 4 on Dec 28 while prop unders lead overs for both pickers: one of Claude's three prop singles should be an under when a clean one exists (Dec 29: Davion Mitchell under 1.5 threes)",
    "Bowls with both quarterbacks gone (Dec 31 Texas Bowl: Missouri's Austin Simmons opted out and Baylor's D.J. Lagway transferred, plus Baylor fired its coach): no pick, too much unknown",
-   "Late run (Dec 29 fired at 2:47 PM): games before about 3:30 PM CT were left out; the 4:30 PM Pop-Tarts Bowl was still in time"
+   "Late run (Dec 29 fired at 2:47 PM): games before about 3:30 PM CT were left out; the 4:30 PM Pop-Tarts Bowl was still in time",
+   "Claude lost three betting days in a row (Dec 27-29): no Good bet tags, at most 10 Claude bets and no 4-5 leg payout parlay until a winning day (Dec 30 has 8 bets plus the weekly futures)",
+   "All five prop singles lost on Dec 29 (Claude 0-3, formula 0-2) and both prop parlays lost: keep props at the required minimum (three Claude singles plus the 2-leg as a Long shot), no more; pick only stars with a teammate out or a tired opponent",
+   "No prop under on a player whose team is missing two or more starters applies to Claude too (Dec 30 passed on RJ Barrett and AJ Dybantsa unders for that reason)",
+   "3-leg parlays: the Dec 29 one lost on its dog leg (Grizzlies +3.5); Dec 30 is built from three dogs with points only",
+   "NFL props: lines without prices again on Dec 30 for Thursday's Ravens/Bengals; still post none",
+   "When an NFL line swings 9 points (Ravens/Bengals -1.5 to -10.5 by Dec 30), do not post that game ahead; the Bengals are too heavy as a single and 7+ point favorites are not posted ahead"
   ],
-  "note": "Graded by script from ESPN finals and box scores. Skip-tagged picks are not counted. Futures are not graded until they settle. Recounted from scratch on Dec 15; Dec 15 added Dec 16; Dec 16-18 added Dec 20; Dec 20 added Dec 21; Dec 22 added Dec 23; Dec 24 added Dec 23. Dec 25 added Dec 24. Soccer draws count as a push here, the same way the app grades them, but at DraftKings a draw loses a normal soccer moneyline; counted that way Claude would be 160-173-2 (+$325.71). Dec 26 added Dec 25, and a full recount from ESPN matched every earlier day. Dec 27 added Dec 26, and a full recount from ESPN matched every earlier day. Dec 28 added Dec 27 (graded fresh from ESPN finals and box scores; LeBron did not play, so his prop is a push). Dec 29 added Dec 28 (graded with easyprop_grade.py from ESPN finals and box scores)."
+  "note": "Graded by script from ESPN finals and box scores. Skip-tagged picks are not counted. Futures are not graded until they settle. Recounted from scratch on Dec 15; Dec 15 added Dec 16; Dec 16-18 added Dec 20; Dec 20 added Dec 21; Dec 22 added Dec 23; Dec 24 added Dec 23. Dec 25 added Dec 24. Soccer draws count as a push here, the same way the app grades them, but at DraftKings a draw loses a normal soccer moneyline; counted that way Claude would be 160-173-2 (+$325.71). Dec 26 added Dec 25, and a full recount from ESPN matched every earlier day. Dec 27 added Dec 26, and a full recount from ESPN matched every earlier day. Dec 28 added Dec 27 (graded fresh from ESPN finals and box scores; LeBron did not play, so his prop is a push). Dec 29 added Dec 28 (graded with easyprop_grade.py from ESPN finals and box scores). Dec 30 added Dec 29 (graded with easyprop_grade.py from ESPN finals and box scores)."
  }
 }
